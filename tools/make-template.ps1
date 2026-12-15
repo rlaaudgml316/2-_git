@@ -1,6 +1,10 @@
 ﻿# 엑셀 양식(설문지_양식.xlsx)을 만든다. 실행: powershell -File tools\make-template.ps1
 # 외부 프로그램 없이 xlsx(zip + XML)를 직접 만든다.
-param([string]$Out = (Join-Path $PSScriptRoot '..\chrome-extension\survey-template.xlsx'))
+# -FromMd docs\설문지.md 를 주면 그 마크다운 설문지를 채운 엑셀을 만든다. (테스트용)
+param(
+  [string]$Out = (Join-Path $PSScriptRoot '..\chrome-extension\survey-template.xlsx'),
+  [string]$FromMd = ''
+)
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -19,17 +23,43 @@ function Row([int]$row, [string[]]$vals, [int]$style = 0) {
   return "<row r=`"$row`">$cells</row>"
 }
 
-# ---- 시트1: 설문지 ----
-$rows = ''
-$rows += "<row r=`"1`">" + (Cell 0 1 '폼 제목' 2) + (Cell 1 1 '제주 여행자 불편 사항 설문지') + '</row>'
-$rows += "<row r=`"2`">" + (Cell 0 2 '폼 설명' 2) + (Cell 1 2 '제주 여행 중 겪는 불편을 알아보는 설문입니다. 약 3분이 걸립니다.') + '</row>'
-$header = @('질문', '유형', '필수') + (1..10 | ForEach-Object { "선택지$_" })
-$rows += Row 4 $header 1
+$formTitle = '제주 여행자 불편 사항 설문지'
+$formDesc = '제주 여행 중 겪는 불편을 알아보는 설문입니다. 약 3분이 걸립니다.'
 $samples = @(
   @('Q1. 제주에는 어떤 방식으로 오셨나요?', '객관식', 'O', '국내 거주 / 혼자 여행', '국내 거주 / 가족 또는 친구와 여행', '해외 거주 / 외국인 여행자'),
   @('Q2. 여행 중 불편했던 영역을 골라 주세요. (최대 2개 선택)', '체크박스', 'O', '교통', '숙소', '음식', '관광지', '날씨', '언어와 소통'),
   @('Q3. 앱에 바라는 점을 자유롭게 적어 주세요. (선택)', '주관식', 'X')
 )
+
+if ($FromMd) {
+  $lines = [IO.File]::ReadAllLines((Resolve-Path $FromMd), [Text.Encoding]::UTF8)
+  $formTitle = ''; $descParts = @(); $samples = @(); $cur = $null; $seenBreak = $false
+  foreach ($raw in $lines) {
+    $ln = $raw.Trim()
+    if ($ln -match '^# (.+)$') { $formTitle = $Matches[1]; continue }
+    if ($ln -match '^\*\*(Q\d+\..+?)\*\*$') {
+      $t = $Matches[1]
+      if ($t -match '\(주관식\)') { $type = '주관식'; $t = $t -replace '\(주관식\)', '(선택)'; $req = 'X' }
+      elseif ($t -match '\((최대 \d+개 선택|모두 선택)\)') { $type = '체크박스'; $req = 'O' }
+      else { $type = '객관식'; $t = ($t -replace '\s*\(하나 선택\)', ''); $req = 'O' }
+      $cur = New-Object System.Collections.ArrayList
+      [void]$cur.AddRange(@($t, $type, $req))
+      $samples += , $cur
+      continue
+    }
+    if ($cur -and $ln -match '^- (\[ \] )?(.+)$') { [void]$cur.Add($Matches[2]); continue }
+    if ($ln -eq '---') { $seenBreak = $true; continue }
+    if (-not $seenBreak -and -not $cur -and $ln -ne '' -and $ln -notmatch '^#') { $descParts += $ln }
+  }
+  $formDesc = $descParts -join ' '
+}
+
+# ---- 시트1: 설문지 ----
+$rows = ''
+$rows += "<row r=`"1`">" + (Cell 0 1 '폼 제목' 2) + (Cell 1 1 $formTitle) + '</row>'
+$rows += "<row r=`"2`">" + (Cell 0 2 '폼 설명' 2) + (Cell 1 2 $formDesc) + '</row>'
+$header = @('질문', '유형', '필수') + (1..10 | ForEach-Object { "선택지$_" })
+$rows += Row 4 $header 1
 $r = 5
 foreach ($s in $samples) { $rows += Row $r $s; $r++ }
 
