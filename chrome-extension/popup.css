@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+body {
+  width: 340px;
+  margin: 0;
+  padding: 16px;
+  font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #2c2a2a;
+  background: #f3faf8;
+}
+h1 { margin: 0 0 4px; font-size: 17px; color: #0a5c6b; }
+.sub { margin: 0 0 12px; color: #5b6b70; font-size: 13px; }
+
+.file {
+  display: block;
+  padding: 12px;
+  border: 2px dashed #bfdde3;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: #0e7c8f;
+}
+.file:hover, .file:focus-within { border-color: #0e7c8f; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+#preview {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #bfdde3;
+}
+.title { font-weight: 700; }
+.count { margin-bottom: 6px; color: #5b6b70; font-size: 12px; }
+ol { margin: 0; padding-left: 20px; max-height: 150px; overflow: auto; font-size: 12px; }
+ol li { margin-bottom: 2px; }
+.badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e3f4f6;
+  color: #0a5c6b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.warn { margin: 8px 0 0; padding-left: 18px; color: #b3261e; font-size: 12px; }
+
+.check { display: block; margin: 12px 0; font-size: 13px; }
+
+#run {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #f28c1b;
+  color: #2b1500;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+#run:disabled { background: #e6dccb; color: #8a8173; cursor: not-allowed; }
+#status { margin: 10px 0 0; min-height: 20px; font-size: 12px; color: #34464b; }
+#status.error { color: #b3261e; }
+#status.ok { color: #1e7b3a; }
