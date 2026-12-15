@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 귤 농장</title>
+<meta name="claude:search" content="An idle tangerine-farm clicker game with a Jeju Island theme. Click to pick tangerines, plant tree varieties, buy upgrades and fertilizer, collect a variety codex, and decorate the farm and a walking farmer with hats, outfits and ornaments. Includes a simulated ranking and neighbor farm visits. Colorful emoji look; similar to idle or incremental farming games.">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Malgun Gothic",system-ui,sans-serif;background:linear-gradient(#8fd3f4,#c9f0d0 60%,#7a8f6a);min-height:100vh;color:#3b2a14;user-select:none}
+  .wrap{max-width:980px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr 340px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}}
+  .card{background:rgba(255,255,255,.88);border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  h1{font-size:22px;grid-column:1/-1;text-align:center;color:#e8690b;text-shadow:0 1px #fff}
+  .stats{display:flex;justify-content:space-between;font-weight:bold;flex-wrap:wrap;gap:6px}
+  .farm{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0;background:#6b8e4e;padding:8px;border-radius:10px;border:4px dashed #555}
+  .plot{aspect-ratio:1;background:#8b6b3e;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;box-shadow:inset 0 0 0 2px #5a4426}
+  .plot small{position:absolute;bottom:0;right:3px;font-size:11px;color:#fff;text-shadow:0 0 2px #000}
+  .plot.grow span{animation:sway 2.5s ease-in-out infinite}
+  @keyframes sway{50%{transform:rotate(6deg)}}
+  #harvest{width:100%;padding:16px;font-size:22px;font-weight:bold;border:none;border-radius:12px;background:#ff9a1f;color:#fff;cursor:pointer;box-shadow:0 4px #c46a00}
+  #harvest:active{transform:translateY(3px);box-shadow:0 1px #c46a00}
+  .item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:#fff6e5;margin-top:6px;cursor:pointer;border:2px solid transparent}
+  .item.off{opacity:.45;cursor:not-allowed}
+  .item:not(.off):hover{border-color:#ff9a1f}
+  .item .e{font-size:26px}.item .t{flex:1;font-size:13px}.item b{font-size:14px}
+  h3{margin:4px 0 4px;font-size:15px}
+  table{width:100%;font-size:13px;border-collapse:collapse}
+  td{padding:4px 2px;border-bottom:1px solid #eee}
+  tr.me{background:#ffe9c2;font-weight:bold}
+  button.s{border:none;background:#4aa3df;color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px}
+  .dex{display:flex;flex-wrap:wrap;gap:6px}
+  .dex div{background:#fff6e5;border-radius:8px;padding:4px 8px;font-size:12px}
+  .dex .lock{filter:grayscale(1);opacity:.4}
+  #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9}
+  #modal .box{background:#fff;border-radius:14px;padding:16px;width:min(360px,92vw)}
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none}
+  .pop{position:fixed;pointer-events:none;font-weight:bold;color:#e8690b;animation:up .8s forwards;z-index:5}
+  @keyframes up{to{transform:translateY(-50px);opacity:0}}
+  .note{font-size:11px;color:#777;margin-top:6px}
+  .field{position:relative;height:64px;margin-top:8px;background:linear-gradient(#bfe8ff 60%,#8bbf6a 60%);border-radius:10px;overflow:hidden}
+  #farmer{position:absolute;bottom:2px;left:0;font-size:38px;white-space:nowrap;transition:left 3s linear}
+  #farmer #fbody{display:inline-block;transition:transform .15s}
+  #farmer.flip #fbody{transform:scaleX(-1)}
+  #farmer.walk #fbody{animation:step .5s infinite}
+  @keyframes step{50%{transform:translateY(-5px)}}
+  #farmer.flip.walk #fbody{animation:stepf .5s infinite}
+  @keyframes stepf{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-5px)}}
+  #farmer.pick #fbody{animation:pick .3s}
+  @keyframes pick{50%{transform:scale(1.25) rotate(-12deg)}}
+  #basket{font-size:22px;margin-left:-4px}
+  #fbody{position:relative}
+  #fhat{position:absolute;top:-12px;left:7px;font-size:22px}
+  #decor{position:absolute;inset:0;z-index:1}
+  #decor span{position:absolute;bottom:2px;font-size:28px}
+  #farmer{z-index:2}
+  .shop-h{font-size:12px;font-weight:bold;margin:8px 0 2px;color:#8a5a14}
+  .item.on{border-color:#2a9d3f;background:#e6f7e6}
+  .tag{font-size:11px;color:#2a9d3f;font-weight:bold}
+  #bubble{position:absolute;bottom:100%;left:0;background:#fff;border-radius:10px;padding:2px 8px;font-size:12px;opacity:0;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🍊 제주 귤 농장 🌋</h1>
+
+  <div>
+    <div class="card">
+      <div class="stats">
+        <span>💰 <span id="gold">0</span></span>
+        <span>⏱ 초당 <span id="gps">0</span></span>
+        <span>👆 클릭당 <span id="cpc">1</span></span>
+      </div>
+      <div class="field" id="field">
+        <div id="decor"></div>
+        <div id="farmer"><div id="bubble"></div><span id="fbody"><span id="fb">🧑‍🌾</span><span id="fhat"></span></span><span id="basket">🧺</span></div>
+      </div>
+      <div class="farm" id="farm"></div>
+      <button id="harvest">🍊 귤 따기!</button>
+      <div class="note" id="weather"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>📖 감귤 도감</h3>
+      <div class="dex" id="dex"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>🌱 나무 심기</h3><div id="trees"></div>
+      <h3 style="margin-top:10px">🛠 업그레이드</h3><div id="ups"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>🛍 꾸미기 상점</h3>
+      <div class="note" style="margin:0 0 4px">구매 후 다시 누르면 장착/해제돼요.</div>
+      <div id="shop"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>🏆 랭킹 (누적 수확)</h3>
+      <table id="rank"></table>
+      <div class="note">※ 지금은 가상의 이웃으로 동작해요. 나중에 서버를 붙이면 진짜 유저로 바뀝니다.</div>
+    </div>
+  </div>
+</div>
+
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+const TREES=[
+  {id:0,name:'감귤',e:'🍊',cost:15,gps:1},
+  {id:1,name:'한라봉',e:'🟠',cost:120,gps:6},
+  {id:2,name:'천혜향',e:'🍑',cost:900,gps:35},
+  {id:3,name:'레드향',e:'🍎',cost:6500,gps:200},
+  {id:4,name:'황금향',e:'🌟',cost:48000,gps:1200},
+];
+const UPS=[
+  {id:'click',name:'튼튼한 가위',e:'✂️',desc:'클릭당 +1',cost:50,mul:2.2},
+  {id:'wall',name:'돌담 쌓기',e:'🪨',desc:'모든 생산 +10%',cost:300,mul:2.6},
+  {id:'water',name:'한라산 물',e:'💧',desc:'모든 생산 +15%',cost:2500,mul:3},
+];
+const NPC=[
+  {name:'돌하르방',e:'🗿',rate:9},{name:'해녀삼촌',e:'🐚',rate:6},
+  {name:'조랑말',e:'🐴',rate:12},{name:'한라산곰',e:'🐻',rate:4},{name:'바람이',e:'🌬️',rate:7}
+];
+const WEATHER=['☀️ 맑음 — 평범한 하루','🌬️ 바람 부는 날 — 제주의 일상','🌧️ 비 — 귤이 달아져요 (+20%)','🌈 무지개! (+50%)'];
+const WMUL=[1,1,1.2,1.5];
+
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let S=JSON.parse(store.get('jeju_farm')||'null')||{
+  gold:0,total:0,trees:[0,0,0,0,0],ups:{click:0,wall:0,water:0},
+  last:Date.now(),waterCd:{},npc:NPC.map((n,i)=>({total:50+i*40})),weather:0
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString();
+const treeCost=t=>Math.ceil(TREES[t].cost*Math.pow(1.15,S.trees[t]));
+const upCost=u=>Math.ceil(UPS.find(x=>x.id===u).cost*Math.pow(UPS.find(x=>x.id===u).mul,S.ups[u]));
+S.fertUntil=S.fertUntil||0;
+const fertOn=()=>S.fertUntil>Date.now();
+const fertCost=()=>Math.ceil(Math.max(100,gps()*60));
+const mult=()=>(1+.1*S.ups.wall+.15*S.ups.water)*WMUL[S.weather]*(fertOn()?2:1);
+function buyFert(){const c=fertCost();if(S.gold<c)return;S.gold-=c;
+  S.fertUntil=Math.max(S.fertUntil,Date.now())+60000;toast('🧪 비료 효과! 60초간 생산 2배');render()}
+const gps=()=>S.trees.reduce((a,c,i)=>a+c*TREES[i].gps,0)*mult();
+const cpc=()=>(1+S.ups.click)*(1+Math.floor(gps()*0.05)>1?1:1)+Math.floor(gps()*0.05);
+
+function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
+function add(n){S.gold+=n;S.total+=n}
+
+// 방치 수익 (오프라인)
+(function(){const sec=Math.min((Date.now()-S.last)/1000,3600*8);const g=gps()*sec;
+  if(g>1){add(g);setTimeout(()=>toast(`다녀오는 동안 💰${fmt(g)} 벌었어요!`),500)}})();
+
+$('harvest').onclick=e=>{
+  const g=cpc();add(g);farmerPick();
+  const p=document.createElement('div');p.className='pop';p.textContent='+'+fmt(g);
+  p.style.left=e.clientX-10+'px';p.style.top=e.clientY-20+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),800);
+  render();
+};
+
+function buyTree(i){const c=treeCost(i);if(S.gold<c)return;S.gold-=c;S.trees[i]++;render()}
+function buyUp(id){const c=upCost(id);if(S.gold<c)return;S.gold-=c;S.ups[id]++;render()}
+
+function render(){
+  $('gold').textContent=fmt(S.gold);$('gps').textContent=fmt(gps());$('cpc').textContent=fmt(cpc());
+  $('weather').textContent='오늘의 날씨: '+WEATHER[S.weather];
+  // farm
+  const plots=[];TREES.forEach((t,i)=>{for(let k=0;k<S.trees[i];k++)plots.push(i)});
+  const shown=plots.slice(-36);let h='';
+  for(let i=0;i<36;i++){const t=shown[i];
+    h+=t===undefined?'<div class="plot"></div>':`<div class="plot grow"><span>🌳</span><small>${TREES[t].e}</small></div>`}
+  $('farm').innerHTML=h;
+  $('trees').innerHTML=TREES.map((t,i)=>{const c=treeCost(i);
+    return `<div class="item ${S.gold<c?'off':''}" onclick="buyTree(${i})"><span class="e">${t.e}</span>
+    <div class="t"><b>${t.name}</b> <small>(${S.trees[i]}그루)</small><br>초당 +${t.gps}</div><b>💰${fmt(c)}</b></div>`}).join('');
+  const fc=fertCost(),left=Math.ceil((S.fertUntil-Date.now())/1000);
+  const fertHtml=`<div class="item ${S.gold<fc?'off':''}" onclick="buyFert()"><span class="e">🧪</span>
+    <div class="t"><b>비료</b> ${fertOn()?`<span style="color:#2a9d3f">적용 중 ${left}초</span>`:''}<br>60초간 모든 생산 2배 (중복 구매 시 시간 연장)</div><b>💰${fmt(fc)}</b></div>`;
+  $('ups').innerHTML=fertHtml+UPS.map(u=>{const c=upCost(u.id);
+    return `<div class="item ${S.gold<c?'off':''}" onclick="buyUp('${u.id}')"><span class="e">${u.e}</span>
+    <div class="t"><b>${u.name}</b> Lv.${S.ups[u.id]}<br>${u.desc}</div><b>💰${fmt(c)}</b></div>`}).join('');
+  $('dex').innerHTML=TREES.map((t,i)=>`<div class="${S.trees[i]?'':'lock'}">${t.e} ${S.trees[i]?t.name:'???'}</div>`).join('');
+  renderRank();renderShop();
+}
+
+function renderRank(){
+  const list=[{name:'나(내 농장)',e:'🧑‍🌾',total:S.total,me:true},
+    ...NPC.map((n,i)=>({name:n.name,e:n.e,total:S.npc[i].total,i}))].sort((a,b)=>b.total-a.total);
+  $('rank').innerHTML=list.map((r,k)=>`<tr class="${r.me?'me':''}"><td>${k+1}</td><td>${r.e} ${r.name}</td>
+    <td style="text-align:right">${fmt(r.total)}</td><td>${r.me?'':`<button class="s" onclick="visit(${r.i})">방문</button>`}</td></tr>`).join('');
+}
+
+function visit(i){
+  const n=NPC[i],d=S.npc[i];const cd=Math.max(0,(S.waterCd[i]||0)-Date.now());
+  const cnt=Math.min(36,Math.max(1,Math.floor(Math.sqrt(d.total)/3)));
+  $('mbox').innerHTML=`<h3>${n.e} ${n.name}의 농장</h3>
+    <div class="farm" style="grid-template-columns:repeat(6,1fr)">${Array.from({length:36},(_,k)=>k<cnt?'<div class="plot grow"><span>🌳</span></div>':'<div class="plot"></div>').join('')}</div>
+    <p style="font-size:13px">누적 수확 💰${fmt(d.total)}</p>
+    <button class="s" style="padding:8px 14px;font-size:14px;margin-top:8px" ${cd?'disabled':''} onclick="water(${i})">${cd?`💧 ${Math.ceil(cd/1000)}초 후 가능`:'💧 물 주고 선물 받기'}</button>
+    <button class="s" style="background:#999;padding:8px 14px;font-size:14px;margin-top:8px" onclick="closeM()">닫기</button>`;
+  $('modal').style.display='flex';
+}
+function water(i){
+  const bonus=Math.max(20,gps()*30);add(bonus);S.npc[i].total+=20;S.waterCd[i]=Date.now()+60000;
+  toast(`💧 물을 줬더니 💰${fmt(bonus)} 선물!`);closeM();render();
+}
+function closeM(){$('modal').style.display='none'}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+
+// 꾸미기 상점
+const SHOP=[
+  {id:'b0',cat:'body',e:'🧑‍🌾',name:'기본 농부',cost:0},
+  {id:'b1',cat:'body',e:'👩‍🌾',name:'해녀삼촌 스타일',cost:400},
+  {id:'b2',cat:'body',e:'🤠',name:'카우보이 농부',cost:4000},
+  {id:'b3',cat:'body',e:'🥷',name:'닌자 농부',cost:30000},
+  {id:'h1',cat:'hat',e:'👒',name:'밀짚모자',cost:200},
+  {id:'h2',cat:'hat',e:'🎩',name:'신사 모자',cost:2500},
+  {id:'h3',cat:'hat',e:'👑',name:'감귤왕 왕관',cost:25000},
+  {id:'d1',cat:'deco',e:'🌺',name:'동백꽃',cost:150,x:8},
+  {id:'d2',cat:'deco',e:'🗿',name:'돌하르방',cost:800,x:30},
+  {id:'d3',cat:'deco',e:'🐴',name:'조랑말',cost:3500,x:55},
+  {id:'d4',cat:'deco',e:'🏠',name:'초가집',cost:9000,x:78},
+  {id:'d5',cat:'deco',e:'🌋',name:'한라산',cost:40000,x:90},
+  {id:'t1',cat:'theme',e:'🪨',name:'돌담 밭',cost:600,bg:'#7d8a75',bd:'#444'},
+  {id:'t2',cat:'theme',e:'🌸',name:'유채꽃 밭',cost:5000,bg:'#d9c63a',bd:'#8a6d1a'},
+  {id:'t3',cat:'theme',e:'🌌',name:'밤하늘 밭',cost:35000,bg:'#2e3f6e',bd:'#e8c84a'},
+];
+const CATS={body:'👤 농부 외형',hat:'🎩 모자',deco:'🏡 농장 장식',theme:'🎨 밭 테마'};
+S.shop=S.shop||{owned:{b0:1},body:'b0',hat:'',theme:'',off:{}};
+const sitem=id=>SHOP.find(x=>x.id===id);
+function shopClick(id){
+  const it=sitem(id),sh=S.shop;
+  const fresh=!sh.owned[id];
+  if(fresh){if(S.gold<it.cost){toast('귤이 부족해요 🍊');return}
+    S.gold-=it.cost;sh.owned[id]=1;sh.off[id]=0;toast(`${it.e} ${it.name} 구입!`)}
+  else if(it.cat==='deco')sh.off[id]=sh.off[id]?0:1;
+  if(it.cat==='deco'){}
+  else if(it.cat==='body')sh.body=id;
+  else sh[it.cat]=(sh[it.cat]===id&&sh.owned[id]&&it.cat!=='body')?'':id;
+  render();
+}
+function renderShop(){
+  const sh=S.shop;let h='';
+  for(const c in CATS){
+    h+=`<div class="shop-h">${CATS[c]}</div>`;
+    SHOP.filter(x=>x.cat===c).forEach(it=>{
+      const own=sh.owned[it.id],on=it.cat==='deco'?own&&!sh.off[it.id]:sh[it.cat]===it.id;
+      h+=`<div class="item ${!own&&S.gold<it.cost?'off':''} ${on?'on':''}" onclick="shopClick('${it.id}')">
+        <span class="e">${it.e}</span><div class="t"><b>${it.name}</b></div>
+        ${on?'<span class="tag">장착중</span>':own?'<span class="tag" style="color:#888">보유</span>':`<b>💰${fmt(it.cost)}</b>`}</div>`});
+  }
+  $('shop').innerHTML=h;
+  // 외형 적용
+  $('fb').textContent=sitem(sh.body).e;
+  $('fhat').textContent=sh.hat?sitem(sh.hat).e:'';
+  $('decor').innerHTML=SHOP.filter(x=>x.cat==='deco'&&sh.owned[x.id]&&!sh.off[x.id])
+    .map(x=>`<span style="left:${x.x}%">${x.e}</span>`).join('');
+  const th=sh.theme?sitem(sh.theme):null;
+  $('farm').style.background=th?th.bg:'';$('farm').style.borderColor=th?th.bd:'';
+}
+
+// 농부 캐릭터
+const farmer=$('farmer'),bubble=$('bubble');
+const LINES=['혼저옵서예~ 🍊','귤이 잘 익었수다!','바람이 시원허우다','오늘도 풍년이여!','돌담 덕에 든든허다'];
+let fx=0,speakT=0;
+function say(t){bubble.textContent=t;bubble.style.opacity=1;clearTimeout(speakT);speakT=setTimeout(()=>bubble.style.opacity=0,1800)}
+function farmerPick(){farmer.classList.remove('pick');void farmer.offsetWidth;farmer.classList.add('pick');
+  if(Math.random()<.12)say(LINES[Math.floor(Math.random()*LINES.length)])}
+function farmerWalk(){
+  const max=Math.max(0,$('field').clientWidth-90);
+  const nx=Math.random()*max;farmer.classList.toggle('flip',nx<fx);fx=nx;
+  farmer.classList.add('walk');farmer.style.left=nx+'px';
+  setTimeout(()=>{farmer.classList.remove('walk');farmerPick()},3000);
+}
+setInterval(()=>{farmerWalk()},5000);
+setTimeout(()=>{say('혼저옵서예~ 🍊');farmerWalk()},500);
+
+// 게임 루프
+let tick=0;
+setInterval(()=>{
+  add(gps()/10);
+  NPC.forEach((n,i)=>S.npc[i].total+=n.rate*(1+S.total/5000)/10*(Math.random()+.5));
+  if(++tick%10===0){$('gold').textContent=fmt(S.gold);$('gps').textContent=fmt(gps());renderRank()}
+  if(tick%5===0)document.querySelectorAll('.item').forEach(()=>{});
+  if(tick%10===0&&S.fertUntil>0)render();
+  if(tick%600===0){S.weather=Math.floor(Math.random()*4);render()}
+  if(tick%50===0){S.last=Date.now();store.set('jeju_farm',JSON.stringify(S))}
+},100);
+window.addEventListener('beforeunload',()=>{S.last=Date.now();store.set('jeju_farm',JSON.stringify(S))});
+render();
+</script>
+</body>
+</html>
