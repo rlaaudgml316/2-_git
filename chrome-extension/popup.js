@@ -16,6 +16,8 @@
   var fillHeader = document.getElementById('fillHeader');
   var parsed = null;
 
+  document.getElementById('version').textContent = 'v' + chrome.runtime.getManifest().version;
+
   function setStatus(text, kind) {
     statusEl.textContent = text;
     statusEl.className = kind || '';
@@ -49,8 +51,12 @@
     if (!file) return;
     fileName.textContent = file.name;
     setStatus('');
-    file.text().then(function (text) {
-      parsed = parseSurveyMarkdown(text);
+    var isXlsx = /\.xlsx$/i.test(file.name);
+    var load = isXlsx
+      ? file.arrayBuffer().then(readXlsxRows).then(parseSurveyRows)
+      : file.text().then(parseSurveyMarkdown);
+    load.then(function (result) {
+      parsed = result;
       renderPreview();
     }).catch(function (e) {
       parsed = null;

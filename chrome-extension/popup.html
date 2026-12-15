@@ -2,16 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>설문지.md → Google 폼</title>
+<title>설문지 → Google 폼</title>
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>설문지.md → Google 폼</h1>
-  <p class="sub">마크다운 설문지를 올리면 열려 있는 Google 폼 편집 화면에 자동으로 입력합니다.</p>
+  <h1>설문지 → Google 폼 <small id="version"></small></h1>
+  <p class="sub">엑셀 양식(또는 .md)을 올리면 열려 있는 Google 폼 편집 화면에 자동으로 입력합니다.</p>
+
+  <a id="template" class="dl" href="survey-template.xlsx" download="설문지_양식.xlsx">① 엑셀 양식 다운로드</a>
 
   <label class="file" for="file">
-    <span id="fileName">설문지 파일 선택 (.md)</span>
-    <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+    <span id="fileName">② 작성한 설문지 선택 (.xlsx / .md)</span>
+    <input id="file" type="file" accept=".xlsx,.md,.markdown,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/markdown,text/plain">
   </label>
 
   <section id="preview" hidden>
@@ -26,10 +28,11 @@
     폼 제목과 설명도 입력하기
   </label>
 
-  <button id="run" type="button" disabled>폼에 입력하기</button>
+  <button id="run" type="button" disabled>③ 폼에 입력하기</button>
   <p id="status" role="status"></p>
 
   <script src="parser.js"></script>
+  <script src="xlsx-reader.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

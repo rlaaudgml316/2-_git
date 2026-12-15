@@ -8,7 +8,21 @@ body {
   background: #f3faf8;
 }
 h1 { margin: 0 0 4px; font-size: 17px; color: #0a5c6b; }
+h1 small { font-size: 11px; font-weight: 400; color: #5b6b70; }
 .sub { margin: 0 0 12px; color: #5b6b70; font-size: 13px; }
+
+.dl {
+  display: block;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #0a5c6b;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+.dl:hover, .dl:focus-visible { background: #0e7c8f; }
 
 .file {
   display: block;
