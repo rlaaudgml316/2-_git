@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f8b7d">
+<title>RUN JEJU · 달리는 여행자</title>
+<style>
+:root{--ink:#1d2b2a;--sub:#5b6b69;--line:#d6e2df;--bg:#f4f8f7;--brand:#0f8b7d;--brand2:#0b6f65;--accent:#e8573f;--opt:#8a9a97;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#0b6f65,#13a392);display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{width:100%;max-width:430px;height:100dvh;max-height:880px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media (min-width:480px){.app{height:min(880px,96dvh);border-radius:28px;box-shadow:0 20px 60px #0006}}
+.top{background:linear-gradient(135deg,#0f8b7d,#13a392);color:#fff;padding:14px 18px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.top h1{margin:0;font-size:19px;letter-spacing:-.3px}
+.top small{opacity:.9;font-size:12px}
+.top .back{background:#ffffff30;border:0;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px}
+.view{flex:1;overflow-y:auto;padding:16px 16px 24px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:8px 2px 9px;font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button .ic{font-size:21px;line-height:1.1}
+.tabs button.on{color:var(--brand);font-weight:700}
+.tabs button.opt{color:var(--opt)}
+.tabs button.opt .ic{filter:grayscale(.7);opacity:.8}
+h2{font-size:21px;margin:2px 0 4px;letter-spacing:-.4px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.lbl{font-size:13px;font-weight:700;margin:14px 0 7px;display:block}
+.lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.chip small{opacity:.8;font-size:11px}
+.btn{width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;padding:14px;font-size:16px;font-weight:700;margin-top:6px}
+.btn:active{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.sm{width:auto;padding:8px 14px;font-size:13px;border-radius:10px;margin:0}
+.tag{display:inline-block;font-size:11.5px;border-radius:7px;padding:2px 8px;background:#e1f3ef;color:var(--brand2);font-weight:700;margin-right:5px}
+.tag.hard{background:#fde5df;color:#b13c27}.tag.mid{background:#fff0d6;color:#8a5a00}.tag.easy{background:#e1f3ef;color:var(--brand2)}
+.tag.gray{background:#edf1f0;color:var(--sub)}
+.course{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.course .rank{display:inline-block;background:var(--brand);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;font-weight:700;margin-right:6px}
+.course b{font-size:17px}
+.course p{margin:6px 0 8px;font-size:13.5px;color:var(--sub);line-height:1.45}
+.course .why{font-size:12px;color:var(--brand2);margin-top:6px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:14px;margin:0}
+.kv dt{color:var(--sub)}.kv dd{margin:0;font-weight:600}
+.fac{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.fac div{background:#f1f8f6;border-radius:12px;padding:8px 2px;font-size:11.5px;color:var(--sub)}
+.fac b{display:block;font-size:17px;color:var(--brand2)}
+.fac .ic{font-size:18px;display:block}
+.item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2f1}
+.item:last-child{border-bottom:0}
+.item .ic{font-size:22px;width:34px;text-align:center}
+.item b{font-size:14.5px;display:block}
+.item span{font-size:12.5px;color:var(--sub)}
+.item .km{margin-left:auto;font-weight:700;color:var(--brand2);font-size:14px;white-space:nowrap}
+.dash{border:2px dashed var(--opt);background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;color:#55645f}
+.dash b{display:block;font-size:15px}
+.note{font-size:11.5px;color:#8a5a00;background:#fff4e0;border:1px solid #f2c97a;border-radius:10px;padding:7px 10px;margin:4px 0 12px;line-height:1.45}
+select,input[type=text]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:9}
+.sheet .box{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 24px;width:100%}
+.sheet h3{font-size:18px}
+.sheet p{font-size:14px;line-height:1.5;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:26px 0;font-size:14px}
+.arrowlink{background:none;border:0;color:var(--brand);font-weight:700;padding:0;font-size:13.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e3eeec;border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:10px;padding:9px;font-size:14px;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--brand2);font-weight:700;box-shadow:0 1px 4px #0002}
+.mapwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe9f2;margin-bottom:10px;touch-action:none;user-select:none}
+.mapwrap canvas{display:block;cursor:grab}
+.mapwrap canvas:active{cursor:grabbing}
+.mapctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:34px;height:34px;border-radius:10px;border:1px solid #0002;background:#ffffffee;font-size:17px;line-height:1;padding:0}
+.maphint{position:absolute;left:10px;bottom:8px;font-size:11.5px;color:#25565a;background:#ffffffcc;border-radius:8px;padding:2px 8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 2px 10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.selcard{background:#fff;border:2px solid var(--brand);border-radius:16px;padding:12px 16px;margin-bottom:12px}
+.selcard b{font-size:16.5px}
+.selcard p{margin:5px 0 8px;font-size:13px;color:var(--sub);line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top" id="top"></div>
+  <div class="view" id="view"></div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<script>
+/* ============ 예시 데이터 (실제 코스·거리·시설이 아님) ============ */
+const AREAS = ['제주시','애월','함덕·조천','서귀포'];
+const SCENERY = ['해안도로','숲길','오름'];
+const LEVEL = ['쉬움','보통','어려움'];
+const COURSES = [
+ {id:'c1',name:'이호테우~용두암 해안도로',area:'제주시',sc:'해안도로',km:5,lv:0,min:40,surface:'포장 평지, 인도 있음',up:'오르막 거의 없음',desc:'바다와 말 등대를 보며 달리는 평평한 해안길. 처음 달려도 부담이 적습니다.'},
+ {id:'c2',name:'용담 해안도로 왕복',area:'제주시',sc:'해안도로',km:3,lv:0,min:30,surface:'포장 평지',up:'오르막 없음',desc:'공항에서 가까워 도착 직후 짧게 달리기 좋은 코스입니다.'},
+ {id:'c3',name:'도두봉 한 바퀴',area:'제주시',sc:'오름',km:2,lv:0,min:30,surface:'포장·계단 섞임',up:'짧은 오르막 1곳',desc:'낮은 봉우리 둘레를 걷고 뛰는 가벼운 오름 코스.'},
+ {id:'c4',name:'절물 숲길 순환',area:'제주시',sc:'숲길',km:3,lv:0,min:35,surface:'흙길·데크',up:'완만한 오르내림',desc:'나무 그늘이 많아 햇볕이 강한 날에 좋은 숲길.'},
+ {id:'c5',name:'애월 한담 해안길',area:'애월',sc:'해안도로',km:5,lv:1,min:45,surface:'포장·돌길 섞임',up:'작은 오르내림 여러 번',desc:'해안 절벽과 카페 거리를 지나는 풍경 좋은 코스. 일부 구간은 노면이 울퉁불퉁합니다.'},
+ {id:'c6',name:'새별오름 오르기',area:'애월',sc:'오름',km:3,lv:2,min:60,surface:'흙길·계단',up:'정상까지 긴 오르막',desc:'정상에서 사방이 트이는 대신 오르막이 깁니다. 달리기보다 오르기에 가깝습니다.'},
+ {id:'c7',name:'함덕 해변~서우봉 능선',area:'함덕·조천',sc:'해안도로',km:5,lv:1,min:50,surface:'포장·흙길 섞임',up:'능선 구간 오르막 1곳',desc:'에메랄드빛 해변에서 시작해 능선까지 오르는 코스.'},
+ {id:'c8',name:'사려니숲길 편도',area:'함덕·조천',sc:'숲길',km:10,lv:1,min:80,surface:'흙길, 비 오면 질척',up:'완만한 평지',desc:'삼나무 숲을 길게 달리는 코스. 중간에 화장실이 적어 미리 준비가 필요합니다.'},
+ {id:'c9',name:'새연교~외돌개 산책로',area:'서귀포',sc:'해안도로',km:5,lv:1,min:50,surface:'포장·데크, 계단 일부',up:'계단과 오르막 몇 곳',desc:'다리와 절벽 해안을 따라 달리는 서귀포의 대표 코스.'},
+ {id:'c10',name:'치유의 숲 숲길',area:'서귀포',sc:'숲길',km:3,lv:1,min:40,surface:'흙길·데크',up:'완만한 오르막',desc:'편백 숲 속을 달리는 조용한 코스.'},
+ {id:'c11',name:'서귀포 칠십리 해안 달리기',area:'서귀포',sc:'해안도로',km:10,lv:2,min:90,surface:'포장·돌길·계단',up:'오르내림이 많음',desc:'긴 해안 코스로, 체력과 물 준비가 필요합니다.'}
+];
+const FAC_TYPES = {toilet:['🚻','화장실'],water:['🚰','급수'],shower:['🚿','샤워'],locker:['🧳','짐 보관'],shelter:['☂️','비 피할 곳']};
+const FACS = {
+ '제주시':[['toilet','해변 공중화장실',0.3],['water','해안도로 급수대',0.5],['shower','해수욕장 샤워장',0.8],['locker','공항 근처 짐 보관소',3.2],['shelter','해안 카페 거리',0.6],['toilet','도두봉 입구 화장실',1.4]],
+ '애월':[['toilet','한담 해안 공중화장실',0.4],['water','애월항 급수대',0.9],['shower','애월 해변 샤워장',1.1],['locker','애월항 짐 보관',1.2],['shelter','애월 카페 거리',0.5],['shelter','버스 정류장 쉼터',0.7]],
+ '함덕·조천':[['toilet','함덕 해변 화장실',0.2],['water','해변 급수대',0.3],['shower','함덕 해수욕장 샤워장',0.4],['locker','해변 짐 보관소',0.5],['shelter','함덕 편의점·카페',0.3],['toilet','사려니숲길 입구 화장실',6.5]],
+ '서귀포':[['toilet','새연교 주차장 화장실',0.3],['water','외돌개 급수대',2.0],['shower','서귀포 공공 샤워실',1.6],['locker','터미널 짐 보관',2.4],['shelter','올레시장 쉼터',1.8],['toilet','치유의 숲 화장실',5.0]]
+};
+
+/* ============ 3D 제주 약도 (직접 그린 입체 지도, 지형·위치는 개략) ============ */
+const POS={c1:[126.45,33.50],c2:[126.51,33.52],c3:[126.47,33.51],c4:[126.60,33.43],c5:[126.31,33.46],c6:[126.36,33.36],c7:[126.66,33.535],c8:[126.65,33.41],c9:[126.56,33.245],c10:[126.58,33.30],c11:[126.62,33.255]};
+const KX=92.7,KY=111,LON0=126.55,LAT0=33.34,CX=2,CY=3.5,ZK=7;
+const toXY=p=>[(p[0]-LON0)*KX,(p[1]-LAT0)*KY];
+const HALLA=toXY([126.533,33.362]);
+function islandR(x,y){
+  const a=(x-2)/38, b=(y-3.5)/(y>3.5?21:17.5);
+  let r=Math.pow(Math.pow(Math.abs(a),2.3)+Math.pow(Math.abs(b),2.3),1/2.3);
+  return r+0.035*Math.sin(x*0.35+1)+0.03*Math.sin(y*0.6)+0.02*Math.sin((x+y)*0.9);
+}
+const BUMPS=(()=>{const a=[];let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<46;i++)a.push([(rnd()-.5)*74+2,(rnd()-.5)*30+3,50+rnd()*90,1.1+rnd()*1.3]);
+  a.push([...toXY([126.36,33.36]),130,1.3]);a.push([...toXY([126.47,33.51]),70,0.9]);return a})();
+function elev(x,y){
+  const r=islandR(x,y), land=Math.max(0,Math.min(1,(1-r)*9));
+  if(land<=0)return 0;
+  const dh=Math.hypot((x-HALLA[0])*0.8,(y-HALLA[1])*1.25);
+  let e=50+1900*Math.pow(Math.max(0,1-dh/27),2.1);
+  for(const b of BUMPS){const d=Math.hypot(x-b[0],y-b[1]);if(d<b[3]*3)e+=b[2]*Math.exp(-d*d/(b[3]*b[3]))}
+  return e*land;
+}
+const STOPS=[[0,[150,205,160]],[250,[110,176,122]],[700,[80,148,98]],[1200,[134,138,112]],[1650,[190,186,172]],[1950,[242,240,232]]];
+function terrColor(e,b){
+  let c=STOPS[STOPS.length-1][1];
+  for(let k=1;k<STOPS.length;k++){if(e<=STOPS[k][0]){const [e0,c0]=STOPS[k-1],[e1,c1]=STOPS[k],t=(e-e0)/(e1-e0);c=c0.map((v,n)=>v+(c1[n]-v)*t);break}}
+  const f=0.6+0.6*b;return `rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
+}
+let TERR=null;
+function buildTerrain(){
+  const S=0.6,X0=-38,Y0=-16,NX=Math.round(80/S)+1,NY=Math.round(42/S)+1,E=[];
+  for(let j=0;j<NY;j++){const row=[];for(let i=0;i<NX;i++)row.push(elev(X0+i*S,Y0+j*S));E.push(row)}
+  const L=[-0.45,0.5,0.75],ln=Math.hypot(...L),cells=[];
+  for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){
+    const e0=E[j][i],e1=E[j][i+1],e2=E[j+1][i+1],e3=E[j+1][i];
+    if(Math.max(e0,e1,e2,e3)<1)continue;
+    const dx=((e1+e2)-(e0+e3))/2*ZK/1000, dy=((e2+e3)-(e0+e1))/2*ZK/1000, nl=Math.hypot(dx/S,dy/S,1);
+    const b=Math.max(0,(-dx/S*L[0]-dy/S*L[1]+L[2])/nl/ln);
+    cells.push({i,j,col:terrColor((e0+e1+e2+e3)/4,b)});
+  }
+  TERR={X0,Y0,NX,NY,S,E,cells};
+}
+function mountMap(box,o){
+  if(!TERR)buildTerrain();
+  const T=TERR,W=box.clientWidth||360,H=o.h||340,dpr=Math.min(2,window.devicePixelRatio||1);
+  box.innerHTML=`<canvas style="width:${W}px;height:${H}px"></canvas><div class="mapctl"><button data-z="1" aria-label="확대">＋</button><button data-z="-1" aria-label="축소">－</button><button data-z="0" aria-label="처음 시점">⟳</button></div><div class="maphint">${o.mini?'드래그해서 돌려 보세요':'드래그로 돌리기 · 핀을 눌러 선택'}</div>`;
+  const cv=box.querySelector('canvas');cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const st={yaw:0,pit:0.92,zoom:o.mini?1.15:1,sel:o.selected||o.highlight||null};
+  const pins=COURSES.map(c=>{const [x,y]=toXY(POS[c.id]);return{id:c.id,name:c.name,x,y,z:elev(x,y)*ZK/1000,rank:(o.rank&&o.rank[c.id])||0}});
+  let hit=[];
+  function proj(x,y,z){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pit),sp=Math.sin(st.pit),sc=W/78*st.zoom;
+    x-=CX;y-=CY;const x1=x*cy-y*sy,y1=x*sy+y*cy;return[W/2+x1*sc,H*0.55-(y1*sp+z*cp)*sc,y1*cp-z*sp]}
+  function draw(){
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#dff1f7');g.addColorStop(1,'#a9d5e6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const P=new Float32Array(T.NX*T.NY*3);
+    for(let j=0;j<T.NY;j++)for(let i=0;i<T.NX;i++){const p=proj(T.X0+i*T.S,T.Y0+j*T.S,T.E[j][i]*ZK/1000),k=(j*T.NX+i)*3;P[k]=p[0];P[k+1]=p[1];P[k+2]=p[2]}
+    const dep=c=>P[(c.j*T.NX+c.i)*3+2]+P[((c.j+1)*T.NX+c.i+1)*3+2];
+    const cs=T.cells.map(c=>[dep(c),c]).sort((a,b)=>b[0]-a[0]);
+    ctx.lineWidth=0.7;ctx.lineJoin='round';
+    for(const [,c] of cs){
+      const a=(c.j*T.NX+c.i)*3,b=(c.j*T.NX+c.i+1)*3,d=((c.j+1)*T.NX+c.i+1)*3,e=((c.j+1)*T.NX+c.i)*3;
+      ctx.beginPath();ctx.moveTo(P[a],P[a+1]);ctx.lineTo(P[b],P[b+1]);ctx.lineTo(P[d],P[d+1]);ctx.lineTo(P[e],P[e+1]);ctx.closePath();
+      ctx.fillStyle=ctx.strokeStyle=c.col;ctx.fill();ctx.stroke();
+    }
+    // 핀
+    const pp=pins.map(p=>({p,s:proj(p.x,p.y,p.z+0.15),g:proj(p.x,p.y,p.z)})).sort((a,b)=>b.s[2]-a.s[2]);
+    hit=[];
+    for(const {p,s,g:gp} of pp){
+      const isSel=p.id===st.sel, big=isSel||p.rank>0;
+      if(o.mini&&!isSel){ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(gp[0],gp[1],3,0,7);ctx.fill();continue}
+      const r=isSel?13:(p.rank?11:6), top=s[1]-(isSel?24:(p.rank?16:8)), col=isSel?'#e8573f':(p.rank?'#0f8b7d':'#6f7f7c');
+      ctx.strokeStyle='#0008';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gp[0],gp[1]);ctx.lineTo(s[0],top);ctx.stroke();
+      ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(s[0],top,r,0,7);ctx.fill();ctx.stroke();
+      if(big&&p.rank&&!o.mini){ctx.fillStyle='#fff';ctx.font='700 '+(isSel?14:12)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.rank,s[0],top+0.5)}
+      if(isSel){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s[0],top,4,0,7);ctx.fill();
+        ctx.font='700 13px sans-serif';const tw=ctx.measureText(p.name).width+16,tx=Math.max(4,Math.min(W-tw-4,s[0]-tw/2)),ty=top-r-26;
+        ctx.fillStyle='#fff';ctx.strokeStyle='#e8573f';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect?ctx.roundRect(tx,ty,tw,22,8):ctx.rect(tx,ty,tw,22);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#1d2b2a';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(p.name,tx+8,ty+11.5)}
+      hit.push({id:p.id,x:s[0],y:top,r:Math.max(r+6,16)});
+    }
+  }
+  const ptrs=new Map();let moved=0,pinch=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  cv.addEventListener('pointermove',e=>{
+    if(!ptrs.has(e.pointerId))return;const old=ptrs.get(e.pointerId),nx=e.offsetX,ny=e.offsetY;ptrs.set(e.pointerId,[nx,ny]);
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){st.zoom=Math.max(.8,Math.min(3.2,st.zoom*d/pinch))}pinch=d;moved+=9;draw();return}
+    const dx=nx-old[0],dy=ny-old[1];moved+=Math.abs(dx)+Math.abs(dy);
+    if(moved>6){st.yaw+=dx*0.012;st.pit=Math.max(0.35,Math.min(1.35,st.pit+dy*0.006));draw()}
+  });
+  const up=e=>{
+    if(ptrs.has(e.pointerId)&&ptrs.size===1&&moved<=6&&o.onSelect){
+      let best=null,bd=1e9;for(const h of hit){const d=Math.hypot(h.x-e.offsetX,h.y-e.offsetY);if(d<h.r&&d<bd){bd=d;best=h}}
+      if(best){st.sel=best.id;draw();o.onSelect(best.id)}
+    }
+    ptrs.delete(e.pointerId);pinch=0;
+  };
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId)});
+  cv.addEventListener('wheel',e=>{e.preventDefault();st.zoom=Math.max(.8,Math.min(3.2,st.zoom*Math.exp(-e.deltaY*0.0012)));draw()},{passive:false});
+  box.querySelector('.mapctl').addEventListener('click',e=>{
+    const z=e.target.closest('[data-z]');if(!z)return;e.stopPropagation();const v=Number(z.dataset.z);
+    if(v===0){st.yaw=0;st.pit=0.92;st.zoom=o.mini?1.15:1}else st.zoom=Math.max(.8,Math.min(3.2,st.zoom*(v>0?1.25:0.8)));draw();
+  });
+  draw();
+}
+
+/* ============ 상태 ============ */
+const DEFAULT = {km:5,lv:0,sc:'해안도로',start:'현재 위치',area:'제주시',gear:{shoe:'260',size:'M',recv:'delivery',addr:''}};
+let S = Object.assign({}, DEFAULT, load());
+function load(){try{return JSON.parse(localStorage.getItem('runjeju')||'{}')}catch(e){return{}}}
+function save(){try{localStorage.setItem('runjeju',JSON.stringify(S))}catch(e){}}
+const $ = id => document.getElementById(id);
+
+/* ============ 추천 ============ */
+function recommend(){
+  return COURSES.map(c=>{
+    let s=0;const why=[];
+    if(c.sc===S.sc){s+=4;why.push(S.sc+' 풍경')}
+    if(c.lv===S.lv){s+=3;why.push('힘든 정도 '+LEVEL[S.lv])}else if(Math.abs(c.lv-S.lv)===1)s+=1;
+    s+=3-Math.min(3,Math.abs(c.km-S.km)/2.5);
+    if(Math.abs(c.km-S.km)<=1)why.push('거리 '+c.km+'km');
+    if(c.area===S.area){s+=3;why.push(S.area+' 근처')}
+    return {c,s,why};
+  }).sort((a,b)=>b.s-a.s).slice(0,3);
+}
+const lvTag = lv => `<span class="tag ${['easy','mid','hard'][lv]}">${LEVEL[lv]}</span>`;
+
+/* ============ 화면 ============ */
+const TABS = [['home','🏃','코스 찾기'],['gear','👟','장비 준비'],['map','🗺️','편의 지도'],['done','🏅','내 완주']];
+function renderTabs(cur){
+  $('tabs').innerHTML = TABS.map(t=>`<button class="${t[0]===cur?'on':''} ${t[0]==='done'?'opt':''}" data-go="${t[0]==='home'?'':t[0]}"><span class="ic">${t[1]}</span>${t[2]}${t[0]==='done'?'<small style="font-size:9.5px">준비 중</small>':''}</button>`).join('');
+}
+function setTop(title,back){
+  $('top').innerHTML = (back?`<button class="back" data-back="${back}">← 뒤로</button>`:'')+`<div><h1>${title}</h1>${back?'':'<small>제주를 달리며 여행하는 서비스</small>'}</div>`;
+}
+const NOTE = `<div class="note">※ 이 사이트는 기획서와 메뉴 구조도를 바탕으로 만든 <b>시제품</b>입니다. 코스·거리·시설 정보는 <b>예시 데이터</b>이며 실제와 다를 수 있습니다.</div>`;
+
+function viewHome(){
+  setTop('코스 찾기'); renderTabs('home');
+  const ch=(arr,sel,key,fmt=x=>x)=>arr.map(v=>`<button class="chip ${sel===v?'on':''}" data-set="${key}" data-v="${v}">${fmt(v)}</button>`).join('');
+  $('view').innerHTML = `
+    <h2>어디를 달릴까요?</h2>
+    <p class="lead">조건을 고르면 맞는 코스 3곳을 골라 드려요.</p>
+    <div class="card">
+      <span class="lbl">출발 위치</span>
+      <div class="chips">
+        <button class="chip ${S.start==='현재 위치'?'on':''}" data-set="start" data-v="현재 위치">📍 현재 위치에서 시작</button>
+        <button class="chip ${S.start==='숙소'?'on':''}" data-set="start" data-v="숙소">🏨 숙소 근처</button>
+      </div>
+      <span class="lbl">지역</span>
+      <div class="chips">${ch(AREAS,S.area,'area')}</div>
+      <span class="lbl">거리</span>
+      <div class="chips">${ch([3,5,10],S.km,'km',v=>v+'km')}</div>
+      <span class="lbl">힘든 정도</span>
+      <div class="chips">${LEVEL.map((v,i)=>`<button class="chip ${S.lv===i?'on':''}" data-set="lv" data-v="${i}">${v}</button>`).join('')}</div>
+      <span class="lbl">풍경 <small style="color:var(--sub);font-weight:400">· 해안도로가 기본</small></span>
+      <div class="chips">${ch(SCENERY,S.sc,'sc')}</div>
+    </div>
+    <button class="btn" data-go="results">코스 3곳 추천받기</button>
+    <div style="height:14px"></div>${NOTE}`;
+}
+
+function viewResults(){
+  setTop('추천 코스','');renderTabs('home');
+  const rec=recommend();
+  $('top').innerHTML=`<button class="back" data-go="">← 조건 바꾸기</button><div><h1>추천 코스 3곳</h1></div>`;
+  const seg=`<div class="seg"><button class="${VIEWMODE==='list'?'on':''}" data-vm="list">목록으로 보기</button><button class="${VIEWMODE==='3d'?'on':''}" data-vm="3d">🗺️ 3D 지도로 보기</button></div>`;
+  const lead=`<p class="lead">${S.area} · ${S.km}km · ${LEVEL[S.lv]} · ${S.sc} 조건에 가까운 순서예요.</p>`;
+  if(VIEWMODE==='3d'){
+    const rank={};rec.forEach((r,i)=>rank[r.c.id]=i+1);
+    if(!SELID||!COURSES.some(c=>c.id===SELID))SELID=rec[0].c.id;
+    $('view').innerHTML = `${seg}${lead}<div class="mapwrap" id="mapbox"></div>
+      <div class="legend"><span><i style="background:#0f8b7d"></i>추천 1~3위</span><span><i style="background:#6f7f7c"></i>다른 코스</span><span><i style="background:#e8573f"></i>선택한 코스</span></div>
+      <div id="selcard"></div>${NOTE}`;
+    const showSel=id=>{
+      const c=COURSES.find(x=>x.id===id),r=rank[id];
+      $('selcard').innerHTML=`<div class="selcard"><span class="tag ${r?'':'gray'}">${r?'추천 '+r+'위':'추천 밖 코스'}</span><span class="tag gray">${c.area}</span><br><b>${c.name}</b>
+        <p>${c.km}km · ${LEVEL[c.lv]} · ${c.sc} · 약 ${c.min}분<br>${c.desc}</p>
+        <button class="btn sm" style="width:100%;padding:11px" data-go="course/${c.id}">이 코스 상세 보기</button></div>`;
+    };
+    mountMap($("mapbox"),{h:390,rank,selected:SELID,onSelect:id=>{SELID=id;showSel(id)}});
+    showSel(SELID);
+    return;
+  }
+  $('view').innerHTML = `
+    ${seg}${lead}
+    ${rec.map((r,i)=>`
+      <button class="course" data-go="course/${r.c.id}">
+        <span class="rank">${i+1}</span><b>${r.c.name}</b>
+        <p>${r.c.desc}</p>
+        <span class="tag gray">${r.c.km}km</span>${lvTag(r.c.lv)}<span class="tag gray">${r.c.sc}</span><span class="tag gray">약 ${r.c.min}분</span>
+        <div class="why">${r.why.length?'✔ '+r.why.join(' · '):'조건과 완전히 같진 않지만 가까운 코스예요'}</div>
+      </button>`).join('')}
+    ${NOTE}`;
+}
+let VIEWMODE='list', SELID=null;
+
+function facSummary(area){
+  const list=FACS[area]||[];
+  return Object.keys(FAC_TYPES).map(k=>`<div><span class="ic">${FAC_TYPES[k][0]}</span><b>${list.filter(f=>f[0]===k).length}</b>${FAC_TYPES[k][1]}</div>`).join('');
+}
+function viewCourse(id){
+  const c=COURSES.find(x=>x.id===id); if(!c){location.hash='';return}
+  setTop('코스 상세','results'); renderTabs('home');
+  $('view').innerHTML = `
+    <h2>${c.name}</h2>
+    <div style="margin-bottom:12px">${lvTag(c.lv)}<span class="tag gray">${c.sc}</span><span class="tag gray">${c.area}</span></div>
+    <p class="lead">${c.desc}</p>
+    <div class="card" style="padding:12px"><h3>📍 제주에서의 위치</h3><div class="mapwrap" id="mini" style="margin:0"></div></div>
+    <div class="card"><h3>코스 정보</h3>
+      <dl class="kv"><dt>거리</dt><dd>${c.km}km</dd><dt>소요 시간</dt><dd>약 ${c.min}분 (달리기 기준)</dd><dt>힘든 정도</dt><dd>${LEVEL[c.lv]}</dd><dt>노면</dt><dd>${c.surface}</dd><dt>오르막</dt><dd>${c.up}</dd></dl>
+    </div>
+    <div class="card"><h3>주변 편의시설 요약 <small style="color:var(--sub);font-weight:400">· ${c.area} 기준</small></h3>
+      <div class="fac">${facSummary(c.area)}</div>
+      <div style="text-align:right;margin-top:10px"><button class="arrowlink" data-go="map?from=${c.id}&area=${encodeURIComponent(c.area)}">자세히 보기 · 편의 지도 →</button></div>
+    </div>
+    <button class="btn" data-go="gear">이 코스에 맞는 장비 준비하기</button>
+    ${NOTE}`;
+  mountMap($('mini'),{h:230,mini:true,highlight:c.id});
+}
+
+function viewGear(){
+  setTop('장비 준비'); renderTabs('gear');
+  const g=S.gear, sizes=['S','M','L','XL'];
+  $('view').innerHTML = `
+    <h2>러닝화를 못 챙겼나요?</h2>
+    <p class="lead">대여 업체를 안내하고 연결해 드려요. 숙소로 받을 수도 있어요.</p>
+    <div class="card">
+      <span class="lbl">👟 러닝화 사이즈 (mm)</span>
+      <div class="chips">${[240,250,260,270,280].map(v=>`<button class="chip ${g.shoe==v?'on':''}" data-gear="shoe" data-v="${v}">${v}</button>`).join('')}</div>
+      <span class="lbl">👕 러닝복 (상의+하의)</span>
+      <div class="chips">${sizes.map(v=>`<button class="chip ${g.size===v?'on':''}" data-gear="size" data-v="${v}">${v}</button>`).join('')}</div>
+      <span class="lbl">받는 방법</span>
+      <div class="chips">
+        <button class="chip ${g.recv==='delivery'?'on':''}" data-gear="recv" data-v="delivery">🏨 숙소로 배달</button>
+        <button class="chip ${g.recv==='pickup'?'on':''}" data-gear="recv" data-v="pickup">🏪 매장에서 받기</button>
+      </div>
+      ${g.recv==='delivery'?`<span class="lbl">숙소 이름 또는 주소</span><input type="text" id="addr" placeholder="예: 제주시 ○○ 호텔" value="${(g.addr||'').replace(/"/g,'&quot;')}">`:''}
+    </div>
+    <button class="btn" id="rent">대여 업체에 문의하기</button>
+    <div class="dash" style="margin-top:14px"><b>⑥ 샤워·짐 보관 제휴 장소 이용 연결 · 준비 중</b>지금은 위치만 안내해요. <button class="arrowlink" data-go="map">편의 지도에서 찾기 →</button></div>
+    ${NOTE}`;
+}
+
+function viewMap(q){
+  const from=q.get('from'); const area=q.get('area')||S.area;
+  setTop('편의 지도',from?'course/'+from:''); renderTabs('map');
+  if(from) $('top').innerHTML=`<button class="back" data-go="course/${from}">← 보던 코스로 돌아가기</button><div><h1>편의 지도</h1></div>`;
+  const filter=q.get('t')||'all';
+  const list=(FACS[area]||[]).filter(f=>filter==='all'||f[0]===filter).slice().sort((a,b)=>a[2]-b[2]);
+  const base=`map?${from?'from='+from+'&':''}area=${encodeURIComponent(area)}`;
+  $('view').innerHTML = `
+    <h2>어디서 쉬고 씻을까요?</h2>
+    <p class="lead">내 위치에서 가까운 순으로 보여 드려요.</p>
+    <span class="lbl">지역</span>
+    <div class="chips" style="margin-bottom:6px">${AREAS.map(a=>`<button class="chip ${a===area?'on':''}" data-go="map?${from?'from='+from+'&':''}area=${encodeURIComponent(a)}${filter!=='all'?'&t='+filter:''}">${a}</button>`).join('')}</div>
+    <span class="lbl">종류</span>
+    <div class="chips" style="margin-bottom:12px">
+      <button class="chip ${filter==='all'?'on':''}" data-go="${base}">전체</button>
+      ${Object.keys(FAC_TYPES).map(k=>`<button class="chip ${filter===k?'on':''}" data-go="${base}&t=${k}">${FAC_TYPES[k][0]} ${FAC_TYPES[k][1]}</button>`).join('')}
+    </div>
+    <div class="card">${list.length?list.map(f=>`<div class="item"><span class="ic">${FAC_TYPES[f[0]][0]}</span><div><b>${f[1]}</b><span>${FAC_TYPES[f[0]][1]}${f[0]==='shelter'?' · 비를 피할 수 있어요':''}</span></div><span class="km">${f[2]}km</span></div>`).join(''):'<div class="empty">이 종류는 아직 없어요</div>'}</div>
+    <div class="dash"><b>제휴 장소 바로 이용 · 준비 중</b>샤워·짐 보관을 앱에서 바로 이용하는 기능은 다음 단계에서 만들어요.</div>
+    ${NOTE}`;
+}
+
+function viewDone(){
+  setTop('내 완주'); renderTabs('done');
+  $('view').innerHTML = `
+    <h2>달린 뒤에는</h2>
+    <p class="lead">이 탭은 ‘있으면 좋음’ 기능이라 다음 단계에서 만들 예정이에요. (메뉴 구조도의 점선 탭)</p>
+    <div class="dash"><b>⑦ 오늘 기록 남기기</b>사진이나 기록 캡처 중 하나만 올리면 돼요. 끝까지 못 달려도 달린 만큼 인정해요.</div>
+    <div class="dash"><b>⑧ 완주 보상</b>기념 배지와 기록 카드, 코스 근처 카페 쿠폰을 받아요.</div>
+    ${NOTE}`;
+}
+
+/* ============ 라우팅 ============ */
+function route(){
+  const h=location.hash.replace(/^#\/?/,''); const [path,qs]=h.split('?'); const q=new URLSearchParams(qs||'');
+  const p=path.split('/');
+  if(p[0]==='results')viewResults();
+  else if(p[0]==='course')viewCourse(p[1]);
+  else if(p[0]==='gear')viewGear();
+  else if(p[0]==='map')viewMap(q);
+  else if(p[0]==='done')viewDone();
+  else viewHome();
+  $('view').scrollTop=0;
+}
+addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go],[data-set],[data-gear],[data-back],[data-vm],#rent');
+  if(!el)return;
+  if(el.dataset.vm){VIEWMODE=el.dataset.vm;viewResults();return}
+  if(el.dataset.set){const k=el.dataset.set;S[k]=(k==='km'||k==='lv')?Number(el.dataset.v):el.dataset.v;save();viewHome();return}
+  if(el.dataset.gear){S.gear[el.dataset.gear]=el.dataset.v;const a=$('addr');if(a)S.gear.addr=a.value;save();viewGear();return}
+  if(el.dataset.back!==undefined){location.hash='#/'+el.dataset.back;return}
+  if(el.id==='rent'){const a=$('addr');if(a){S.gear.addr=a.value;save()}openSheet();return}
+  if(el.dataset.go!==undefined){location.hash='#/'+el.dataset.go}
+});
+function openSheet(){
+  const g=S.gear;
+  const d=document.createElement('div');d.className='sheet';
+  d.innerHTML=`<div class="box"><h3>대여 업체 연결 (시제품)</h3>
+    <p>선택한 내용이에요.<br><b>러닝화 ${g.shoe}mm · 러닝복 ${g.size}<br>${g.recv==='delivery'?'숙소로 배달'+(g.addr?' ('+g.addr.replace(/[<>&]/g,'')+')':''):'매장에서 받기'}</b></p>
+    <p style="font-size:12.5px">실제 서비스에서는 이 정보로 제휴 대여 업체와 연결돼요. 지금은 시제품이라 연결되지 않아요.</p>
+    <button class="btn" id="closeSheet">확인</button></div>`;
+  $('app').appendChild(d);
+  d.addEventListener('click',ev=>{if(ev.target===d||ev.target.id==='closeSheet')d.remove()});
+}
+/* 탭 버튼: data-go 사용 */
+route();
+</script>
+</body>
+</html>
