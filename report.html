@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUN JEJU 달리는 여행자 설문 리포트</title>
+<style>
+  :root{--ink:#1d2b2a;--sub:#5b6b69;--line:#dfe8e6;--bg:#f4f8f7;--card:#fff;--brand:#0f8b7d;--brand2:#e8573f;
+    --c1:#0f8b7d;--c2:#e8573f;--c3:#f2b134;--c4:#3d6fb6;--c5:#8a5bb5;--c6:#9aa8a6;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:linear-gradient(135deg,#0f8b7d,#13a392);color:#fff;padding:44px 20px 36px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:30px}
+  header p{margin:0;opacity:.92}
+  .notice{background:#fff4e0;border:1px solid #f2c97a;color:#6b4a00;border-radius:10px;padding:12px 16px;margin:20px 0;font-size:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi b{display:block;font-size:26px;color:var(--brand)}
+  .kpi span{font-size:13px;color:var(--sub)}
+  section.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+  section.q h2{font-size:17px;margin:0 0 4px}
+  .tag{font-size:12px;color:var(--sub);margin-bottom:14px}
+  .bars .row{display:grid;grid-template-columns:minmax(120px,36%) 1fr 76px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+  .bars .track{background:#eef3f2;border-radius:6px;height:20px;overflow:hidden}
+  .bars .fill{height:100%;background:var(--brand);border-radius:6px}
+  .bars .row:first-child .fill{background:var(--brand2)}
+  .bars .val{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+  .donut{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .donut svg{width:180px;height:180px;flex:none}
+  .legend{flex:1;min-width:200px;font-size:14px}
+  .legend div{display:flex;align-items:center;gap:8px;margin:5px 0}
+  .legend i{width:12px;height:12px;border-radius:3px;flex:none}
+  .legend em{margin-left:auto;font-style:normal;color:var(--sub);font-variant-numeric:tabular-nums}
+  .analysis{margin-top:16px;padding:12px 14px;background:#f1f8f6;border-left:4px solid var(--brand);border-radius:6px;font-size:14px}
+  .analysis p{margin:2px 0}
+  .theme{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .theme h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between}
+  .theme h3 span{color:var(--brand2)}
+  .theme ul{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13px}
+  footer{text-align:center;color:var(--sub);font-size:12px;padding:28px 0 40px}
+  .insights{margin:26px 0 8px}
+  .insights h2{font-size:20px;margin:0 0 4px}
+  .insights .lead{color:var(--sub);font-size:13px;margin:0 0 12px}
+  .ins{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .ins .no{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ins h3{margin:0 0 6px;font-size:16px}
+  .ins .ev{font-size:14px;margin:3px 0}
+  .ins .ev b{color:var(--brand2)}
+  .ins .act{font-size:14px;margin:6px 0 0;padding:8px 12px;background:#f1f8f6;border-radius:6px}
+  .ins .act strong{color:var(--brand)}
+  .segments{margin:30px 0 8px}
+  .segments h2{font-size:20px;margin:0 0 4px}
+  .segments .lead{color:var(--sub);font-size:13px;margin:0 0 12px}
+  .seggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+  .seg{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:12px;padding:16px 18px}
+  .seg h3{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+  .seg h3 span{color:var(--brand2);white-space:nowrap}
+  .seg .rule{font-size:12px;color:var(--sub);margin:2px 0 10px}
+  .seg dl{margin:0;font-size:14px}
+  .seg dt{font-weight:700;color:var(--brand);margin-top:8px;font-size:13px}
+  .seg dd{margin:2px 0 0}
+  .segnote{font-size:13px;color:#6b4a00;background:#fff4e0;border:1px solid #f2c97a;border-radius:8px;padding:10px 14px;margin:12px 0 0}
+  .pdf-btn{margin-top:16px;background:#fff;color:var(--brand);border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .pdf-btn:hover{background:#eefaf7}
+  @page{size:A4 portrait;margin:12mm}
+  @media print{
+    .no-print{display:none !important}
+    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;font-size:12px}
+    header{padding:22px 0 18px;border-radius:0}
+    .wrap{max-width:none;padding:0}
+    section.q,.seg,.ins,.theme,.kpi,.analysis,.segnote,.notice{break-inside:avoid;page-break-inside:avoid}
+    .insights h2,.segments h2,.insights .lead,.segments .lead{break-after:avoid;page-break-after:avoid}
+    section.q{margin:10px 0;box-shadow:none}
+    .seggrid{grid-template-columns:1fr 1fr;gap:10px}
+    .donut svg{width:150px;height:150px}
+    footer{padding:12px 0 0}
+  }
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-row .pdf-btn{margin-top:0;text-decoration:none;display:inline-block}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>RUN JEJU 달리는 여행자 설문 리포트</h1>
+  <p>제주에서 달리며 여행하는 서비스를 위한 응답 분석 · 응답 <span id="n"></span>건</p>
+  <div class="btn-row no-print">
+    <button class="pdf-btn" type="button" onclick="window.print()">PDF로 저장</button>
+    <a class="pdf-btn" href="report.docx" download="report.docx">Word로 받기</a>
+    <a class="pdf-btn" href="report.xlsx" download="report.xlsx">Excel로 받기</a>
+  </div>
+</div></header>
+<div class="wrap">
+  <div class="notice" id="notice" hidden></div>
+  <div class="kpis" id="kpis"></div>
+  <section class="insights" id="insights"></section>
+  <section class="segments" id="segments"></section>
+  <div id="charts"></div>
+  <footer>docs/설문결과.xlsx 기준으로 자동 생성한 리포트입니다. 비율은 전체 응답자 대비이며, 복수 선택 문항은 합이 100%를 넘을 수 있습니다.</footer>
+</div>
+<script>
+const ROWS = [{"B":"일주일에 1~2번","C":"3km 미만","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"숙소 근처에서 달릴 만한 길을 모른다, 여행 일정이 빠듯해 시간을 내기 어렵다","F":"바다가 보이는 해안도로","G":"약간의 오르막이 있는 길","H":"숙소로 장비 배달, 짐 맡기기","I":"삼성 헬스, 애플 건강, 나이키 런 클럽","J":"사진만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] 달리고 나서 갈 만한 카페나 식당도 같이 추천해 주세요."},{"B":"한 달에 1~3번","C":"3~5km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"화장실이나 물 살 곳을 모른다","F":"오름 능선, 바다가 보이는 해안도로","G":"약간의 오르막이 있는 길","H":"옷 갈아입기, 샤워","I":"삼성 헬스, 애플 건강","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] 렌터카 없이도 갈 수 있는 코스인지 알고 싶어요."},{"B":"한 달에 1~3번","C":"3km 미만","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 달린 뒤 씻거나 짐을 맡길 곳이 없다","F":"오름 능선","G":"코스 정보를 보고 그때그때 고른다","H":"짐 맡기기, 옷 갈아입기, 샤워","I":"나이키 런 클럽, 스트라바, 가민 등 시계 전용 앱","J":"사진만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] I would like to know where to get water on the route."},{"B":"거의 달리지 않는다","C":"3~5km","D":"제주에서 달려 본 적이 있다","E":"화장실이나 물 살 곳을 모른다","F":"바다가 보이는 해안도로","G":"평평하고 편한 길","H":"러닝화, 러닝복 빌리기","I":"네이버, 카카오 등 지도 앱","J":"기록 캡처만이라면 괜찮다","K":"보상은 필요 없다","L":"보통이다","M":"30대","N":"[TEST] 달린 뒤 샤워할 수 있는 곳 정보가 필요해요."},{"B":"일주일에 3번 이상","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"어려운 점이 없다","F":"오름 능선","G":"약간의 오르막이 있는 길","H":"짐 맡기기","I":"나이키 런 클럽","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"40대","N":"[TEST] 코스별 거리, 누적 고도, 노면 정보를 보고 싶어요."},{"B":"한 달에 1~3번","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"달린 뒤 씻거나 짐을 맡길 곳이 없다","F":"바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워, 짐 맡기기","I":"나이키 런 클럽, 삼성 헬스, 애플 건강","J":"두 가지 모두 괜찮다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] English signs and route info would help a lot."},{"B":"일주일에 3번 이상","C":"3~5km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"오르막, 돌길, 흙길인지 미리 알기 어렵다, 여행 일정이 빠듯해 시간을 내기 어렵다","F":"바다가 보이는 해안도로, 숲길, 삼림욕장","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워","I":"삼성 헬스, 애플 건강, 스트라바","J":"사진만이라면 괜찮다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] 코스의 난이도와 오르막 정보가 꼭 있었으면 좋겠어요."},{"B":"거의 달리지 않는다","C":"5~10km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"달린 뒤 씻거나 짐을 맡길 곳이 없다, 화장실이나 물 살 곳을 모른다","F":"상관없다","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워, 마사지건 등 회복 장비","I":"네이버, 카카오 등 지도 앱, 삼성 헬스, 애플 건강","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"40대","N":"[TEST] 유모차를 끌고 갈 수 있는 평지 코스가 있으면 좋겠어요."},{"B":"일주일에 3번 이상","C":"10km 이상","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"숙소 근처에서 달릴 만한 길을 모른다, 화장실이나 물 살 곳을 모른다","F":"오름 능선, 바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"숙소로 장비 배달, 마사지건 등 회복 장비","I":"가민 등 시계 전용 앱, 스트라바, 나이키 런 클럽","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"보통이다","M":"20대 이하","N":"[TEST] 오름 능선이나 트레일 코스의 고도 정보가 자세했으면 좋겠어요."},{"B":"일주일에 3번 이상","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"숙소 근처에서 달릴 만한 길을 모른다","F":"바다가 보이는 해안도로, 한적한 마을 골목","G":"평평하고 편한 길","H":"러닝화, 러닝복 빌리기","I":"가민 등 시계 전용 앱, 스트라바, 삼성 헬스, 애플 건강","J":"사진만이라면 괜찮다","K":"러닝 장비 대여 할인","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 3번 이상","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 숙소 근처에서 달릴 만한 길을 모른다","F":"바다가 보이는 해안도로","G":"약간의 오르막이 있는 길","H":"필요한 것이 없다","I":"나이키 런 클럽, 스트라바","J":"기록 캡처만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] 코스의 난이도와 오르막 정보가 꼭 있었으면 좋겠어요."},{"B":"일주일에 3번 이상","C":"3km 미만","D":"제주에서 달려 본 적이 있다","E":"러닝화, 러닝복을 챙겨 오지 못한다","F":"바다가 보이는 해안도로","G":"평평하고 편한 길","H":"마사지건 등 회복 장비","I":"쓰는 앱이 없다","J":"사진만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"50대 이상","N":"[TEST] 쉬어 갈 벤치와 화장실 위치를 알고 싶어요."},{"B":"일주일에 3번 이상","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"어디를 달려야 할지 코스를 모른다","F":"오름 능선, 한적한 마을 골목","G":"코스 정보를 보고 그때그때 고른다","H":"숙소로 장비 배달, 마사지건 등 회복 장비","I":"스트라바, 삼성 헬스, 애플 건강, 나이키 런 클럽","J":"기록 캡처만이라면 괜찮다","K":"러닝 장비 대여 할인","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] "},{"B":"한 달에 1~3번","C":"5~10km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"달린 뒤 씻거나 짐을 맡길 곳이 없다","F":"바다가 보이는 해안도로, 한적한 마을 골목","G":"평평하고 편한 길","H":"필요한 것이 없다","I":"쓰는 앱이 없다","J":"사진만이라면 괜찮다","K":"보상은 필요 없다","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] 달리는 동안 짐을 맡길 곳이 있으면 좋겠어요."},{"B":"한 달에 1~3번","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"화장실이나 물 살 곳을 모른다, 러닝화, 러닝복을 챙겨 오지 못한다","F":"바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"짐 맡기기, 숙소로 장비 배달","I":"스트라바","J":"두 가지 모두 괜찮다","K":"보상은 필요 없다","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 1~2번","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 숙소 근처에서 달릴 만한 길을 모른다","F":"도심 산책로, 공원, 바다가 보이는 해안도로","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워","I":"나이키 런 클럽, 스트라바, 네이버, 카카오 등 지도 앱","J":"사진만이라면 괜찮다","K":"근처 카페 음료 할인","L":"보통이다","M":"40대","N":"[TEST] 숙소 위치만 넣으면 가까운 코스가 나오면 좋겠어요."},{"B":"일주일에 1~2번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 여행 일정이 빠듯해 시간을 내기 어렵다","F":"숲길, 삼림욕장","G":"코스 정보를 보고 그때그때 고른다","H":"마사지건 등 회복 장비, 옷 갈아입기, 샤워","I":"스트라바, 네이버, 카카오 등 지도 앱, 삼성 헬스, 애플 건강","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] 달린 뒤 샤워할 수 있는 곳 정보가 필요해요."},{"B":"거의 달리지 않는다","C":"3~5km","D":"제주에서 달려 본 적이 있다","E":"숙소 근처에서 달릴 만한 길을 모른다, 오르막, 돌길, 흙길인지 미리 알기 어렵다","F":"숲길, 삼림욕장","G":"오르막과 흙길도 괜찮다, 도전적인 길","H":"옷 갈아입기, 샤워, 짐 맡기기","I":"쓰는 앱이 없다","J":"기록 캡처만이라면 괜찮다","K":"근처 식당 할인","L":"이용하지 않을 것 같다","M":"50대 이상","N":"[TEST] 무리하지 않는 완만한 코스를 알려 주면 좋겠어요."},{"B":"한 달에 1~3번","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"어려운 점이 없다","F":"숲길, 삼림욕장, 한적한 마을 골목","G":"평평하고 편한 길","H":"필요한 것이 없다","I":"쓰는 앱이 없다","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] 유모차를 끌고 갈 수 있는 평지 코스가 있으면 좋겠어요."},{"B":"거의 달리지 않는다","C":"10km 이상","D":"제주에서 달려 본 적이 있다","E":"차, 바람, 어두운 길이 걱정된다","F":"숲길, 삼림욕장, 한적한 마을 골목","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워","I":"스트라바, 삼성 헬스, 애플 건강, 가민 등 시계 전용 앱","J":"두 가지 모두 괜찮다","K":"보상은 필요 없다","L":"이용해 볼 것 같다","M":"50대 이상","N":"[TEST] 한국어 지도 앱은 어려워서 간단한 지도가 필요해요."},{"B":"거의 달리지 않는다","C":"3~5km","D":"여행 중에는 달릴 생각이 없다","E":"화장실이나 물 살 곳을 모른다","F":"바다가 보이는 해안도로","G":"평평하고 편한 길","H":"짐 맡기기","I":"네이버, 카카오 등 지도 앱, 삼성 헬스, 애플 건강","J":"두 가지 모두 괜찮다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] "},{"B":"한 달에 1~3번","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"러닝화, 러닝복을 챙겨 오지 못한다","F":"오름 능선, 바다가 보이는 해안도로","G":"오르막과 흙길도 괜찮다, 도전적인 길","H":"옷 갈아입기, 샤워","I":"쓰는 앱이 없다","J":"두 가지 모두 괜찮다","K":"근처 식당 할인","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] I would like to know where to get water on the route."},{"B":"한 달에 1~3번","C":"10km 이상","D":"제주 말고 다른 여행지에서 달려 봤다","E":"오르막, 돌길, 흙길인지 미리 알기 어렵다","F":"바다가 보이는 해안도로, 숲길, 삼림욕장","G":"오르막과 흙길도 괜찮다, 도전적인 길","H":"러닝화, 러닝복 빌리기","I":"나이키 런 클럽, 스트라바","J":"두 가지 모두 괜찮다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] I would like to know where to get water on the route."},{"B":"일주일에 3번 이상","C":"3km 미만","D":"여행 중에는 달릴 생각이 없다","E":"화장실이나 물 살 곳을 모른다, 숙소 근처에서 달릴 만한 길을 모른다","F":"숲길, 삼림욕장","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워","I":"네이버, 카카오 등 지도 앱","J":"기록 캡처만이라면 괜찮다","K":"근처 식당 할인","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] "},{"B":"한 달에 1~3번","C":"3km 미만","D":"제주에서 달려 본 적이 있다","E":"여행 일정이 빠듯해 시간을 내기 어렵다","F":"오름 능선","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워, 러닝화, 러닝복 빌리기","I":"나이키 런 클럽, 가민 등 시계 전용 앱, 스트라바","J":"기록 캡처만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"40대","N":"[TEST] 러닝화를 안 가져와도 빌릴 수 있으면 좋겠어요."},{"B":"한 달에 1~3번","C":"5~10km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"차, 바람, 어두운 길이 걱정된다, 화장실이나 물 살 곳을 모른다","F":"상관없다","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워, 짐 맡기기","I":"스트라바, 네이버, 카카오 등 지도 앱, 삼성 헬스, 애플 건강","J":"기록 캡처만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] "},{"B":"일주일에 1~2번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"어디를 달려야 할지 코스를 모른다","F":"한적한 마을 골목","G":"코스 정보를 보고 그때그때 고른다","H":"러닝화, 러닝복 빌리기","I":"삼성 헬스, 애플 건강, 가민 등 시계 전용 앱","J":"두 가지 모두 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] 숙소 위치만 넣으면 가까운 코스가 나오면 좋겠어요."},{"B":"일주일에 1~2번","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"어디를 달려야 할지 코스를 모른다","F":"도심 산책로, 공원","G":"평평하고 편한 길","H":"짐 맡기기","I":"쓰는 앱이 없다","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"40대","N":"[TEST] 무리하지 않는 완만한 코스를 알려 주면 좋겠어요."},{"B":"일주일에 3번 이상","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 어디를 달려야 할지 코스를 모른다","F":"숲길, 삼림욕장, 오름 능선","G":"평평하고 편한 길","H":"러닝화, 러닝복 빌리기, 옷 갈아입기, 샤워","I":"삼성 헬스, 애플 건강, 스트라바","J":"기록 캡처만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] 러닝화를 안 가져와도 빌릴 수 있으면 좋겠어요."},{"B":"한 달에 1~3번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"숙소 근처에서 달릴 만한 길을 모른다, 화장실이나 물 살 곳을 모른다","F":"숲길, 삼림욕장","G":"약간의 오르막이 있는 길","H":"마사지건 등 회복 장비, 짐 맡기기","I":"쓰는 앱이 없다","J":"번거로워서 인증은 하지 않을 것 같다","K":"러닝 장비 대여 할인","L":"보통이다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 1~2번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"어디를 달려야 할지 코스를 모른다, 오르막, 돌길, 흙길인지 미리 알기 어렵다","F":"바다가 보이는 해안도로, 숲길, 삼림욕장","G":"코스 정보를 보고 그때그때 고른다","H":"필요한 것이 없다","I":"스트라바, 삼성 헬스, 애플 건강","J":"사진만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] 달리고 나서 사진 찍기 좋은 포인트도 알려 주면 좋겠어요."},{"B":"거의 달리지 않는다","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"어려운 점이 없다","F":"숲길, 삼림욕장, 바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"필요한 것이 없다","I":"삼성 헬스, 애플 건강","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] 무리하지 않는 완만한 코스를 알려 주면 좋겠어요."},{"B":"일주일에 1~2번","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"차, 바람, 어두운 길이 걱정된다","F":"오름 능선, 도심 산책로, 공원","G":"코스 정보를 보고 그때그때 고른다","H":"러닝화, 러닝복 빌리기, 숙소로 장비 배달","I":"삼성 헬스, 애플 건강, 나이키 런 클럽","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] English signs and route info would help a lot."},{"B":"일주일에 1~2번","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"어디를 달려야 할지 코스를 모른다","F":"숲길, 삼림욕장","G":"평평하고 편한 길","H":"러닝화, 러닝복 빌리기, 마사지건 등 회복 장비","I":"나이키 런 클럽, 네이버, 카카오 등 지도 앱","J":"번거로워서 인증은 하지 않을 것 같다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] 숙소 위치만 넣으면 가까운 코스가 나오면 좋겠어요."},{"B":"일주일에 3번 이상","C":"5~10km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 차, 바람, 어두운 길이 걱정된다","F":"상관없다","G":"코스 정보를 보고 그때그때 고른다","H":"마사지건 등 회복 장비, 러닝화, 러닝복 빌리기","I":"네이버, 카카오 등 지도 앱, 스트라바","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] 코스별 거리, 누적 고도, 노면 정보를 보고 싶어요."},{"B":"일주일에 1~2번","C":"3~5km","D":"여행 중에는 달릴 생각이 없다","E":"차, 바람, 어두운 길이 걱정된다, 여행 일정이 빠듯해 시간을 내기 어렵다","F":"바다가 보이는 해안도로","G":"약간의 오르막이 있는 길","H":"러닝화, 러닝복 빌리기","I":"스트라바, 가민 등 시계 전용 앱, 네이버, 카카오 등 지도 앱","J":"사진만이라면 괜찮다","K":"근처 식당 할인","L":"이용해 볼 것 같다","M":"40대","N":"[TEST] 달리고 나서 사진 찍기 좋은 포인트도 알려 주면 좋겠어요."},{"B":"일주일에 1~2번","C":"3~5km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 러닝화, 러닝복을 챙겨 오지 못한다","F":"오름 능선","G":"약간의 오르막이 있는 길","H":"옷 갈아입기, 샤워","I":"네이버, 카카오 등 지도 앱, 나이키 런 클럽","J":"기록 캡처만이라면 괜찮다","K":"근처 카페 음료 할인","L":"이용해 볼 것 같다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 1~2번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"차, 바람, 어두운 길이 걱정된다, 오르막, 돌길, 흙길인지 미리 알기 어렵다","F":"바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"필요한 것이 없다","I":"쓰는 앱이 없다","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 식당 할인","L":"보통이다","M":"40대","N":"[TEST] 쉬어 갈 벤치와 화장실 위치를 알고 싶어요."},{"B":"일주일에 3번 이상","C":"3~5km","D":"제주에서 달려 본 적이 있다","E":"숙소 근처에서 달릴 만한 길을 모른다, 화장실이나 물 살 곳을 모른다","F":"상관없다","G":"코스 정보를 보고 그때그때 고른다","H":"짐 맡기기","I":"삼성 헬스, 애플 건강, 네이버, 카카오 등 지도 앱","J":"사진만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] 코스의 난이도와 오르막 정보가 꼭 있었으면 좋겠어요."},{"B":"거의 달리지 않는다","C":"3~5km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"오르막, 돌길, 흙길인지 미리 알기 어렵다, 화장실이나 물 살 곳을 모른다","F":"바다가 보이는 해안도로, 도심 산책로, 공원","G":"약간의 오르막이 있는 길","H":"숙소로 장비 배달","I":"스트라바, 네이버, 카카오 등 지도 앱","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 식당 할인","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] 숙소 위치만 넣으면 가까운 코스가 나오면 좋겠어요."},{"B":"한 달에 1~3번","C":"5~10km","D":"여행 중에는 달릴 생각이 없다","E":"여행 일정이 빠듯해 시간을 내기 어렵다","F":"도심 산책로, 공원","G":"평평하고 편한 길","H":"짐 맡기기","I":"삼성 헬스, 애플 건강","J":"기록 캡처만이라면 괜찮다","K":"근처 카페 음료 할인","L":"보통이다","M":"40대","N":"[TEST] 아이와 함께라 차가 없는 안전한 길이 중요해요."},{"B":"한 달에 1~3번","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"여행 일정이 빠듯해 시간을 내기 어렵다","F":"바다가 보이는 해안도로","G":"평평하고 편한 길","H":"마사지건 등 회복 장비, 옷 갈아입기, 샤워","I":"나이키 런 클럽","J":"기록 캡처만이라면 괜찮다","K":"근처 식당 할인","L":"보통이다","M":"20대 이하","N":"[TEST] 러닝화를 안 가져와도 빌릴 수 있으면 좋겠어요."},{"B":"일주일에 3번 이상","C":"3~5km","D":"달리고 싶었지만 여행 중에는 못 달렸다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 달린 뒤 씻거나 짐을 맡길 곳이 없다","F":"오름 능선, 바다가 보이는 해안도로","G":"평평하고 편한 길","H":"짐 맡기기","I":"나이키 런 클럽, 스트라바","J":"사진만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 1~2번","C":"10km 이상","D":"제주에서 달려 본 적이 있다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 차, 바람, 어두운 길이 걱정된다","F":"바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워, 짐 맡기기","I":"삼성 헬스, 애플 건강, 스트라바","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"이용해 볼 것 같다","M":"30대","N":"[TEST] "},{"B":"일주일에 1~2번","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 오르막, 돌길, 흙길인지 미리 알기 어렵다","F":"오름 능선, 바다가 보이는 해안도로","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워","I":"나이키 런 클럽, 네이버, 카카오 등 지도 앱, 스트라바","J":"번거로워서 인증은 하지 않을 것 같다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] 달린 뒤 샤워할 수 있는 곳 정보가 필요해요."},{"B":"거의 달리지 않는다","C":"3~5km","D":"여행 중에는 달릴 생각이 없다","E":"러닝화, 러닝복을 챙겨 오지 못한다, 달린 뒤 씻거나 짐을 맡길 곳이 없다","F":"숲길, 삼림욕장","G":"평평하고 편한 길","H":"옷 갈아입기, 샤워","I":"쓰는 앱이 없다","J":"번거로워서 인증은 하지 않을 것 같다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"40대","N":"[TEST] 달리는 동안 짐을 맡길 곳이 있으면 좋겠어요."},{"B":"거의 달리지 않는다","C":"5~10km","D":"제주에서 달려 본 적이 있다","E":"어디를 달려야 할지 코스를 모른다","F":"숲길, 삼림욕장, 오름 능선","G":"코스 정보를 보고 그때그때 고른다","H":"옷 갈아입기, 샤워","I":"삼성 헬스, 애플 건강, 가민 등 시계 전용 앱","J":"두 가지 모두 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"30대","N":"[TEST] 달린 뒤 샤워할 수 있는 곳 정보가 필요해요."},{"B":"한 달에 1~3번","C":"3~5km","D":"제주 말고 다른 여행지에서 달려 봤다","E":"여행 일정이 빠듯해 시간을 내기 어렵다, 차, 바람, 어두운 길이 걱정된다","F":"오름 능선, 숲길, 삼림욕장","G":"약간의 오르막이 있는 길","H":"숙소로 장비 배달, 옷 갈아입기, 샤워","I":"나이키 런 클럽, 스트라바, 네이버, 카카오 등 지도 앱","J":"사진만이라면 괜찮다","K":"근처 식당 할인","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] 커플 여행이라 같이 달릴 수 있는 쉬운 코스가 있으면 좋겠어요."},{"B":"일주일에 1~2번","C":"3km 미만","D":"여행 중에는 달릴 생각이 없다","E":"숙소 근처에서 달릴 만한 길을 모른다","F":"바다가 보이는 해안도로, 숲길, 삼림욕장","G":"코스 정보를 보고 그때그때 고른다","H":"숙소로 장비 배달","I":"스트라바, 네이버, 카카오 등 지도 앱","J":"기록 캡처만이라면 괜찮다","K":"근처 카페 음료 할인","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] "},{"B":"일주일에 3번 이상","C":"3km 미만","D":"제주에서 달려 본 적이 있다","E":"어려운 점이 없다","F":"한적한 마을 골목, 오름 능선","G":"오르막과 흙길도 괜찮다, 도전적인 길","H":"마사지건 등 회복 장비, 옷 갈아입기, 샤워","I":"쓰는 앱이 없다","J":"기록 캡처만이라면 괜찮다","K":"기념 배지, 기록 카드","L":"꼭 이용하고 싶다","M":"20대 이하","N":"[TEST] 달린 뒤 샤워할 수 있는 곳 정보가 필요해요."}];
+const COLS = {Q1:'B',Q2:'C',Q3:'D',Q4:'E',Q5:'F',Q6:'G',Q7:'H',Q8:'I',Q9:'J',Q10:'K',Q11:'L',Q12:'M',Q13:'N'};
+const TITLES = {};
+const N = ROWS.length;
+document.getElementById('n').textContent = N;
+const OPTS = {
+  Q4:['어디를 달려야 할지 코스를 모른다','숙소 근처에서 달릴 만한 길을 모른다','오르막, 돌길, 흙길인지 미리 알기 어렵다','차, 바람, 어두운 길이 걱정된다','화장실이나 물 살 곳을 모른다','러닝화, 러닝복을 챙겨 오지 못한다','달린 뒤 씻거나 짐을 맡길 곳이 없다','여행 일정이 빠듯해 시간을 내기 어렵다','어려운 점이 없다'],
+  Q5:['바다가 보이는 해안도로','숲길, 삼림욕장','오름 능선','한적한 마을 골목','도심 산책로, 공원','상관없다'],
+  Q7:['러닝화, 러닝복 빌리기','숙소로 장비 배달','짐 맡기기','옷 갈아입기, 샤워','마사지건 등 회복 장비','필요한 것이 없다'],
+  Q8:['나이키 런 클럽','스트라바','삼성 헬스, 애플 건강','가민 등 시계 전용 앱','네이버, 카카오 등 지도 앱','쓰는 앱이 없다']
+};
+const ORDER = {
+  Q1:['거의 달리지 않는다','한 달에 1~3번','일주일에 1~2번','일주일에 3번 이상'],
+  Q2:['3km 미만','3~5km','5~10km','10km 이상'],
+  Q12:['20대 이하','30대','40대','50대 이상'],
+  Q11:['꼭 이용하고 싶다','이용해 볼 것 같다','보통이다','이용하지 않을 것 같다']
+};
+const pct = n => Math.round(n / N * 1000) / 10;
+function countSingle(q){
+  const m = {}; ROWS.forEach(r => { const v = (r[COLS[q]]||'').trim(); if(v) m[v] = (m[v]||0)+1; });
+  let arr = Object.entries(m).map(([label,n])=>({label,n}));
+  if (ORDER[q]) { ORDER[q].forEach(l => { if(!m[l]) arr.push({label:l,n:0}); }); arr.sort((a,b)=>ORDER[q].indexOf(a.label)-ORDER[q].indexOf(b.label)); }
+  else arr.sort((a,b)=>b.n-a.n);
+  return arr;
+}
+function countMulti(q){
+  return OPTS[q].map(label => ({label, n: ROWS.filter(r => (r[COLS[q]]||'').includes(label)).length})).sort((a,b)=>b.n-a.n);
+}
+const sorted = a => a.slice().sort((x,y)=>y.n-x.n);
+const fmt = o => `${o.label}(${pct(o.n)}%)`;
+const COLORS = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
+
+function barsHTML(data){
+  const max = Math.max(...data.map(d=>d.n),1);
+  return '<div class="bars">' + data.map(d => `<div class="row"><div>${d.label}</div><div class="track"><div class="fill" style="width:${d.n/max*100}%"></div></div><div class="val">${d.n}명 · ${pct(d.n)}%</div></div>`).join('') + '</div>';
+}
+function donutHTML(data){
+  const R=70, C=2*Math.PI*R; let off=0;
+  const tot = data.reduce((s,d)=>s+d.n,0)||1;
+  const segs = data.map((d,i)=>{ const len = d.n/tot*C; const s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="30" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off += len; return s; }).join('');
+  const legend = data.map((d,i)=>`<div><i style="background:${COLORS[i%COLORS.length]}"></i>${d.label}<em>${d.n}명 · ${pct(d.n)}%</em></div>`).join('');
+  return `<div class="donut"><svg viewBox="0 0 180 180">${segs}<text x="90" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2b2a">${N}</text><text x="90" y="106" text-anchor="middle" font-size="12" fill="#5b6b69">응답</text></svg><div class="legend">${legend}</div></div>`;
+}
+function card(q, title, kind, data, lines, note){
+  const el = document.createElement('section'); el.className='q';
+  el.innerHTML = `<h2>${title}</h2><div class="tag">${note}</div>${kind==='donut'?donutHTML(data):barsHTML(data)}<div class="analysis">${lines.map(l=>`<p>${l}</p>`).join('')}</div>`;
+  document.getElementById('charts').appendChild(el);
+}
+const HEAD = {"B":"Q1. 평소 얼마나 자주 달리나요?","C":"Q2. 한 번 달릴 때 보통 몇 km를 달리나요?","D":"Q3. 여행 중에 달려 본 경험이 있나요?","E":"Q4. 제주에서 달리려 할 때 가장 어려운 점은 무엇인가요? (최대 2개 선택)","F":"Q5. 제주에서 어떤 풍경 속을 달리고 싶나요? (최대 2개 선택)","G":"Q6. 어떤 길을 가장 선호하나요?","H":"Q7. 달리기 전후에 가장 필요한 서비스는 무엇인가요? (최대 2개 선택)","I":"Q8. 달리기 기록에 쓰는 앱은 무엇인가요? (모두 선택)","J":"Q9. 완주 인증을 위해 도착 표지판 사진과 러닝 앱 기록 캡처를 올리는 것은 어떤가요?","K":"Q10. 완주하면 받고 싶은 보상은 무엇인가요?","L":"Q11. 조건(거리, 힘든 정도, 풍경, 숙소 위치)만 고르면 맞는 코스 3곳을 추천하는 웹사이트가 있다면 이용하시겠어요?","M":"Q12. 연령대는 어떻게 되나요?","N":"Q13. 제주에서 달리며 겪은 불편이나 있었으면 하는 기능을 자유롭게 적어 주세요. (선택)"};
+const title = q => HEAD[COLS[q]];
+const SINGLE = '단일 선택 · 응답자 대비 비율', MULTI = '복수 선택 · 응답자 대비 비율';
+
+// ---- 문항별 분석 ----
+(function build(){
+  const d = {};
+  // 알림
+  const tests = ROWS.filter(r => (r[COLS.Q13]||'').startsWith('[TEST]')).length;
+  if (tests) { const n = document.getElementById('notice'); n.hidden = false; n.textContent = `이 리포트의 응답 ${N}건 중 ${tests}건은 도구 점검용 테스트 응답([TEST])입니다. 실제 설문 결과로 발표·인용하지 마세요.`; }
+
+  // KPI
+  const freq = countSingle('Q1'), q11 = countSingle('Q11'), q3 = countSingle('Q3'), q9 = countSingle('Q9');
+  const posi = q11.filter(x=>x.label.startsWith('꼭')||x.label.startsWith('이용해')).reduce((s,x)=>s+x.n,0);
+  const heavy = freq.filter(x=>x.label.startsWith('일주일에 3번')).reduce((s,x)=>s+x.n,0);
+  const travelRun = q3.filter(x=>x.label.startsWith('제주에서')||x.label.startsWith('제주 말고')).reduce((s,x)=>s+x.n,0);
+  const certOk = q9.filter(x=>!x.label.startsWith('번거로워서')).reduce((s,x)=>s+x.n,0);
+  document.getElementById('kpis').innerHTML = [
+    [N+'명','전체 응답자'],[pct(posi)+'%','코스 추천 사이트 이용 의향'],[pct(travelRun)+'%','여행 중 달려 본 경험'],[pct(certOk)+'%','완주 인증 수용(일부 포함)'],[pct(heavy)+'%','주 3회 이상 러너']
+  ].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+
+  // Q1
+  let a = freq, s = sorted(a), t = s[0];
+  card('Q1', title('Q1'), 'donut', a, [
+    `가장 많은 응답은 '${t.label}'(${pct(t.n)}%)입니다.`,
+    `주 1회 이상 달리는 응답자는 ${pct(a.filter(x=>x.label.startsWith('일주일')).reduce((s,x)=>s+x.n,0))}%로, 달리기가 생활에 자리 잡은 사람이 중심입니다.`,
+    `거의 달리지 않는 응답자는 ${pct(a.find(x=>x.label.startsWith('거의')).n)}%로 소수입니다.`], SINGLE);
+  // Q2
+  a = countSingle('Q2'); s = sorted(a); t = s[0];
+  card('Q2', title('Q2'), 'bar', a, [
+    `한 번에 달리는 거리는 '${t.label}'(${pct(t.n)}%)가 가장 많습니다.`,
+    `5km 이상 달리는 응답자는 ${pct(a.filter(x=>x.label.startsWith('5')||x.label.startsWith('10')).reduce((s,x)=>s+x.n,0))}%입니다.`,
+    `코스는 3~10km 구간을 중심으로 구성하고, 10km 이상은 별도 도전 코스로 두는 편이 좋습니다.`], SINGLE);
+  // Q3
+  a = q3; s = sorted(a); t = s[0];
+  card('Q3', title('Q3'), 'donut', a, [
+    `'${t.label}'가 ${pct(t.n)}%로 가장 많습니다.`,
+    `여행 중 달리고 싶었지만 못 달린 응답자는 ${pct(a.find(x=>x.label.startsWith('달리고 싶었지만')).n)}%로, 서비스가 해결할 수 있는 잠재 수요입니다.`], SINGLE);
+  // Q4
+  a = countMulti('Q4'); s = a;
+  card('Q4', title('Q4'), 'bar', a, [
+    `가장 큰 어려움은 '${s[0].label}'(${pct(s[0].n)}%), 다음은 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `상위 3개는 '${s[0].label}', '${s[1].label}', '${s[2].label}'로, 일정·편의시설·숙소 주변 길처럼 현장에서 필요한 정보가 부족하다는 점이 공통입니다.`,
+    `코스 상세 화면에 소요 시간, 화장실·급수대 위치, 숙소에서 가까운 코스를 우선 보여 주는 것이 좋습니다.`], MULTI);
+  // Q5
+  a = countMulti('Q5'); s = a;
+  card('Q5', title('Q5'), 'bar', a, [
+    `선호 풍경 1위는 '${s[0].label}'(${pct(s[0].n)}%), 2위는 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `'${s[s.length-1].label}'은(는) ${pct(s[s.length-1].n)}%로 가장 낮아, 코스 추천 조건의 풍경 필터는 상위 항목부터 보여 주는 것이 좋습니다.`], MULTI);
+  // Q6
+  a = countSingle('Q6'); s = sorted(a); t = s[0];
+  card('Q6', title('Q6'), 'donut', a, [
+    `선호하는 길은 '${t.label}'(${pct(t.n)}%)이 가장 많습니다.`,
+    `'코스 정보를 보고 고른다'와 '평평한 길'이 합쳐 ${pct(a.filter(x=>x.label.startsWith('코스 정보')||x.label.startsWith('평평')).reduce((s,x)=>s+x.n,0))}%이고, 오르막·흙길 도전은 ${pct(a.find(x=>x.label.startsWith('오르막과')).n)}%에 그칩니다. 난이도를 미리 알려 주는 정보가 중요합니다.`], SINGLE);
+  // Q7
+  a = countMulti('Q7'); s = a;
+  card('Q7', title('Q7'), 'bar', a, [
+    `가장 필요한 서비스는 '${s[0].label}'(${pct(s[0].n)}%), 그다음은 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `짐 보관·샤워·장비 대여처럼 달리기 전후의 불편을 줄이는 서비스에 수요가 몰립니다.`,
+    `제휴 업체 연계 시 상위 두 항목을 먼저 검토하는 것이 좋습니다.`], MULTI);
+  // Q8
+  a = countMulti('Q8'); s = a;
+  card('Q8', title('Q8'), 'bar', a, [
+    `가장 많이 쓰는 앱은 '${s[0].label}'(${pct(s[0].n)}%), 다음은 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `앱이 다양해 기록 연동보다 기록 화면 캡처 인증이 현실적입니다.`], MULTI);
+  // Q9
+  a = q9; s = sorted(a); t = s[0];
+  card('Q9', title('Q9'), 'donut', a, [
+    `가장 많은 응답은 '${t.label}'(${pct(t.n)}%)입니다.`,
+    `'번거로워서 인증하지 않겠다'는 ${pct(a.find(x=>x.label.startsWith('번거로워서')).n)}%로, 인증 절차는 간소하게 유지해야 합니다.`,
+    `사진과 캡처 중 하나만 내도 인증되도록 선택지를 두는 방안을 검토하세요.`], SINGLE);
+  // Q10
+  a = countSingle('Q10'); s = sorted(a);
+  card('Q10', title('Q10'), 'bar', s, [
+    `받고 싶은 보상 1위는 '${s[0].label}'(${pct(s[0].n)}%), 2위는 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `지역 상권 할인과 기념 배지·기록 카드가 상위를 차지해, 제주 지역 업체와의 제휴와 수집 요소를 함께 설계할 수 있습니다.`], SINGLE);
+  // Q11
+  a = q11;
+  card('Q11', title('Q11'), 'donut', a, [
+    `이용 의향('꼭 이용'+'이용해 볼 것 같다')은 ${pct(posi)}%입니다.`,
+    `'이용하지 않을 것 같다'는 ${pct(a.find(x=>x.label.startsWith('이용하지')).n)}%에 그칩니다.`,
+    `조건 선택 → 코스 3곳 추천 방식은 수요가 충분한 것으로 보입니다.`], SINGLE);
+  // Q12
+  a = countSingle('Q12'); s = sorted(a);
+  card('Q12', title('Q12'), 'bar', a, [
+    `연령대는 '${s[0].label}'(${pct(s[0].n)}%)가 가장 많고, 다음은 '${s[1].label}'(${pct(s[1].n)}%)입니다.`,
+    `50대 이상은 ${pct(a.find(x=>x.label.startsWith('50')).n)}%로 적어, 고연령층 의견은 따로 확인이 필요합니다.`], SINGLE);
+
+  // ---- 핵심 인사이트 5가지 ----
+  (function insights(){
+    const g = (arr, pre) => arr.find(x => x.label.startsWith(pre)).n;
+    const q4 = countMulti('Q4'), q5 = countMulti('Q5'), q7 = countMulti('Q7');
+    const q6 = countSingle('Q6'), q10 = countSingle('Q10');
+    const find = (arr, pre) => g(arr, pre);
+    const sumP = (arr, pres) => pct(arr.filter(x => pres.some(p => x.label.startsWith(p))).reduce((s,x)=>s+x.n,0));
+    const certNo = pct(find(q9, '번거로워서')), certOk2 = pct(N - find(q9, '번거로워서'));
+    const nSite = sumP(q11, ['꼭','이용해']), nDefinite = pct(find(q11, '꼭'));
+    const infoPick = pct(find(q6, '코스 정보')), flat = pct(find(q6, '평평'));
+    const shower = pct(find(q7, '옷 갈아입기')), bag = pct(find(q7, '짐 맡기기')), restroom = pct(find(q4, '화장실'));
+    const timeHard = pct(find(q4, '여행 일정')), nearHard = pct(find(q4, '숙소 근처'));
+    const stay = ROWS.filter(r => /숙소/.test((r[COLS.Q13]||''))).length;
+    const coast = pct(find(q5, '바다가')), forest = pct(find(q5, '숲길')), oreum = pct(find(q5, '오름'));
+    const cafe = pct(find(q10, '근처 카페')), food = pct(find(q10, '근처 식당')), badge = pct(find(q10, '기념 배지'));
+    const items = [
+      ['코스를 “찾아 주는” 서비스에 수요가 있다',
+        [`코스 추천 사이트 이용 의향 <b>${nSite}%</b> (꼭 이용 ${nDefinite}%)`, `달리는 길을 정보를 보고 고른다는 응답 <b>${infoPick}%</b>, 평평한 길 선호 <b>${flat}%</b>`],
+        '조건(거리·난이도·풍경·숙소 위치)만 고르면 코스 3곳을 추천하는 화면을 첫 화면의 핵심 기능으로 두고, 코스마다 난이도 라벨을 표시합니다.'],
+      ['달린 뒤의 샤워·짐 보관이 가장 큰 숙제다',
+        [`필요한 서비스 1위 옷 갈아입기·샤워 <b>${shower}%</b>, 2위 짐 맡기기 <b>${bag}%</b>`, `화장실·물 살 곳을 모른다 <b>${restroom}%</b>`],
+        '코스 상세에 근처 샤워·짐 보관 제휴 장소와 화장실·급수대 위치를 지도로 보여 주고, 제휴 장소를 우선 확보합니다.'],
+      ['시간이 없고 숙소 근처 길을 모른다',
+        [`가장 큰 어려움 1위 여행 일정이 빠듯함 <b>${timeHard}%</b>, 숙소 근처 길을 모름 <b>${nearHard}%</b>`, `자유 의견에서 숙소 위치 기반 추천 요청 <b>${stay}건</b>`],
+        '숙소 위치와 가용 시간(30분·1시간 등)을 입력하면 걸어서 갈 수 있는 코스를 소요 시간과 함께 추천합니다.'],
+      ['제주다운 풍경, 그중에서도 해안도로',
+        [`선호 풍경 해안도로 <b>${coast}%</b>, 숲길 <b>${forest}%</b>, 오름 능선 <b>${oreum}%</b>`],
+        '풍경 필터의 기본 정렬을 해안도로 → 숲길 → 오름 순으로 하고, 오름 코스에는 고도·노면 정보를 함께 보여 줍니다.'],
+      ['인증은 쉽게, 보상은 지역 상권과 수집 요소로',
+        [`완주 인증 수용 <b>${certOk2}%</b>, 번거로워서 하지 않음 <b>${certNo}%</b>`, `원하는 보상 카페 할인 <b>${cafe}%</b>, 식당 할인 ${food}%, 기념 배지·기록 카드 <b>${badge}%</b>`],
+        '인증은 사진 또는 기록 캡처 중 하나만 올려도 되게 하고, 완주 시 기념 배지와 근처 카페 할인 쿠폰을 자동으로 발급합니다.']
+    ];
+    const el = document.getElementById('insights');
+    el.innerHTML = `<h2>핵심 인사이트 5가지</h2><p class="lead">아래 그래프의 응답 ${N}건에서 뽑은 결론입니다. 수치는 응답자 대비 비율입니다.</p>` +
+      items.map((it,i) => `<div class="ins"><div class="no">${i+1}</div><div><h3>${it[0]}</h3>${it[1].map(e=>`<p class="ev">근거 · ${e}</p>`).join('')}<p class="act"><strong>앱 반영</strong> · ${it[2]}</p></div></div>`).join('');
+  })();
+  // ---- 응답자 대표 그룹 ----
+  (function segments(){
+    const fi = r => ORDER.Q1.indexOf((r[COLS.Q1]||'').trim());
+    const di = r => ORDER.Q2.indexOf((r[COLS.Q2]||'').trim());
+    const expRun = r => /^제주에서|^제주 말고/.test((r[COLS.Q3]||'').trim());
+    const score = r => fi(r) + di(r);
+    const DEFS = [
+      ['러닝 마니아', '달리기 빈도와 거리를 합친 점수가 5점 이상 (예: 주 3회 이상 + 5km 이상)', r => score(r) >= 5],
+      ['여행 중에도 달리는 러너', '점수 3~4점이고 여행 중 달려 본 경험이 있음', r => score(r) >= 3 && score(r) <= 4 && expRun(r)],
+      ['달리고 싶지만 못 달린 잠재 러너', '점수 3~4점이지만 여행 중에는 달리지 못했거나 달릴 생각이 없음', r => score(r) >= 3 && score(r) <= 4 && !expRun(r)],
+      ['가볍게 시작하는 입문자', '점수 2점 이하 (거의 안 달리거나 짧은 거리)', r => score(r) <= 2]
+    ];
+    const groups = DEFS.map(d => ({name:d[0], rule:d[1], rows: ROWS.filter(d[2])}));
+    const single = (rows, q) => { const m = {}; rows.forEach(r => { const v=(r[COLS[q]]||'').trim(); if(v) m[v]=(m[v]||0)+1; }); return Object.entries(m).map(([label,n])=>({label,n})).sort((a,b)=>b.n-a.n); };
+    const multi = (rows, q) => OPTS[q].map(label => ({label, n: rows.filter(r => (r[COLS[q]]||'').includes(label)).length})).sort((a,b)=>b.n-a.n);
+    const p = (n, m) => m ? Math.round(n / m * 100) : 0;
+    const topTxt = (arr, m, k) => arr.slice(0, k||1).filter(x=>x.n>0).map(x => `${x.label}(${p(x.n,m)}%)`).join(', ');
+    const el = document.getElementById('segments');
+    el.innerHTML = `<h2>응답자 대표 그룹 4가지</h2><p class="lead">달리기 습관(빈도+거리)과 여행 중 달리기 경험으로 응답자를 나눈 결과입니다. 비율은 전체 ${N}명 기준, 그룹 안 비율은 해당 그룹 인원 기준입니다.</p><div class="seggrid">` +
+      groups.map(g => {
+        const m = g.rows.length; if(!m) return '';
+        const age = single(g.rows,'Q12'), freq = single(g.rows,'Q1'), dist = single(g.rows,'Q2'), q3s = single(g.rows,'Q3');
+        const q4 = multi(g.rows,'Q4').filter(x=>!x.label.startsWith('어려운 점이 없다')), q7 = multi(g.rows,'Q7').filter(x=>!x.label.startsWith('필요한 것이 없다')), q5 = multi(g.rows,'Q5').filter(x=>!x.label.startsWith('상관없다'));
+        const use = pct(g.rows.filter(r=>/^꼭|^이용해/.test((r[COLS.Q11]||'').trim())).length * N / m);
+        return `<div class="seg"><h3>${g.name}<span>${m}명 · ${pct(m)}%</span></h3><div class="rule">분류 기준: ${g.rule}</div><dl>
+          <dt>주요 특징</dt><dd>연령 ${topTxt(age,m,2)} · 달리기 ${topTxt(freq,m)} · 거리 ${topTxt(dist,m)} · 여행 중 달리기 ${topTxt(q3s,m)} · 선호 풍경 ${topTxt(q5,m,2)}</dd>
+          <dt>가장 큰 불편</dt><dd>${topTxt(q4,m,2)}</dd>
+          <dt>가장 원하는 기능</dt><dd>${topTxt(q7,m,2)}</dd>
+          <dt>코스 추천 사이트 이용 의향</dt><dd>${Math.round(g.rows.filter(r=>/^꼭|^이용해/.test((r[COLS.Q11]||'').trim())).length/m*100)}%</dd></dl></div>`;
+      }).join('') + `</div><div class="segnote">설문에는 동행 형태와 이동 수단을 묻는 문항이 없어 그룹 특징에 넣지 못했습니다. 이 항목이 필요하면 다음 설문에 문항을 추가하세요.</div>`;
+  })();
+  // Q13 자유 의견 묶기
+  const THEMES = [
+    ['코스 난이도·노면·고도 정보', /난이도|오르막|고도|노면|평지|완만|트레일|거리/],
+    ['안전한 길(어두움·차량)', /어두|안전|차가|사람이/],
+    ['샤워·짐 보관·화장실·물 등 편의시설', /샤워|짐|화장실|물|벤치|water/i],
+    ['영어·외국어 안내와 쉬운 지도', /영어|English|한국어 지도|signs/i],
+    ['주변 카페·식당·사진 명소 연계', /카페|식당|사진/],
+    ['숙소 위치·시간대 맞춤 추천', /숙소|시간|아침|업무/],
+    ['대중교통·이동 정보', /대중교통|렌터카|교통/],
+    ['인증·기록 공유·크루 기능', /인증|크루|기록/],
+    ['장비 대여', /러닝화|빌릴|대여/],
+    ['쉬운 사용성(큰 글씨 등)', /글씨|사용법/]
+  ];
+  const groups = THEMES.map(([name,re]) => ({name,re,items:[]})); const etc = {name:'기타',items:[]};
+  let total = 0;
+  ROWS.forEach(r => {
+    const txt = (r[COLS.Q13]||'').replace(/^\[TEST\]\s*/,'').trim(); if(!txt) return; total++;
+    const g = groups.find(g => g.re.test(txt)) || etc; g.items.push(txt);
+  });
+  const list = groups.concat(etc).filter(g=>g.items.length).sort((a,b)=>b.items.length-a.items.length);
+  const el = document.createElement('section'); el.className='q';
+  el.innerHTML = `<h2>${title('Q13')}</h2><div class="tag">주관식 · 의견을 남긴 ${total}명(${pct(total)}%) · 비슷한 내용끼리 묶어 많은 순으로 정리</div>` +
+    list.map(g => { const uniq = {}; g.items.forEach(i=>uniq[i]=(uniq[i]||0)+1);
+      return `<div class="theme"><h3>${g.name}<span>${g.items.length}건 · ${Math.round(g.items.length/total*100)}%</span></h3><ul>${Object.entries(uniq).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<li>${t}${c>1?` (${c}건)`:''}</li>`).join('')}</ul></div>`; }).join('') +
+    `<div class="analysis"><p>가장 많이 나온 요청은 '${list[0].name}'(${list[0].items.length}건), 다음은 '${list[1].name}'(${list[1].items.length}건)입니다.</p><p>정보 제공(코스·안전·편의시설)과 외국인 대상 안내가 반복해서 언급됩니다.</p></div>`;
+  document.getElementById('charts').appendChild(el);
+})();
+</script>
+</body>
+</html>
