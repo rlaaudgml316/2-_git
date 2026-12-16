@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제주길잡이 메뉴 구조도 (두 가지 안)</title>
+<title>제주길잡이 메뉴 구조도</title>
 <style>
   :root { --deep:#0a3d4a; --teal:#0a5c6b; --sea:#0e7c8f; --foam:#e3f4f6; --orange:#f28c1b; --ink:#16313a; --mute:#5b6b70; --line:#b7d3d8; --bg:#f4f9fa; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height: 1.6; }
   header { background: var(--deep); color: #fff; padding: 28px 20px 32px; }
-  header > div, main { max-width: 1500px; margin: 0 auto; }
+  header > div, main { max-width: 1100px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 26px; }
   header p { margin: 0; color: #cfe8ec; }
   header a { color: #ffd9a3; }
   main { padding: 20px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(640px, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .pair .card { margin: 0; }
   .scroll { overflow-x: auto; }
   svg.flow { display: block; width: 100%; min-width: 640px; height: auto; }
   svg text { font-family: inherit; }
@@ -31,13 +29,11 @@
   th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
   thead th { background: var(--teal); color: #fff; }
   tbody th { background: var(--foam); width: 14%; }
-  .pro { color: #0b6b3a; font-weight: 700; }
-  .con { color: #a4410b; font-weight: 700; }
 </style>
 </head>
 <body>
 <header><div>
-  <h1>제주길잡이 메뉴 구조도 — 두 가지 안</h1>
+  <h1>제주길잡이 메뉴 구조도</h1>
   <p>꼭 필요한 기능 4개(<a href="docs/기능목록.md">docs/기능목록.md</a>)로 만들었어요. 기준 사용자는 핵심 페르소나 박지현(가족·친구 여행자)이에요.</p>
 </div></header>
 <main>
@@ -49,60 +45,16 @@
     </ul>
   </section>
 
-  <div class="pair">
-    <section class="card">
-      <h2>A안. 순간별 탭 나무</h2>
-      <p class="tagline">하단 탭 4개를 "오늘 → 어디에 대지 → 어디서 먹지 → 내 여행" 순서로 둔 안</p>
-      <div class="scroll"><svg class="flow" id="flowA" viewBox="0 0 722 690" role="img" aria-labelledby="ta"><title id="ta">A안: 여행 유형 선택 뒤 하단 탭 4개와 각 탭의 화면을 나무로 그린 메뉴 구조도</title></svg></div>
-      <div class="why">
-        <p><strong>그림 모양:</strong> 앱 메뉴가 "처음 한 번 고르기 → 탭 → 화면"으로 갈라지는 순서를 그대로 보이려고 위에서 아래로 읽는 카드 나무로 그렸어요.</p>
-        <p><strong>구성:</strong> 탭 이름을 기능이 아니라 박지현이 겪는 순간으로 정해, 처음 보는 사람도 어디를 누를지 짐작할 수 있어요.</p>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>B안. 지도 한 화면 + 레이어</h2>
-      <p class="tagline">앱 첫 화면을 지도 하나로 두고, 기능을 칩(필터)과 카드로 붙인 안</p>
-      <div class="scroll"><svg class="flow" id="flowB" viewBox="0 0 722 720" role="img" aria-labelledby="tb"><title id="tb">B안: 지도 홈을 가운데 두고 레이어 칩, 장소 카드, 유형 칩, 더보기가 뻗어 나가는 마인드맵 메뉴 구조도</title></svg></div>
-      <div class="why">
-        <p><strong>그림 모양:</strong> 모든 것이 "지도 홈" 하나에서 뻗어 나가는 구조라서 가운데에서 사방으로 퍼지는 마인드맵으로 그렸어요.</p>
-        <p><strong>구성:</strong> 운전하거나 아이를 챙기는 중에도 한 화면에서 칩 한 번으로 주차장·식당·가족 정보를 켜도록, 탭 이동을 없애고 기능을 지도 위 레이어로 올렸어요.</p>
-      </div>
-    </section>
-  </div>
-
   <section class="card">
-    <h2>두 안 비교</h2>
-    <p class="tagline">설계를 보고 정리한 판단이에요. 실제 사용자 테스트로 확인한 결과는 아니에요.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>항목</th><th>A안. 순간별 탭 나무</th><th>B안. 지도 한 화면 + 레이어</th></tr></thead>
-      <tbody>
-        <tr><th>구조</th><td>하단 탭 4개, 탭마다 화면 2~4개</td><td>지도 홈 1개, 칩·카드·더보기로 기능을 붙임</td></tr>
-        <tr><th>가장 큰 불편(주차)에 닿는 길</th><td>"주차·길찾기" 탭 → 주변 주차장 지도 (2번 누름)</td><td>지도에서 "주차장" 칩 켜기 (1번 누름)</td></tr>
-        <tr><th>장점</th><td>
-          <span class="pro">+</span> 순서가 보여서 처음 쓰는 사람도 기능을 찾기 쉬워요<br>
-          <span class="pro">+</span> 날씨·코스처럼 목록으로 보는 기능을 담기 좋아요<br>
-          <span class="pro">+</span> 점선 기능(대중교통, 코스, 영어)을 탭 안에 자리만 잡아 두기 쉬워요<br>
-          <span class="pro">+</span> 화면마다 역할이 분명해 개발·테스트를 나눠 하기 쉬워요</td>
-          <td>
-          <span class="pro">+</span> 한 화면에서 해결돼서 운전 중·아이를 챙기는 중에 덜 누르게 돼요<br>
-          <span class="pro">+</span> 주차·식당·가족 정보를 위치와 함께 바로 봐서 "가는 길"이 이어져요<br>
-          <span class="pro">+</span> 기능을 칩으로 추가해도 메뉴 구조가 크게 안 바뀌어요<br>
-          <span class="pro">+</span> 한눈에 보이는 앱이라 첫인상이 간단해요</td></tr>
-        <tr><th>단점</th><td>
-          <span class="con">−</span> 지도 화면과 목록 화면을 오가야 해서 누르는 횟수가 늘어요<br>
-          <span class="con">−</span> 탭이 기능을 가려서, 급할 때 "어디 있더라" 하게 될 수 있어요<br>
-          <span class="con">−</span> 흔한 앱 모양이라 눈에 띄는 차별점이 약해요</td>
-          <td>
-          <span class="con">−</span> 칩이 늘면 지도가 복잡해지고, 처음엔 칩이 무엇인지 몰라 기능을 못 찾을 수 있어요<br>
-          <span class="con">−</span> 날씨 추천·1박 2일 코스 같은 목록형 기능이 지도 위에선 어색해요<br>
-          <span class="con">−</span> 지도 위에 주차·영업·혼잡 정보를 겹쳐 보여 주는 개발과 데이터 준비가 더 무거워요</td></tr>
-        <tr><th>잘 맞는 사용자</th><td>일정을 미리 짜고 정보를 비교하는 사람 (혼자 여행자 이서윤 쪽)</td><td>이동하면서 그때그때 필요한 걸 찾는 사람 (가족·친구 여행자 박지현 쪽)</td></tr>
-      </tbody>
-    </table></div>
-    <h2 style="margin-top:16px">추천</h2>
-    <p>핵심 페르소나가 이동 중에 쓰는 일이 많아서 <strong>B안의 "지도 위 칩"을 주차·길찾기의 중심으로 쓰고, 나머지 목록형 화면은 A안의 탭으로 두는 섞은 구성</strong>을 권해요. 어느 쪽이 맞는지는 종이 화면으로 5명쯤에게 "주차장 찾기"를 시켜 보고 누른 횟수와 헤맨 곳을 비교해 정하는 것이 가장 정확해요.</p>
-    <p class="note">'나중에' 단계의 기능(메뉴·표지 번역, 단체 여행 패키지)은 그리지 않았어요. 근거 숫자는 AI를 사용한 가상의 응답 50건에서 나온 것이라 실제 여행자의 의견이 아니에요.</p>
+    <h2>메뉴 구조: 순간별 탭 나무</h2>
+    <p class="tagline">하단 탭 4개를 "오늘 → 어디에 대지 → 어디서 먹지 → 내 여행" 순서로 둔 구성 (확정)</p>
+    <div class="scroll"><svg class="flow" id="flowA" viewBox="0 0 722 690" role="img" aria-labelledby="ta"><title id="ta">여행 유형 선택 뒤 하단 탭 4개와 각 탭의 화면을 나무로 그린 메뉴 구조도</title></svg></div>
+    <div class="why">
+      <p><strong>그림 모양:</strong> 앱 메뉴가 "처음 한 번 고르기 → 탭 → 화면"으로 갈라지는 순서를 그대로 보이려고 위에서 아래로 읽는 카드 나무로 그렸어요.</p>
+      <p><strong>탭 이름을 기능이 아닌 순간으로:</strong> 박지현은 아이를 챙기며 운전해요. 그래서 "오늘 뭐 하지 → 어디에 대지 → 어디서 먹지" 순서로 탭을 놓고, 가장 큰 불편인 주차와 영업·혼잡은 한두 번 눌러서 닿게 했어요.</p>
+      <p><strong>유형 선택은 처음 한 번만:</strong> 고른 유형에 따라 첫 화면이 바뀌고(가족·친구를 고르면 가족 동반 모드가 켜져요), "내 여행"에서 언제든 바꿀 수 있어요. 점선 기능은 없어도 앱이 완성되도록 자리만 잡았어요.</p>
+      <p class="note">'나중에' 단계의 기능(메뉴·표지 번역, 단체 여행 패키지)은 그리지 않았어요. 근거 숫자는 AI를 사용한 가상의 응답 50건에서 나온 것이라 실제 여행자의 의견이 아니에요.</p>
+    </div>
   </section>
 </main>
 <script>
@@ -126,7 +78,7 @@
     return { node, text, path, card };
   }
 
-  /* ---------------- A안: 탭 나무 ---------------- */
+  /* ---------------- 탭 나무 ---------------- */
   (function () {
     const g = mk(document.getElementById('flowA'));
     g.node('rect', { x: 251, y: 6, width: 220, height: 44, rx: 22, fill: C.deep });
@@ -167,56 +119,6 @@
         prev = y + 84; y += 100;
       });
     });
-  })();
-
-  /* ---------------- B안: 지도 중심 마인드맵 ---------------- */
-  (function () {
-    const g = mk(document.getElementById('flowB'));
-    const CX = 361, CY = 350, KW = 140, KH = 70, LW = 120, LH = 56;
-    function l1(x, cy, title, sub) {
-      g.node('rect', { x, y: cy - LH / 2, width: LW, height: LH, rx: 14, fill: C.teal });
-      g.text(title, x + LW / 2, cy - 3, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#fff' });
-      g.text(sub, x + LW / 2, cy + 14, { 'text-anchor': 'middle', 'font-size': 11, fill: '#cfe8ec' });
-    }
-    // side: 'L' 또는 'R'. kids: [제목, [줄], 번호, 점선]
-    function branch(side, cy, title, sub, kids, firstTop, step) {
-      const x = side === 'L' ? 164 : 438;
-      const kx = side === 'L' ? 4 : 578;
-      const edgeC = side === 'L' ? 309 : 413;
-      const sgn = side === 'L' ? -1 : 1;
-      // 가운데 → 가지
-      const ix = side === 'L' ? x + LW : x;
-      g.path('M' + edgeC + ' ' + CY + ' C' + (edgeC + sgn * 14) + ' ' + CY + ',' + (ix - sgn * 14) + ' ' + cy + ',' + ix + ' ' + cy);
-      l1(x, cy, title, sub);
-      const ox = side === 'L' ? x : x + LW;
-      const ex = side === 'L' ? kx + KW : kx;
-      kids.forEach((k, i) => {
-        const top = firstTop + i * step, ky = top + KH / 2;
-        g.path('M' + ox + ' ' + cy + ' C' + (ox + sgn * 12) + ' ' + cy + ',' + (ex - sgn * 12) + ' ' + ky + ',' + ex + ' ' + ky, k[3]);
-        g.card(kx, top, KW, KH, k[0], k[1], k[2], k[3]);
-      });
-    }
-    // 가운데
-    g.node('circle', { cx: CX, cy: CY, r: 52, fill: C.deep, stroke: C.orange, 'stroke-width': 4 });
-    g.text('지도 홈', CX, CY - 2, { 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#fff' });
-    g.text('앱 첫 화면', CX, CY + 18, { 'text-anchor': 'middle', 'font-size': 11, fill: '#cfe8ec' });
-
-    branch('L', 179, '지도 레이어 칩', '켜고 끄는 필터', [
-      ['주차장', ['근처 주차장 표시'], 3, false],
-      ['영업 중 식당', ['영업·혼잡 표시'], 4, false],
-      ['가족 동반', ['아이 식당·유모차'], 9, false],
-      ['대중교통', ['갈 수 있는 곳'], 1, true]], 24, 80);
-    branch('L', 475, '상단 유형 칩', '처음 한 번 고르기', [
-      ['유형 고르기', ['4가지 유형 중 선택'], 5, false]], 440, 80);
-    branch('R', 165, '장소 카드', '지도 위로 올라와요', [
-      ['빈자리·요금', ['주차 카드에 표시'], 3, false],
-      ['영업·혼잡·예약', ['식당 카드에 표시'], 4, false],
-      ['비 오면 실내 추천', ['날씨 바뀌면 알림'], 9, false]], 50, 80);
-    branch('R', 535, '더보기 ≡', '가끔 쓰는 메뉴', [
-      ['유형 바꾸기', ['언제든 바꾸기'], 5, false],
-      ['1박 2일 코스', ['이동 시간 동선'], 6, true],
-      ['환승 길찾기', ['버스·택시 연계'], 2, true],
-      ['영어·목적지 카드', ['택시 기사에게'], 7, true]], 380, 80);
   })();
 })();
 </script>
