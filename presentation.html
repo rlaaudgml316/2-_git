@@ -832,7 +832,7 @@ html,body{margin:0;height:100%;background:#0d2b28;overflow:hidden;font-family:"M
     i=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach((s,k)=>s.classList.toggle('on',k===i));
     document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
-    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+    try{if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));}catch(e){}
     document.title='RUN JEJU 발표자료 ('+(i+1)+'/'+slides.length+')';
   }
   addEventListener('resize',fit);
