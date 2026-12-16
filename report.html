@@ -83,7 +83,8 @@
   .insights dd { margin: 0; }
   .insights dd.app { font-weight: 700; color: var(--ink); }
   @media (max-width: 520px) { .insights > li { grid-template-columns: 1fr; } .insights dl { grid-template-columns: 1fr; gap: 0; } .insights dd { margin-bottom: 6px; } }
-  .pdf-btn { margin-top: 18px; padding: 10px 20px; border: 0; border-radius: 12px; background: var(--orange); color: #2b1500;
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pdf-btn { display: inline-block; text-decoration: none; margin-top: 0; padding: 10px 20px; border: 0; border-radius: 12px; background: var(--orange); color: #2b1500;
     font: inherit; font-weight: 800; cursor: pointer; }
   .pdf-btn:hover, .pdf-btn:focus-visible { background: #ffa23a; outline: 3px solid #fff; outline-offset: 2px; }
 
@@ -114,7 +115,7 @@
   <div class="wrap">
     <h1>제주 여행자 불편 사항 설문 리포트</h1>
     <p>docs/설문결과.xlsx의 응답 50개를 문항별로 정리했어요.</p>
-    <button type="button" class="pdf-btn no-print" id="pdfBtn">PDF로 저장</button>
+    <div class="btns no-print"><button type="button" class="pdf-btn" id="pdfBtn">PDF로 저장</button><a class="pdf-btn" href="report.docx" download="report.docx">Word로 받기</a><a class="pdf-btn" href="report.xlsx" download="report.xlsx">Excel로 받기</a></div>
   </div>
 </header>
 
