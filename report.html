@@ -83,6 +83,28 @@
   .insights dd { margin: 0; }
   .insights dd.app { font-weight: 700; color: var(--ink); }
   @media (max-width: 520px) { .insights > li { grid-template-columns: 1fr; } .insights dl { grid-template-columns: 1fr; gap: 0; } .insights dd { margin-bottom: 6px; } }
+  .pdf-btn { margin-top: 18px; padding: 10px 20px; border: 0; border-radius: 12px; background: var(--orange); color: #2b1500;
+    font: inherit; font-weight: 800; cursor: pointer; }
+  .pdf-btn:hover, .pdf-btn:focus-visible { background: #ffa23a; outline: 3px solid #fff; outline-offset: 2px; }
+
+  /* 인쇄(PDF 저장): A4, 그래프·카드가 중간에 잘리지 않게 */
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 14px; }
+    .no-print { display: none !important; }
+    header { padding: 20px 14px 24px; border-radius: 10px; }
+    .notice { margin: 10px auto 0; padding: 0; }
+    .wrap, .notice, footer { max-width: none; padding-left: 0; padding-right: 0; }
+    section.card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; margin: 12px 0; padding: 16px; }
+    #q10, #groups, #insights { break-inside: auto; page-break-inside: auto; }
+    .tile, .gcard, .insights > li, .themes > li, .themes details, .analysis, .hrow, .donut, .cols, .collabels, .stack, .legend li, h2, .meta {
+      break-inside: avoid; page-break-inside: avoid; }
+    h2, .meta { break-after: avoid; page-break-after: avoid; }
+    .cols { height: 200px; }
+    .groups { grid-template-columns: 1fr 1fr; }
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+  }
   footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; color: var(--mute); font-size: 13px; }
   @media (max-width: 520px) { section.card { padding: 18px 14px; } .cols { height: 200px; } }
 </style>
@@ -92,6 +114,7 @@
   <div class="wrap">
     <h1>제주 여행자 불편 사항 설문 리포트</h1>
     <p>docs/설문결과.xlsx의 응답 50개를 문항별로 정리했어요.</p>
+    <button type="button" class="pdf-btn no-print" id="pdfBtn">PDF로 저장</button>
   </div>
 </header>
 
@@ -317,6 +340,18 @@ const THEMES = [
   el('insights').innerHTML = cardHead('인사이트 5가지', '위 결과에서 뽑은 내용이에요. 근거 숫자는 응답에서 다시 계산해 넣었어요.') +
     `<ol class="insights">${items.map(([t, why, app]) => `<li><div><h3>${t}</h3><dl><dt>근거</dt><dd>${why}</dd><dt>앱 반영</dt><dd class="app">${app}</dd></dl></div></li>`).join('')}</ol>` +
     `<div class="analysis"><p>이 응답은 시험용 가상 데이터라서 위 인사이트는 <strong>리포트 형식을 확인하는 예시</strong>예요. 실제 응답으로 다시 만들면 내용이 달라질 수 있어요.</p></div>`;
+})();
+
+/* ---------- PDF로 저장 (인쇄 화면) ---------- */
+(function () {
+  // 접어 둔 자유 의견 묶음을 인쇄할 때는 모두 펼치고, 끝나면 원래대로 돌린다.
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    opened = [...document.querySelectorAll('details:not([open])')];
+    opened.forEach(d => d.setAttribute('open', ''));
+  });
+  window.addEventListener('afterprint', () => { opened.forEach(d => d.removeAttribute('open')); opened = []; });
+  el('pdfBtn').addEventListener('click', () => window.print());
 })();
 
 /* ---------- 요약 타일 ---------- */
