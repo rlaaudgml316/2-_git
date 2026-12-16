@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주길잡이 콘셉트 보드</title>
+<style>
+  :root {
+    --deep: #0a3d4a;   /* 짙은 청록: 제목, 배경 */
+    --teal: #0a5c6b;   /* 청록: 기본 버튼, 강조 */
+    --foam: #e3f4f6;   /* 옅은 하늘: 카드 바탕 */
+    --orange: #f28c1b; /* 주황: 지금 눌러야 할 곳 하나 */
+    --ink: #16313a; --mute: #4a5f66; --line: #b7d3d8; --bg: #f6fafb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height: 1.55; }
+  header { background: var(--deep); color: #fff; padding: 22px 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 0; color: #cfe8ec; font-size: 16px; }
+  .kw { margin-left: auto; display: flex; gap: 8px; }
+  .kw span { border: 1.5px solid #8fc7d0; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 15px; }
+  .board { max-width: 1280px; margin: 0 auto; padding: 22px 24px 30px; display: grid; gap: 18px; grid-template-columns: 1fr 1.25fr 1fr; align-items: start; }
+  @media (max-width: 1000px) { .board { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .panel > h2 { margin: 0 0 12px; font-size: 14px; letter-spacing: .02em; color: var(--teal); text-transform: none; }
+  .stack { display: grid; gap: 18px; }
+
+  /* 색 */
+  .sw { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .chip { width: 64px; height: 64px; border-radius: 14px; border: 1px solid rgba(0,0,0,.12); }
+  .sw b { display: block; font-size: 17px; }
+  .sw code { font-size: 13px; color: var(--mute); }
+  .sw span { display: block; font-size: 14px; color: var(--mute); }
+  .type big { display: block; font-size: 30px; font-weight: 800; color: var(--deep); line-height: 1.25; }
+  .type span { display: block; font-size: 17px; margin-top: 4px; }
+  .type small { display: block; color: var(--mute); font-size: 14px; margin-top: 4px; }
+
+  /* 버튼 */
+  .btn { font: inherit; font-weight: 800; font-size: 18px; border-radius: 14px; padding: 14px 22px; cursor: pointer; border: 3px solid transparent; min-height: 52px; }
+  .btn:focus-visible { outline: 4px solid var(--deep); outline-offset: 2px; }
+  .btn.main { background: var(--orange); color: #2b1500; width: 100%; }
+  .btn.sub { background: var(--teal); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--teal); border-color: var(--teal); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .filter { font: inherit; font-weight: 700; font-size: 16px; border-radius: 999px; padding: 8px 16px; border: 2px solid var(--teal); background: #fff; color: var(--teal); min-height: 44px; }
+  .filter[aria-pressed="true"] { background: var(--teal); color: #fff; }
+  .switch { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; cursor: pointer; }
+  .switch .track { width: 56px; height: 32px; border-radius: 16px; background: #8aa3a9; position: relative; transition: background .15s; }
+  .switch .track::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch input { position: absolute; opacity: 0; }
+  .switch input:checked + .track { background: var(--teal); }
+  .switch input:checked + .track::after { left: 28px; }
+  .switch input:focus-visible + .track { outline: 4px solid var(--deep); outline-offset: 2px; }
+
+  /* 카드 */
+  .place { background: var(--foam); border: 2px solid var(--teal); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+  .place .pic { height: 74px; background: linear-gradient(135deg, #0e7c8f, #5bb6c4); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; opacity: .95; }
+  .place .body { padding: 12px 14px 14px; }
+  .place h3 { margin: 0; font-size: 20px; color: var(--deep); }
+  .place .meta { color: var(--mute); font-size: 15px; margin-top: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .badge { font-weight: 700; font-size: 14px; border-radius: 999px; padding: 3px 10px; border: 2px solid var(--teal); background: #fff; color: var(--teal); }
+  .badge.warn { border-color: #a4410b; color: #8a3508; }
+  .note { font-size: 13px; color: var(--mute); margin: 6px 0 0; }
+
+  /* 안내 문구 */
+  .phone { background: var(--deep); border-radius: 26px; padding: 14px; }
+  .screen { background: #fff; border-radius: 16px; padding: 14px; display: grid; gap: 12px; }
+  .guide { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; }
+  .face { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .say { background: var(--foam); border-radius: 4px 16px 16px 16px; padding: 10px 14px; font-size: 18px; font-weight: 700; color: var(--deep); }
+  .say small { display: block; font-weight: 400; font-size: 13px; color: var(--mute); margin-top: 2px; }
+  .ctx { font-size: 12px; font-weight: 700; color: var(--teal); margin: 0 0 3px 48px; }
+  .avoid { margin-top: 12px; padding: 12px 14px; border: 2px dashed #a4410b; border-radius: 14px; font-size: 14px; }
+  .avoid b { color: #8a3508; }
+  .avoid s { color: var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>제주길잡이 콘셉트 보드</h1>
+  <p>비 오는 아침에도 몇 번만 눌러서 오늘 갈 곳을 정해 주는, 짧고 믿을 만한 제주 길잡이</p>
+  <div class="kw" aria-label="분위기 키워드"><span>맑음</span><span>간결</span><span>믿음직</span></div>
+</header>
+
+<main class="board">
+  <!-- 왼쪽: 색 + 글자 -->
+  <div class="stack">
+    <section class="panel" aria-labelledby="h-color">
+      <h2 id="h-color">COLOR · 어울리는 색 4개</h2>
+      <div class="sw"><div class="chip" style="background:#0a3d4a"></div><div><b>짙은 청록</b><code>#0A3D4A</code><span>제목, 화면 바탕 · 깊은 바다</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0a5c6b"></div><div><b>청록</b><code>#0A5C6B</code><span>기본 버튼, 강조 · 제주 바다</span></div></div>
+      <div class="sw"><div class="chip" style="background:#e3f4f6"></div><div><b>옅은 하늘</b><code>#E3F4F6</code><span>카드 바탕 · 맑은 하늘</span></div></div>
+      <div class="sw"><div class="chip" style="background:#f28c1b"></div><div><b>주황</b><code>#F28C1B</code><span>지금 눌러야 할 곳 하나 · 감귤</span></div></div>
+    </section>
+    <section class="panel type" aria-labelledby="h-type">
+      <h2 id="h-type">TYPE · 큰 글자</h2>
+      <big>오늘은 비예요</big>
+      <span>실내 4곳, 지금 열려 있어요.</span>
+      <small>제목 30px · 본문 17px · 보조 14px 이상. 연한 글자색은 쓰지 않아요.</small>
+    </section>
+  </div>
+
+  <!-- 가운데: 버튼 + 카드 -->
+  <div class="stack">
+    <section class="panel" aria-labelledby="h-btn">
+      <h2 id="h-btn">BUTTON · 버튼 예시</h2>
+      <button class="btn main" type="button">오늘 갈 곳 보기</button>
+      <div class="row">
+        <button class="btn sub" type="button">주차 보기</button>
+        <button class="btn ghost" type="button">다른 곳 볼게요</button>
+      </div>
+      <div class="row">
+        <button class="filter" type="button" aria-pressed="true">지금 영업 중</button>
+        <button class="filter" type="button" aria-pressed="false">한산한 곳</button>
+        <button class="filter" type="button" aria-pressed="false">아이와 함께</button>
+      </div>
+      <div class="row">
+        <label class="switch"><input type="checkbox" checked><span class="track"></span>가족 동반 모드 켜짐</label>
+      </div>
+      <p class="note">주황 버튼은 한 화면에 하나만 써요. 켜짐·선택은 색뿐 아니라 글자로도 알려 줘요.</p>
+    </section>
+    <section class="panel" aria-labelledby="h-card">
+      <h2 id="h-card">CARD · 장소 카드 예시</h2>
+      <article class="place">
+        <div class="pic" aria-hidden="true">사진 자리</div>
+        <div class="body">
+          <h3>실내 전시관 (예시)</h3>
+          <div class="meta">내 위치에서 6km · 차로 12분</div>
+          <div class="badges">
+            <span class="badge">✔ 지금 영업 중</span>
+            <span class="badge">한산해요</span>
+            <span class="badge">주차 가능</span>
+          </div>
+        </div>
+      </article>
+      <article class="place" style="border-color:#a4410b;background:#fff">
+        <div class="body">
+          <h3>해안 카페 (예시)</h3>
+          <div class="meta">내 위치에서 9km · 차로 20분</div>
+          <div class="badges">
+            <span class="badge warn">! 붐벼요</span>
+            <span class="badge warn">영업 확인 못 했어요</span>
+          </div>
+        </div>
+      </article>
+      <p class="note">장소 이름·수치는 모양을 보이려는 예시이고, 실제 정보가 아니에요.</p>
+    </section>
+  </div>
+
+  <!-- 오른쪽: 안내 문구 -->
+  <section class="panel" aria-labelledby="h-voice">
+    <h2 id="h-voice">VOICE · 안내 문구 예시 (길이, 제안)</h2>
+    <div class="phone"><div class="screen">
+      <div><p class="ctx">비 오는 아침 · 홈</p><div class="guide"><div class="face">길이</div><div class="say">오늘은 비예요. 실내 4곳, 지금 열려 있어요.</div></div></div>
+      <div><p class="ctx">혼잡할 때</p><div class="guide"><div class="face">길이</div><div class="say">지금은 붐벼요. 오후 3시 이후가 한산해요.</div></div></div>
+      <div><p class="ctx">주차</p><div class="guide"><div class="face">길이</div><div class="say">근처 주차장 두 곳 중 한 곳에 자리가 있어요.<small>12분 전 확인</small></div></div></div>
+      <div><p class="ctx">정보가 불확실할 때</p><div class="guide"><div class="face">길이</div><div class="say">영업 여부를 확인하지 못했어요. 가기 전에 전화해 보세요.</div></div></div>
+      <div><p class="ctx">후보를 바꿀 때</p><div class="guide"><div class="face">길이</div><div class="say">다른 곳을 볼게요.</div></div></div>
+    </div></div>
+    <div class="avoid">
+      <b>이렇게는 쓰지 않아요</b><br>
+      <s>비가 와요~! 아이와 함께 가기 좋은 곳을 알려 드릴게요 😊😊 ...(긴 설명)</s><br>
+      결론 먼저, 짧게, 모르면 모른다고 말해요.
+    </div>
+  </section>
+</main>
+</body>
+</html>
