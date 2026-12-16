@@ -62,6 +62,15 @@
   .themes summary { cursor: pointer; }
   .themes ul { margin: 8px 0 2px; padding-left: 20px; color: var(--mute); font-size: 14px; }
   .themes ul li { margin-bottom: 2px; }
+  .insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: ins; }
+  .insights > li { counter-increment: ins; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px; background: #fbfdfd; border: 1px solid var(--line); border-radius: 14px; }
+  .insights > li::before { content: counter(ins); width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #2b1500; font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+  .insights h3 { margin: 2px 0 8px; font-size: 18px; color: var(--deep); }
+  .insights dl { margin: 0; display: grid; grid-template-columns: 78px 1fr; gap: 6px 10px; font-size: 15px; }
+  .insights dt { font-weight: 700; color: var(--sea); }
+  .insights dd { margin: 0; }
+  .insights dd.app { font-weight: 700; color: var(--ink); }
+  @media (max-width: 520px) { .insights > li { grid-template-columns: 1fr; } .insights dl { grid-template-columns: 1fr; gap: 0; } .insights dd { margin-bottom: 6px; } }
   footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; color: var(--mute); font-size: 13px; }
   @media (max-width: 520px) { section.card { padding: 18px 14px; } .cols { height: 200px; } }
 </style>
@@ -82,6 +91,7 @@
   <section class="card" id="q2"></section>
   <section class="card" id="q4"></section>
   <section class="card" id="q10"></section>
+  <section class="card" id="insights"></section>
 </main>
 
 <footer>폼에 Q1이 두 번 들어 있어서 첫 번째 Q1 응답만 사용했어요. Q4는 최대 2개까지 고르는 문항이라 비율의 합이 100%를 넘어요.</footer>
@@ -196,6 +206,42 @@ const THEMES = [
       `${list[1].name} ${list[1].arr.length}건은 ${engLang === list[1].arr.length ? '모두' : '대부분'} 영어로 쓴 답변이라 외국인 여행자의 불편이 뚜렷했어요.`,
       `이동·주차·식당처럼 "가기 전에 미리 알고 싶은 정보"가 대부분이라 코스 정보 화면에 넣을 항목을 정하는 데 참고할 수 있어요.`
     ]);
+})();
+
+/* ---------- 인사이트 5가지 ---------- */
+(function () {
+  const has = (r, k) => r.q4.includes(k);
+  const themeOf = a => (THEMES.find(([, re]) => re.test(a)) || ['기타'])[0];
+  const themeN = name => ROWS.map(r => r.q10).filter(Boolean).filter(a => themeOf(a) === name).length;
+  const answered = ROWS.filter(r => r.q10).length;
+  const grp = g => ROWS.filter(r => r.q1 === g);
+  const share = (rows, k) => rows.filter(r => has(r, k)).length;
+  const fam = grp(Q1_ORDER[0][0]), team = grp(Q1_ORDER[2][0]), foreign = grp(Q1_ORDER[3][0]);
+  const traffic = share(ROWS, '교통'), food = share(ROWS, '음식');
+  const mid = ROWS.filter(r => r.q2 === Q2_ORDER[1][0]).length;
+  const short = ROWS.filter(r => r.q2 === Q2_ORDER[1][0] || r.q2 === Q2_ORDER[2][0]).length;
+  const long5 = ROWS.filter(r => r.q2 === Q2_ORDER[3][0]).length;
+  const lang = themeN('언어·결제'), bus = themeN('대중교통·버스'), eat = themeN('식당·영업·혼잡 정보');
+  const items = [
+    ['교통이 가장 큰 불편이고, 그중에서도 대중교통이 핵심이에요',
+      `교통을 꼽은 응답 ${traffic}명(${pct(traffic, N)}%), 자유 의견 1위도 대중교통·버스 ${bus}건(${pct(bus, answered)}%)`,
+      '장소·코스마다 "대중교통으로 갈 수 있는지", 배차 간격, 주차 가능 여부를 첫 화면 필터로 보여 줘요.'],
+    ['음식 정보도 교통만큼 중요한데, 필요한 건 "갈 수 있는지"예요',
+      `음식을 꼽은 응답 ${food}명(${pct(food, N)}%)으로 교통(${pct(traffic, N)}%)과 거의 같고, 식당 관련 자유 의견 ${eat}건은 예약·영업·혼잡 이야기`,
+      '식당 카드에 영업 여부, 붐비는 시간, 예약과 단체 이용 가능 여부를 함께 표시해요.'],
+    ['여행 유형마다 불편한 영역이 달라요',
+      `가족·친구 여행자는 ${share(fam, '교통')}/${fam.length}명(${pct(share(fam, '교통'), fam.length)}%)이 교통, 단체 여행자는 ${share(team, '숙소')}/${team.length}명(${pct(share(team, '숙소'), team.length)}%)이 숙소를 꼽고 교통은 ${pct(share(team, '교통'), team.length)}%뿐`,
+      '처음에 여행 유형(혼자·가족·단체·외국인)을 한 번 고르게 하고, 유형별로 첫 화면의 정보 순서를 바꿔요.'],
+    ['대부분 짧게 머물러요. 1박 2일 기준이 기본이어야 해요',
+      `1박 2일~2박 3일 ${mid}명(${pct(mid, N)}%), 1~4박 합계 ${short}명(${pct(short, N)}%), 5박 이상은 ${long5}명(${pct(long5, N)}%)`,
+      '"1박 2일 모델 코스"를 기본 추천으로 두고, 일정 길이를 고르면 이동 시간까지 넣어 동선을 짜 줘요.'],
+    ['외국인 여행자는 언어와 결제에서 막혀요',
+      `외국인 응답 ${foreign.length}명(${pct(foreign.length, N)}%), 언어·결제 자유 의견 ${lang}건은 모두 영어 답변(택시 행선지, 영어 버스 정보, 메뉴 번역, 해외 카드)`,
+      '영어 화면을 지원하고, 지명을 한글·영문으로 함께 보여 주며, 택시 기사에게 보여 줄 한글 목적지 카드와 해외 카드 결제 가능 표시를 넣어요.']
+  ];
+  el('insights').innerHTML = cardHead('인사이트 5가지', '위 결과에서 뽑은 내용이에요. 근거 숫자는 응답에서 다시 계산해 넣었어요.') +
+    `<ol class="insights">${items.map(([t, why, app]) => `<li><div><h3>${t}</h3><dl><dt>근거</dt><dd>${why}</dd><dt>앱 반영</dt><dd class="app">${app}</dd></dl></div></li>`).join('')}</ol>` +
+    `<div class="analysis"><p>이 응답은 시험용 가상 데이터라서 위 인사이트는 <strong>리포트 형식을 확인하는 예시</strong>예요. 실제 응답으로 다시 만들면 내용이 달라질 수 있어요.</p></div>`;
 })();
 
 /* ---------- 요약 타일 ---------- */
