@@ -62,6 +62,18 @@
   .themes summary { cursor: pointer; }
   .themes ul { margin: 8px 0 2px; padding-left: 20px; color: var(--mute); font-size: 14px; }
   .themes ul li { margin-bottom: 2px; }
+  .stack { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin: 6px 0 18px; }
+  .stack div { display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .gcard { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #fbfdfd; }
+  .gcard .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; }
+  .gcard h3 { margin: 8px 0 2px; font-size: 18px; color: var(--deep); }
+  .gcard .size { color: var(--mute); font-size: 14px; margin-bottom: 10px; }
+  .gcard dl { margin: 0; display: grid; grid-template-columns: 104px 1fr; gap: 6px 10px; font-size: 14.5px; }
+  .gcard dt { font-weight: 700; color: var(--sea); }
+  .gcard dd { margin: 0; }
+  .gcard .sub { display: block; color: var(--mute); font-size: 13px; }
+  .gcard .nodata { color: var(--mute); }
   .insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: ins; }
   .insights > li { counter-increment: ins; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px; background: #fbfdfd; border: 1px solid var(--line); border-radius: 14px; }
   .insights > li::before { content: counter(ins); width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #2b1500; font-weight: 800; font-size: 20px; display: grid; place-items: center; }
@@ -91,6 +103,7 @@
   <section class="card" id="q2"></section>
   <section class="card" id="q4"></section>
   <section class="card" id="q10"></section>
+  <section class="card" id="groups"></section>
   <section class="card" id="insights"></section>
 </main>
 
@@ -205,6 +218,68 @@ const THEMES = [
       `답변한 ${answers.length}명 중 <strong>${list[0].name}</strong> 이야기가 ${list[0].arr.length}건(${pct(list[0].arr.length, answers.length)}%)으로 가장 많아요. 객관식(Q4)에서 교통이 1위였던 흐름과 같아요.`,
       `${list[1].name} ${list[1].arr.length}건은 ${engLang === list[1].arr.length ? '모두' : '대부분'} 영어로 쓴 답변이라 외국인 여행자의 불편이 뚜렷했어요.`,
       `이동·주차·식당처럼 "가기 전에 미리 알고 싶은 정보"가 대부분이라 코스 정보 화면에 넣을 항목을 정하는 데 참고할 수 있어요.`
+    ]);
+})();
+
+/* ---------- 대표 그룹 ---------- */
+(function () {
+  const GROUP_NAME = {
+    [Q1_ORDER[0][0]]: '함께 움직이는 가족·친구 여행자',
+    [Q1_ORDER[1][0]]: '혼자 떠나는 자유 여행자',
+    [Q1_ORDER[2][0]]: '한꺼번에 움직이는 단체 여행자',
+    [Q1_ORDER[3][0]]: '언어가 걸리는 외국인 여행자'
+  };
+  const FEATURE = {
+    '아이·가족 동반 정보': '아이와 갈 수 있는 식당·유모차 이동 정보',
+    '날씨·실내 장소 추천': '비 오는 날 갈 만한 실내 장소 추천',
+    '주차': '주차 위치와 주차 가능 정보',
+    '대중교통·버스': '대중교통·버스 정보 모아 보기',
+    '이동 시간·교통 할인': '정확한 이동 시간과 교통 할인 정보',
+    '언어·결제': '영어 지원, 메뉴·표지 번역, 한글 목적지 안내',
+    '식당·영업·혼잡 정보': '식당 영업·혼잡·예약 가능 정보',
+    '숙소·장기 체류': '인원·기간에 맞는 숙소 정보',
+    '안전·야간': '밤길 안전 안내'
+  };
+  const themeOf = a => (THEMES.find(([, re]) => re.test(a)) || ['기타'])[0];
+  const AREAS = [['교통', '교통'], ['음식', '음식'], ['숙소', '숙소']];
+  const total = ROWS.length;
+  const groups = Q1_ORDER.map(([key, label], gi) => {
+    const rows = ROWS.filter(r => r.q1 === key);
+    const n = rows.length;
+    const stays = Q2_ORDER.map(([k, l]) => ({ l: l.replace(/\n/g, ''), n: rows.filter(r => r.q2 === k).length })).sort((a, b) => b.n - a.n);
+    const stay = { l: stays.filter(s => s.n === stays[0].n).map(s => s.l).join(' · '), n: stays[0].n, tie: stays.filter(s => s.n === stays[0].n).length };
+    const areas = AREAS.map(([k, l]) => ({ l, n: rows.filter(r => r.q4.includes(k)).length })).sort((a, b) => b.n - a.n);
+    const none = rows.filter(r => r.q4.includes('불편한 점이 없었다')).length;
+    const ans = rows.map(r => r.q10).filter(Boolean);
+    const byTheme = new Map();
+    ans.forEach(a => { const t = themeOf(a); byTheme.set(t, (byTheme.get(t) || 0) + 1); });
+    const themes = [...byTheme.entries()].sort((a, b) => b[1] - a[1]);
+    const topN = themes.length ? themes[0][1] : 0;
+    const tops = themes.filter(t => t[1] === topN);
+    const topAns = ans.length ? [...count(ans).entries()].sort((a, b) => b[1] - a[1])[0] : null;
+    return { key, label, color: Q1_COLORS[gi], name: GROUP_NAME[key], rows, n, stay, areas, none, ans, tops, topN, topAns };
+  }).sort((a, b) => b.n - a.n);
+
+  const bar = `<div class="stack" role="img" aria-label="그룹별 비율">${groups.map(g => `<div style="width:${g.n / total * 100}%;background:${g.color}">${pct(g.n, total)}%</div>`).join('')}</div>`;
+  const cards = groups.map((g, i) => {
+    const a0 = g.areas[0], a1 = g.areas[1];
+    const feat = g.tops.map(t => FEATURE[t[0]] || t[0]).join(' / ');
+    return `<article class="gcard"><span class="tag" style="background:${g.color}">그룹 ${i + 1}</span>
+      <h3>${g.name}</h3><div class="size">${g.n}명 · ${pct(g.n, total)}%</div>
+      <dl>
+        <dt>동행</dt><dd>${esc(g.key.split(' / ')[1])}<span class="sub">${esc(g.key.split(' / ')[0])}</span></dd>
+        <dt>체류</dt><dd>${g.stay.l} ${g.stay.tie > 1 ? '(동률, 각 ' : '('}${g.stay.n}/${g.n}명, ${pct(g.stay.n, g.n)}%)</dd>
+        <dt>연령·이동 수단</dt><dd class="nodata">설문에 묻지 않아 알 수 없어요</dd>
+        <dt>가장 큰 불편</dt><dd><b>${a0.l}</b> ${pct(a0.n, g.n)}%<span class="sub">다음은 ${a1.l} ${pct(a1.n, g.n)}% · 불편 없음 ${pct(g.none, g.n)}%</span></dd>
+        <dt>가장 원하는 기능</dt><dd><b>${esc(feat)}</b><span class="sub">자유 의견 ${g.ans.length}건 중 ${g.topN}건${g.tops.length > 1 ? `씩 (${g.tops.length}가지 동률)` : ''}${g.topAns && g.tops.length === 1 ? ` · 예: "${esc(g.topAns[0])}"` : ''}</span></dd>
+      </dl></article>`;
+  }).join('');
+  el('groups').innerHTML = cardHead('대표 그룹 4개', '동행 유형(Q1)으로 나눈 뒤 체류 기간, 불편 영역, 자유 의견을 비교했어요') + bar +
+    `<div class="groups">${cards}</div>` +
+    analysis([
+      `<strong>나눈 기준:</strong> 설문 항목이 네 개뿐이라 통계로 묶는 대신, 응답이 가장 뚜렷하게 갈린 "누구와 왔는가(Q1)"로 나눴어요. 그룹마다 불편 영역과 바라는 점이 달라서 나눌 만했어요.`,
+      `<strong>빠진 정보:</strong> 이 설문에는 연령과 이동 수단을 묻는 문항이 없어요. 다음 설문에 "연령대"와 "주로 이용한 이동 수단(렌터카·버스·택시)"을 넣으면 그룹을 더 정확히 그릴 수 있어요.`,
+      `<strong>읽는 법:</strong> 그룹별 응답이 ${Math.min(...groups.map(g => g.n))}~${Math.max(...groups.map(g => g.n))}명이라 비율은 대략적인 경향으로만 봐요. 자유 의견은 건수가 적어 "가장 원하는 기능"이 동률일 수 있어요.`
     ]);
 })();
 
