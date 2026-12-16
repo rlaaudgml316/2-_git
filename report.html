@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행자 불편 사항 설문 리포트</title>
+<style>
+  :root {
+    --deep: #0a3d4a; --teal: #0a5c6b; --sea: #0e7c8f; --foam: #e3f4f6; --sand: #f6f1e7;
+    --orange: #f28c1b; --gold: #e8b931; --ink: #1f2a2e; --mute: #5b6b70; --line: #d5e6e9; --bg: #f3faf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  header { background: var(--teal); color: #fff; padding: 40px 20px 56px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 38px); line-height: 1.25; }
+  header p { margin: 0; color: #cfe9ee; }
+  .notice { margin: -28px auto 0; max-width: 860px; padding: 0 20px; }
+  .notice div { background: #fff4e0; border: 2px solid var(--orange); border-radius: 14px; padding: 14px 18px; font-size: 15px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .tile b { display: block; font-size: 36px; line-height: 1.1; color: var(--teal); }
+  .tile span { color: var(--mute); font-size: 14px; }
+  section.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; margin: 20px 0; }
+  section.card h2 { margin: 0 0 4px; font-size: 20px; color: var(--deep); }
+  .meta { margin: 0 0 18px; color: var(--mute); font-size: 14px; }
+  .analysis { margin: 20px 0 0; padding: 14px 16px; background: var(--foam); border-radius: 12px; }
+  .analysis p { margin: 0 0 6px; }
+  .analysis p:last-child { margin: 0; }
+  .analysis strong { color: var(--deep); }
+
+  /* 원형(도넛) */
+  .donut { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; }
+  .donut svg { width: 220px; height: 220px; flex: none; }
+  .legend { list-style: none; margin: 0; padding: 0; flex: 1 1 260px; }
+  .legend li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .legend li:last-child { border: 0; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .legend .name { flex: 1; }
+  .legend .val { font-weight: 700; white-space: nowrap; }
+
+  /* 세로 막대 */
+  .cols { display: flex; gap: 14px; align-items: flex-end; height: 240px; padding: 0 4px; border-bottom: 2px solid var(--line); }
+  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .col .bar { width: 100%; max-width: 90px; background: var(--sea); border-radius: 8px 8px 0 0; min-height: 3px; }
+  .col.top .bar { background: var(--orange); }
+  .col .v { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .collabels { display: flex; gap: 14px; padding: 8px 4px 0; }
+  .collabels div { flex: 1; text-align: center; font-size: 13px; color: var(--mute); line-height: 1.35; }
+
+  /* 가로 막대 */
+  .hbars { display: grid; gap: 12px; }
+  .hrow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 4px; }
+  .hrow .top b { white-space: nowrap; }
+  .track { background: var(--foam); border-radius: 8px; height: 22px; overflow: hidden; }
+  .fill { height: 100%; background: var(--sea); border-radius: 8px; }
+  .hrow.top1 .fill { background: var(--orange); }
+
+  .themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .themes details { background: #fbfdfd; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .themes summary { cursor: pointer; }
+  .themes ul { margin: 8px 0 2px; padding-left: 20px; color: var(--mute); font-size: 14px; }
+  .themes ul li { margin-bottom: 2px; }
+  footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; color: var(--mute); font-size: 13px; }
+  @media (max-width: 520px) { section.card { padding: 18px 14px; } .cols { height: 200px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>제주 여행자 불편 사항 설문 리포트</h1>
+    <p>docs/설문결과.xlsx의 응답 50개를 문항별로 정리했어요.</p>
+  </div>
+</header>
+
+<div class="notice"><div><strong>시험용 가상 응답입니다.</strong> 이 리포트의 응답은 Apps Script로 만든 가짜 데이터라 실제 여행자의 의견이 아니에요. 기획서의 조사 결과로 쓰지 마세요. 실제 응답을 모은 뒤 같은 방식으로 다시 만들 수 있어요.</div></div>
+
+<main class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <section class="card" id="q1"></section>
+  <section class="card" id="q2"></section>
+  <section class="card" id="q4"></section>
+  <section class="card" id="q10"></section>
+</main>
+
+<footer>폼에 Q1이 두 번 들어 있어서 첫 번째 Q1 응답만 사용했어요. Q4는 최대 2개까지 고르는 문항이라 비율의 합이 100%를 넘어요.</footer>
+
+<script>
+const ROWS = [{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"해외 거주 / 외국인 여행자","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 숙소(예약, 위치, 정보 부족)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"불편한 점이 없었다","q10":"숙소에서 관광지까지 이동 시간이 정확히 나오면 좋겠습니다."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"단체 예약이 가능한 식당을 찾기 어려웠어요."},{"q1":"국내 거주 / 혼자 여행","q2":"5박 이상 (한 달 살기 포함)","q4":"불편한 점이 없었다","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"주차 자리를 찾느라 시간을 많이 썼어요."},{"q1":"국내 거주 / 혼자 여행","q2":"1박 2일 ~ 2박 3일","q4":"숙소(예약, 위치, 정보 부족), 음식(맛집 정보, 웨이팅, 가격)","q10":"대중교통으로 갈 수 있는 곳만 따로 모아 보고 싶어요."},{"q1":"국내 거주 / 혼자 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 혼자 여행","q2":"당일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"밤에 늦게까지 다니기 불안했어요."},{"q1":"국내 거주 / 혼자 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"버스 환승이 복잡해서 길 찾기가 어려웠어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 숙소(예약, 위치, 정보 부족)","q10":"버스 배차 간격이 너무 길어서 렌터카 없이 다니기 힘들었어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"불편한 점이 없었다","q10":"비 오는 날 아이와 갈 만한 실내 장소 추천이 필요했어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"유모차로 이동할 수 있는 곳인지 정보가 있으면 좋겠습니다."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"1박 2일 ~ 2박 3일","q4":"숙소(예약, 위치, 정보 부족)","q10":""},{"q1":"해외 거주 / 외국인 여행자","q2":"3박 4일 ~ 4박 5일","q4":"불편한 점이 없었다","q10":"It was hard to find bus information in English."},{"q1":"해외 거주 / 외국인 여행자","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":"Taxi drivers could not understand my destination. A map with Korean names would help."},{"q1":"국내 거주 / 혼자 여행","q2":"1박 2일 ~ 2박 3일","q4":"불편한 점이 없었다","q10":""},{"q1":"국내 거주 / 혼자 여행","q2":"1박 2일 ~ 2박 3일","q4":"숙소(예약, 위치, 정보 부족), 음식(맛집 정보, 웨이팅, 가격)","q10":"대중교통으로 갈 수 있는 곳만 따로 모아 보고 싶어요."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"1박 2일 ~ 2박 3일","q4":"숙소(예약, 위치, 정보 부족), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"해외 거주 / 외국인 여행자","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"I wanted to know which places are open and how crowded they are."},{"q1":"해외 거주 / 외국인 여행자","q2":"3박 4일 ~ 4박 5일","q4":"불편한 점이 없었다","q10":"Please add menu and sign translation. It would help a lot."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"아이와 함께 갈 수 있는 식당인지 한눈에 알 수 있으면 좋겠어요."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":"단체 예약이 가능한 식당을 찾기 어려웠어요."},{"q1":"국내 거주 / 혼자 여행","q2":"5박 이상 (한 달 살기 포함)","q4":"숙소(예약, 위치, 정보 부족)","q10":"오래 머물 때 쓸 수 있는 교통 정기권이나 할인이 있으면 좋겠어요."},{"q1":"국내 거주 / 혼자 여행","q2":"3박 4일 ~ 4박 5일","q4":"숙소(예약, 위치, 정보 부족), 음식(맛집 정보, 웨이팅, 가격)","q10":"혼밥 가능한 맛집과 게스트하우스 정보를 모아 주세요."},{"q1":"국내 거주 / 혼자 여행","q2":"3박 4일 ~ 4박 5일","q4":"불편한 점이 없었다","q10":""},{"q1":"해외 거주 / 외국인 여행자","q2":"5박 이상 (한 달 살기 포함)","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"Some local restaurants did not accept my overseas card."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"당일","q4":"불편한 점이 없었다","q10":"버스 대절 정보를 한 곳에서 볼 수 있으면 좋겠어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"숙소에서 관광지까지 이동 시간이 정확히 나오면 좋겠습니다."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"3박 4일 ~ 4박 5일","q4":"숙소(예약, 위치, 정보 부족)","q10":"인원이 많을 때 숙소 구하기가 힘들었습니다."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"당일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 혼자 여행","q2":"5박 이상 (한 달 살기 포함)","q4":"숙소(예약, 위치, 정보 부족)","q10":"장기 숙박 정보와 근처 마트, 병원 정보가 필요했어요."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"1박 2일 ~ 2박 3일","q4":"숙소(예약, 위치, 정보 부족)","q10":"버스 대절 정보를 한 곳에서 볼 수 있으면 좋겠어요."},{"q1":"해외 거주 / 외국인 여행자","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 혼자 여행","q2":"1박 2일 ~ 2박 3일","q4":"불편한 점이 없었다","q10":""},{"q1":"해외 거주 / 외국인 여행자","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 숙소(예약, 위치, 정보 부족)","q10":"Taxi drivers could not understand my destination. A map with Korean names would help."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"비 오는 날 갈 만한 실내 데이트 장소 추천이 필요했어요."},{"q1":"국내 거주 / 단체 여행(회사, 동호회 등)","q2":"당일","q4":"숙소(예약, 위치, 정보 부족)","q10":"버스 대절 정보를 한 곳에서 볼 수 있으면 좋겠어요."},{"q1":"국내 거주 / 혼자 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"대중교통으로 갈 수 있는 곳만 따로 모아 보고 싶어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 숙소(예약, 위치, 정보 부족)","q10":"아이와 함께 갈 수 있는 식당인지 한눈에 알 수 있으면 좋겠어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차), 음식(맛집 정보, 웨이팅, 가격)","q10":"주차 자리를 찾느라 시간을 많이 썼어요."},{"q1":"국내 거주 / 혼자 여행","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"3박 4일 ~ 4박 5일","q4":"교통(대중교통 배차, 렌터카 이용, 주차)","q10":"비 오는 날 아이와 갈 만한 실내 장소 추천이 필요했어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":""},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":"사진 찍기 좋은 곳과 주차장 정보를 같이 보여주는 앱이 있으면 좋겠어요."},{"q1":"국내 거주 / 가족 또는 친구와 여행","q2":"1박 2일 ~ 2박 3일","q4":"음식(맛집 정보, 웨이팅, 가격)","q10":""}];
+const N = ROWS.length;
+const pct = (n, d) => Math.round(n / d * 100);
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const count = (arr) => arr.reduce((m, v) => (m.set(v, (m.get(v) || 0) + 1), m), new Map());
+const cardHead = (title, meta) => `<h2>${esc(title)}</h2><p class="meta">${meta}</p>`;
+const analysis = lines => `<div class="analysis">${lines.map(l => `<p>${l}</p>`).join('')}</div>`;
+
+/* ---------- Q1: 원형 ---------- */
+const Q1_ORDER = [
+  ['국내 거주 / 가족 또는 친구와 여행', '가족·친구와 여행'],
+  ['국내 거주 / 혼자 여행', '혼자 여행'],
+  ['국내 거주 / 단체 여행(회사, 동호회 등)', '단체 여행'],
+  ['해외 거주 / 외국인 여행자', '외국인 여행자']
+];
+const Q1_COLORS = ['#0a5c6b', '#f28c1b', '#5bb6c4', '#e8b931'];
+(function () {
+  const c = count(ROWS.map(r => r.q1));
+  const items = Q1_ORDER.map(([key, label], i) => ({ label, n: c.get(key) || 0, color: Q1_COLORS[i] }));
+  let acc = 0; const R = 80, W = 36, C = 110;
+  const arcs = items.map(it => {
+    const a0 = acc / N * 2 * Math.PI - Math.PI / 2; acc += it.n; const a1 = acc / N * 2 * Math.PI - Math.PI / 2;
+    const p = a => [C + R * Math.cos(a), C + R * Math.sin(a)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `<path d="M${x0} ${y0} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}" fill="none" stroke="${it.color}" stroke-width="${W}"/>`;
+  }).join('');
+  const dom = items.reduce((a, b) => (b.n > a.n ? b : a));
+  const domestic = items[0].n + items[1].n + items[2].n;
+  el('q1').innerHTML = cardHead('Q1. 제주에는 어떤 방식으로 오셨나요?', `하나 선택 · 응답 ${N}명`) +
+    `<div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="여행 방식 원형 그래프">${arcs}
+      <text x="110" y="106" text-anchor="middle" font-size="30" font-weight="700" fill="#0a3d4a">${N}명</text>
+      <text x="110" y="128" text-anchor="middle" font-size="13" fill="#5b6b70">응답</text></svg>
+      <ul class="legend">${items.map(it => `<li><span class="sw" style="background:${it.color}"></span><span class="name">${it.label}</span><span class="val">${it.n}명 · ${pct(it.n, N)}%</span></li>`).join('')}</ul></div>` +
+    analysis([
+      `가장 많은 응답은 <strong>${dom.label}</strong>(${pct(dom.n, N)}%, ${dom.n}명)이에요.`,
+      `국내 거주자가 ${pct(domestic, N)}%이고, 혼자 여행은 ${pct(items[1].n, N)}%예요. 단체와 외국인은 각각 ${pct(items[2].n, N)}%예요.`,
+      `응답자가 가족·친구 여행에 쏠려 있어서 아래 결과도 이들의 경험이 가장 크게 반영돼요.`
+    ]);
+})();
+
+/* ---------- Q2: 세로 막대 ---------- */
+const Q2_ORDER = [['당일', '당일'], ['1박 2일 ~ 2박 3일', '1박 2일~\n2박 3일'], ['3박 4일 ~ 4박 5일', '3박 4일~\n4박 5일'], ['5박 이상 (한 달 살기 포함)', '5박 이상\n(한 달 살기 포함)']];
+(function () {
+  const c = count(ROWS.map(r => r.q2));
+  const items = Q2_ORDER.map(([k, label]) => ({ label, n: c.get(k) || 0 }));
+  const max = Math.max(...items.map(i => i.n));
+  const top = items.reduce((a, b) => (b.n > a.n ? b : a));
+  const long5 = ROWS.filter(r => r.q2 === Q2_ORDER[3][0]);
+  const long5Solo = long5.filter(r => r.q1 === Q1_ORDER[1][0]).length;
+  el('q2').innerHTML = cardHead('Q2. 제주에서 머무는 기간은 어느 정도인가요?', `하나 선택 · 응답 ${N}명`) +
+    `<div class="cols" role="img" aria-label="체류 기간 막대 그래프">${items.map(i => `<div class="col${i === top ? ' top' : ''}"><div class="v">${i.n}명 · ${pct(i.n, N)}%</div><div class="bar" style="height:${Math.max(i.n / max * 78, 1.5)}%"></div></div>`).join('')}</div>
+     <div class="collabels">${items.map(i => `<div>${esc(i.label).replace(/\n/g, '<br>')}</div>`).join('')}</div>` +
+    analysis([
+      `가장 많은 기간은 <strong>${top.label.replace(/\n/g, '')}</strong>로 ${pct(top.n, N)}%(${top.n}명)이고, 3박 4일~4박 5일이 ${pct(items[2].n, N)}%로 뒤를 이어요.`,
+      `1박 2일부터 4박 5일까지가 ${pct(items[1].n + items[2].n, N)}%라서 짧은 일정에서 바로 쓸 수 있는 정보가 중요해요.`,
+      `5박 이상은 ${long5.length}명뿐인데 그중 ${long5Solo}명이 혼자 여행자예요.`
+    ]);
+})();
+
+/* ---------- Q4: 가로 막대 (복수 선택) ---------- */
+const Q4_OPTS = [['교통', '교통 (대중교통 배차, 렌터카 이용, 주차)'], ['음식', '음식 (맛집 정보, 웨이팅, 가격)'], ['숙소', '숙소 (예약, 위치, 정보 부족)'], ['불편한 점이 없었다', '불편한 점이 없었다']];
+(function () {
+  const items = Q4_OPTS.map(([key, label]) => ({ key, label, n: ROWS.filter(r => r.q4.includes(key)).length })).sort((a, b) => b.n - a.n);
+  const rate = (group, key) => { const g = ROWS.filter(r => r.q1 === group); return { n: g.length, p: pct(g.filter(r => r.q4.includes(key)).length, g.length) }; };
+  const fam = rate(Q1_ORDER[0][0], '교통'), grp = rate(Q1_ORDER[2][0], '숙소'), grpT = rate(Q1_ORDER[2][0], '교통');
+  el('q4').innerHTML = cardHead('Q4. 여행 중 가장 불편했던 영역은 무엇인가요?', `최대 2개 선택 · 응답 ${N}명 · 응답자 기준 비율`) +
+    `<div class="hbars">${items.map((it, i) => `<div class="hrow${i === 0 ? ' top1' : ''}"><div class="top"><span>${esc(it.label)}</span><b>${it.n}명 · ${pct(it.n, N)}%</b></div><div class="track"><div class="fill" style="width:${pct(it.n, N)}%"></div></div></div>`).join('')}</div>` +
+    analysis([
+      `가장 많이 꼽힌 영역은 <strong>${items[0].key} ${pct(items[0].n, N)}%, ${items[1].key} ${pct(items[1].n, N)}%</strong>로 비슷하고, 숙소는 ${pct(items.find(i => i.key === '숙소').n, N)}%예요.`,
+      `여행 유형마다 달라요. 가족·친구 여행자의 ${fam.p}%가 교통을 꼽았고, 단체 여행자는 ${grp.p}%가 숙소를, ${grpT.p}%만 교통을 꼽았어요.`,
+      `"불편한 점이 없었다"는 ${pct(items.find(i => i.key === '불편한 점이 없었다').n, N)}%뿐이라 대부분이 어딘가에서 불편을 겪었어요.`
+    ]);
+})();
+
+/* ---------- Q10: 주관식 묶기 ---------- */
+const THEMES = [
+  ['언어·결제', /english|taxi|translation|overseas card/i],
+  ['대중교통·버스', /버스|대중교통/],
+  ['이동 시간·교통 할인', /이동 시간|정기권/],
+  ['주차', /주차/],
+  ['날씨·실내 장소 추천', /비 오는 날/],
+  ['아이·가족 동반 정보', /아이와|유모차/],
+  ['식당·영업·혼잡 정보', /식당|맛집|혼밥|open|crowded/i],
+  ['숙소·장기 체류', /숙소 구하기|숙박/],
+  ['안전·야간', /불안/]
+];
+(function () {
+  const answers = ROWS.map(r => r.q10).filter(Boolean);
+  const groups = new Map();
+  answers.forEach(a => {
+    const t = (THEMES.find(([, re]) => re.test(a)) || ['기타'])[0];
+    if (!groups.has(t)) groups.set(t, []);
+    groups.get(t).push(a);
+  });
+  const list = [...groups.entries()].map(([name, arr]) => ({ name, arr, c: [...count(arr).entries()].sort((a, b) => b[1] - a[1]) }))
+    .sort((a, b) => b.arr.length - a.arr.length);
+  const max = list[0].arr.length;
+  const eng = answers.filter(a => /^[\x00-\x7F]+$/.test(a));
+  const engLang = eng.filter(a => groups.get('언어·결제') && groups.get('언어·결제').includes(a)).length;
+  el('q10').innerHTML = cardHead('Q10. 불편이나 앱에 바라는 점 (자유 의견)', `주관식 · ${answers.length}명 답변(${pct(answers.length, N)}%) · 비슷한 내용끼리 묶어 많이 나온 순서`) +
+    `<ol class="themes">${list.map((g, i) => `<li><details${i < 3 ? ' open' : ''}><summary><b>${esc(g.name)}</b> · ${g.arr.length}건 (${pct(g.arr.length, answers.length)}%)
+      <div class="track" style="margin-top:6px"><div class="fill" style="width:${g.arr.length / max * 100}%;${i === 0 ? 'background:var(--orange)' : ''}"></div></div></summary>
+      <ul>${g.c.map(([t, n]) => `<li>${esc(t)}${n > 1 ? ` <b>(${n}건)</b>` : ''}</li>`).join('')}</ul></details></li>`).join('')}</ol>` +
+    analysis([
+      `답변한 ${answers.length}명 중 <strong>${list[0].name}</strong> 이야기가 ${list[0].arr.length}건(${pct(list[0].arr.length, answers.length)}%)으로 가장 많아요. 객관식(Q4)에서 교통이 1위였던 흐름과 같아요.`,
+      `${list[1].name} ${list[1].arr.length}건은 ${engLang === list[1].arr.length ? '모두' : '대부분'} 영어로 쓴 답변이라 외국인 여행자의 불편이 뚜렷했어요.`,
+      `이동·주차·식당처럼 "가기 전에 미리 알고 싶은 정보"가 대부분이라 코스 정보 화면에 넣을 항목을 정하는 데 참고할 수 있어요.`
+    ]);
+})();
+
+/* ---------- 요약 타일 ---------- */
+(function () {
+  const traffic = ROWS.filter(r => r.q4.includes('교통')).length;
+  const answered = ROWS.filter(r => r.q10).length;
+  el('tiles').innerHTML = [
+    [N, '응답 수'],
+    [pct(traffic, N) + '%', '교통을 불편 영역으로 꼽은 비율'],
+    [pct(ROWS.filter(r => r.q2.startsWith('1박')).length, N) + '%', '1박 2일~2박 3일 체류'],
+    [answered, '자유 의견을 남긴 응답']
+  ].map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+})();
+</script>
+</body>
+</html>
