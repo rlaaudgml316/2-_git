@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUN JEJU 달리는 여행자 · 발표자료</title>
+<style>
+
+  :root{--ink:#1d2b2a;--sub:#5b6b69;--line:#cfdcd9;--bg:#f4f8f7;--brand:#0f8b7d;--accent:#e8573f;--opt:#8a9a97;--blue:#3d6fb6;}
+  *{box-sizing:border-box}
+
+
+
+
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:20px 0 10px;font-size:13px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .sw{width:34px;height:16px;border-radius:5px;background:#fff}
+  .sw.solid{border:2px solid var(--brand)}
+  .sw.dash{border:2px dashed var(--opt)}
+  .compare{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:1180px){.compare{grid-template-columns:1fr 1fr}}
+  .panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .ptitle{display:flex;align-items:center;gap:10px;margin:0}
+  .ptitle .tag{font-size:13px;font-weight:700;color:#fff;border-radius:8px;padding:2px 12px}
+  .ptitle .tag.a{background:var(--brand)} .ptitle .tag.b{background:var(--blue)}
+  .ptitle h2{margin:0;font-size:18px}
+  .ptitle small{color:var(--sub);font-size:12px;margin-left:auto}
+  .map{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px 18px;container-type:inline-size;overflow:hidden}
+  svg{display:block;width:100%;height:auto}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:-4px}
+  .col{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .tab{text-align:center;padding:2px 2px 4px}
+  .tab h3{margin:0;font-size:15px}
+  .tab .ph{font-size:11px;color:var(--sub)}
+  .tab.optional h3{color:var(--opt)}
+  .item{border:2px solid var(--brand);border-radius:10px;padding:7px 8px;background:#f1f8f6;font-size:12px;position:relative}
+  .item b{display:block;font-size:13px;margin-bottom:1px}
+  .item small{color:var(--sub);font-size:11px;line-height:1.35;display:block}
+  .item.opt{border:2px dashed var(--opt);background:#fff;color:#55645f}
+  .item .no{position:absolute;top:-9px;right:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:0 7px;line-height:18px}
+  .item.opt .no{background:#8a9a97}
+  .arrow{text-align:center;color:var(--brand);font-size:13px;line-height:1;margin:-2px 0}
+  .arrow.opt{color:var(--opt)}
+  .home{font-size:11px;color:#fff;background:var(--accent);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:2px}
+  .tabbar{display:flex;gap:8px;margin-top:8px;font-size:12px;color:var(--sub);align-items:center;flex-wrap:wrap}
+  .tabbar span{border:2px solid var(--blue);border-radius:8px;padding:2px 10px;color:var(--ink);background:#eef3fb}
+  .tabbar span.d{border-style:dashed;border-color:var(--opt);background:#fff;color:#55645f}
+  @container (max-width:560px){
+    .trail{display:none}
+    .cols{grid-template-columns:1fr;gap:18px;margin-top:0}
+    .tab{text-align:left;border-left:5px solid var(--brand);padding-left:10px}
+    .tab.optional{border-left-color:var(--opt);border-left-style:dashed}
+  }
+  .why{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:12px 16px}
+  .why.b{border-left-color:var(--blue)}
+  .why p{margin:3px 0;font-size:13px}
+  .vs{margin:22px 0 14px}
+  .vs h2{font-size:20px;margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  th{background:#eef6f4;font-size:13px}
+  th.a{color:var(--brand)} th.b{color:var(--blue)}
+  td:first-child{width:110px;font-weight:700;color:var(--sub);white-space:nowrap}
+  td ul{margin:0;padding-left:18px} td li{margin:2px 0}
+  .pick{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:14px 0}
+  .pick h3{margin:0 0 4px;font-size:16px}
+  .pick p{margin:3px 0;font-size:14px}
+
+  .uf{margin:26px 0 10px}
+  .uf h2{font-size:20px;margin:0 0 4px}
+  .uf .sub{font-size:13px;color:var(--sub);margin:0 0 12px}
+  .ufgrid{display:grid;grid-template-columns:minmax(0,820px) 1fr;gap:18px;align-items:start}
+  @media (max-width:1000px){.ufgrid{grid-template-columns:1fr}}
+  .ufmap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+  .red-list{background:#fff;border:1px solid #f0b7ae;border-left:5px solid #d93a2b;border-radius:12px;padding:14px 18px}
+  .red-list h3{margin:0 0 6px;font-size:16px;color:#d93a2b}
+  .red-list ol{margin:0;padding-left:0;list-style:none}
+  .red-list li{margin:0 0 10px;font-size:13px}
+  .red-list li b{display:block;font-size:14px}
+  .red-list .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:#d93a2b;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:20px;margin-right:6px}
+  .red-list .fix{color:#1d6b5f}
+  .ufgap{margin-top:12px;font-size:13px;color:#6b4a00;background:#fff4e0;border:1px solid #f2c97a;border-radius:8px;padding:8px 12px}
+  @media print{ body{background:#fff} .map,.why,.pick,table{break-inside:avoid} }
+
+/* ===== 발표 틀 ===== */
+html,body{margin:0;height:100%;background:#0d2b28;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1280px;height:720px;background:var(--bg);display:none;overflow:hidden;padding:46px 64px 40px;box-sizing:border-box}
+.slide.on{display:block}
+.slide.dark{background:linear-gradient(135deg,#0b6f65,#13a392);color:#fff}
+.slide h2.t{margin:0 0 4px;font-size:36px;letter-spacing:-.5px}
+.slide p.lead{margin:0 0 22px;font-size:19px;color:var(--sub)}
+.slide.dark p.lead{color:#e3f6f3}
+.kick{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--brand);border-radius:8px;padding:2px 12px;margin-bottom:10px}
+.pn{position:absolute;right:30px;bottom:14px;font-size:13px;color:#8fa5a2}
+.dark .pn{color:#cfeee9}
+.tag-ai{position:absolute;left:64px;bottom:14px;font-size:12px;color:#9a6a00;background:#fff4e0;border:1px solid #f2c97a;border-radius:6px;padding:1px 10px}
+.dark .tag-ai{display:none}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.card h3{margin:0 0 6px;font-size:21px}
+.card p,.card li{font-size:16px;margin:3px 0}
+.card ul{margin:4px 0 0;padding-left:20px}
+.big{font-size:56px;font-weight:800;color:var(--brand);line-height:1.05}
+.cap{font-size:14px;color:var(--sub)}
+.bar{display:grid;grid-template-columns:200px 1fr 56px;gap:12px;align-items:center;margin:9px 0;font-size:17px}
+.bar .tr{height:24px;background:#e3eeec;border-radius:12px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--brand);border-radius:12px}
+.bar.o .tr i{background:var(--accent)}
+.bar b{text-align:right}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:#fff;background:var(--brand)}
+.pill.g{background:var(--opt)}
+.num{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:34px;font-weight:700;margin-right:8px}
+.red{color:#d93a2b}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;border:2px solid var(--brand);background:#f1f8f6;border-radius:12px;padding:10px 14px}
+.feat.d{border:2px dashed var(--opt);background:#fff}
+.feat .c{font-size:26px;font-weight:800;color:var(--brand)}
+.feat.d .c{color:var(--opt)}
+.feat b{font-size:18px}.feat span{display:block;font-size:14px;color:var(--sub);line-height:1.4}
+.ev{font-size:13px;color:#0b6f65;font-weight:700;margin-top:3px;display:block}
+.sol{border-left:5px solid #d93a2b;background:#fff;border-radius:10px;padding:10px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sol b{font-size:17px;display:block}
+.sol span{display:block;font-size:15px;color:#1d6b5f;margin-top:2px}
+.sol em{display:block;font-size:13px;color:var(--sub);font-style:normal;margin-top:2px}
+.slide .map{border-radius:14px}
+.slide .ufmap{padding:6px}
+.ufmap svg{height:500px;width:auto;margin:0 auto}
+.slide .panel{display:block}
+.slide .ptitle{margin-bottom:8px}
+.bsvg svg{height:455px;width:auto;margin:0 auto}
+.slide .ptitle{display:none}
+.slide .map{padding:8px 10px 10px}
+.slide .item{padding:5px 8px}
+.slide .item small{font-size:11px;line-height:1.25}
+.slide .arrow{font-size:10px;margin:-3px 0}
+.slide .trail{margin:-8px 0 -4px}
+.slide .tab .ph{display:none}
+.slide .cols{gap:6px;margin-top:-6px}
+.slide table{font-size:15px}
+.slide td:first-child{width:auto;white-space:normal}
+#nav{position:fixed;left:12px;bottom:10px;display:flex;gap:6px;z-index:5}
+#nav button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer}
+#nav button:hover{background:#ffffff44}
+#prog{position:fixed;left:0;top:0;height:4px;background:#e8573f;z-index:6;width:0;transition:width .2s}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  #stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{display:block!important;position:relative;break-after:page;page-break-after:always}
+  #nav,#prog{display:none}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark">
+  <div style="margin-top:150px">
+    <div class="kick" style="background:#e8573f">제주 부트캠프 3기 · 기획 발표</div>
+    <h2 class="t" style="font-size:78px;margin:6px 0 10px">RUN JEJU</h2>
+    <h2 class="t" style="font-size:44px;font-weight:600">달리는 여행자</h2>
+    <p class="lead" style="font-size:24px;margin-top:22px">조건만 고르면 제주의 달리기 코스 3곳을 골라 주는 러닝 여행 서비스</p>
+  </div>
+  <div style="position:absolute;left:64px;bottom:44px;font-size:16px;background:#00000033;border-radius:10px;padding:8px 16px">
+    ⚠ 이 자료의 설문 숫자는 <b>AI를 사용해 만든 가상의 응답 50건</b>에서 나온 것이며, 실제 조사 결과가 아닙니다.
+  </div>
+</section>
+
+<!-- 2 데이터 안내 -->
+<section class="slide">
+  <span class="kick" style="background:#e8a93a">먼저 알려 드립니다</span>
+  <h2 class="t">이 발표의 숫자는 “가상의 응답”입니다</h2>
+  <p class="lead">기획의 방향을 잡기 위한 연습용 데이터이며, 실제 여행자 조사가 아닙니다.</p>
+  <div class="grid g3">
+    <div class="card"><h3>무엇을 썼나</h3><p>설문 문항 13개에 맞춰 <b>AI가 만든 가상의 응답 50건</b>(테스트용)을 모아 분석했습니다.</p></div>
+    <div class="card"><h3>무엇이 가상인가</h3><ul><li>설문 숫자 전부</li><li>페르소나의 이름·나이·직업·상황</li><li>설문에 없는 동행·이동 수단·날씨 상황</li></ul></div>
+    <div class="card"><h3>앞으로</h3><p>실제 응답을 받으면 숫자를 교체하고 우선순위를 다시 확인합니다. 그때까지 <b>실제 조사 결과로 인용하지 않습니다.</b></p></div>
+  </div>
+  <div class="card" style="margin-top:22px;border-left:5px solid #e8a93a"><p style="font-size:18px"><b>그래서 발표에서는</b> “숫자가 이렇다”가 아니라 <b>“이 순서로 생각해서 이런 서비스 구조가 나왔다”</b>는 과정을 보여 드립니다.</p></div>
+  <div class="pn">2</div>
+</section>
+
+<!-- 3 목차 -->
+<section class="slide">
+  <h2 class="t">오늘 발표 순서</h2>
+  <p class="lead">설문에서 시작해 메뉴 구조와 이용 흐름까지 한 줄로 이어집니다.</p>
+  <div class="grid g4" style="margin-top:30px">
+    <div class="card"><div class="big">1</div><h3>서비스와 문제</h3><p class="cap">무엇을, 왜 만드나</p></div>
+    <div class="card"><div class="big">2</div><h3>설문과 인사이트</h3><p class="cap">50건 가상 응답 → 5가지</p></div>
+    <div class="card"><div class="big">3</div><h3>사람 정하기</h3><p class="cap">4개 그룹, 핵심 페르소나</p></div>
+    <div class="card"><div class="big">4</div><h3>기능 우선순위</h3><p class="cap">꼭 필요 / 있으면 좋음 / 나중에</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card"><div class="big">5</div><h3>메뉴 구조도</h3><p class="cap">두 안 비교 후 A안 확정</p></div>
+    <div class="card"><div class="big">6</div><h3>이용 흐름도</h3><p class="cap">날씨 상황 2가지, 헤맬 지점</p></div>
+    <div class="card"><div class="big">7</div><h3>기능목록에 반영</h3><p class="cap">흐름도에서 찾은 빈틈</p></div>
+    <div class="card"><div class="big">8</div><h3>기대 효과와 다음 할 일</h3><p class="cap">실제 조사가 첫 번째</p></div>
+  </div>
+  <div class="pn">3</div>
+</section>
+
+<!-- 4 서비스 소개 -->
+<section class="slide">
+  <span class="kick">1 · 서비스</span>
+  <h2 class="t">RUN JEJU (런 제주)</h2>
+  <p class="lead">제주에서 달리며 여행하는 서비스</p>
+  <div class="card" style="border-left:6px solid var(--brand);padding:26px 30px"><p style="font-size:28px;line-height:1.5;margin:0"><b>조건만 고르면 제주의 달리기 코스 3곳을 골라 주고,</b><br>완주하면 인증과 보상까지 주는 러닝 여행 웹 서비스</p></div>
+  <div class="grid g4" style="margin-top:24px">
+    <div class="card"><h3>코스 추천</h3><p>거리·힘든 정도·풍경·위치를 고르면 코스 3곳</p></div>
+    <div class="card"><h3>정보 제공</h3><p>노면·소요 시간·화장실·급수 위치</p></div>
+    <div class="card"><h3>전후 서비스</h3><p>장비 대여·배달, 샤워·짐 보관 제휴</p></div>
+    <div class="card"><h3>동기 부여</h3><p>완주 기록과 보상</p></div>
+  </div>
+  <p class="cap" style="margin-top:14px">형태: 설치 없이 쓰는 웹사이트로 시작 · 여행 중 휴대폰으로 바로 열 수 있어야 합니다.</p>
+  <div class="pn">4</div>
+</section>
+
+<!-- 5 문제 -->
+<section class="slide">
+  <span class="kick">1 · 문제</span>
+  <h2 class="t">여행 중 달리기를 포기하게 되는 이유</h2>
+  <p class="lead">시간이 부족한 데다, 달릴 길과 현장 준비 정보가 흩어져 있습니다.</p>
+  <div class="grid g2" style="gap:34px">
+    <div>
+      <h3 style="margin:0 0 8px">가장 큰 어려움 (가상 응답 50건)</h3>
+      <div class="bar"><span>시간 부족</span><div class="tr"><i style="width:26%"></i></div><b>26%</b></div>
+      <div class="bar"><span>화장실·물 위치 모름</span><div class="tr"><i style="width:22%"></i></div><b>22%</b></div>
+      <div class="bar"><span>숙소 근처 길 모름</span><div class="tr"><i style="width:20%"></i></div><b>20%</b></div>
+      <div class="bar"><span>장비 미지참</span><div class="tr"><i style="width:20%"></i></div><b>20%</b></div>
+      <p class="cap" style="margin-top:14px">상위 4개 항목만 표시</p>
+    </div>
+    <div class="card" style="align-self:start">
+      <h3>한 문장으로</h3>
+      <p style="font-size:20px;line-height:1.55">달리고 싶어도 <b>어디를, 얼마나, 어디서 씻고 짐을 맡기며</b> 달릴지 한곳에서 알 수 없어서 포기합니다.</p>
+      <p class="cap" style="margin-top:12px">여행 중 달리고 싶었지만 못 달린 응답자 <b>22%</b></p>
+    </div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">5</div>
+</section>
+
+<!-- 6 설문 개요 -->
+<section class="slide">
+  <span class="kick">2 · 설문</span>
+  <h2 class="t">설문 개요와 핵심 숫자</h2>
+  <p class="lead">Google Form 13문항(객관식 12, 주관식 1) · AI가 만든 가상의 응답 50건</p>
+  <div class="grid g4">
+    <div class="card"><div class="big">50</div><p class="cap">가상 응답 수<br>(실제 응답자 아님)</p></div>
+    <div class="card"><div class="big">54%</div><p class="cap">주 1회 이상 달린다</p></div>
+    <div class="card"><div class="big">22%</div><p class="cap">여행 중 달리고 싶었지만 못 달림</p></div>
+    <div class="card"><div class="big">84%</div><p class="cap">코스 추천 사이트 이용 의향</p></div>
+  </div>
+  <div class="card" style="margin-top:24px"><h3>함께 만든 결과물</h3><p style="font-size:18px">문항별 그래프·분석·주관식 묶음이 있는 <b>설문 리포트(report.html)</b>, 숫자를 고치면 차트가 바뀌는 <b>Excel(report.xlsx)</b>, 표 중심의 <b>Word(report.docx)</b></p></div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">6</div>
+</section>
+
+<!-- 7 주요 결과 -->
+<section class="slide">
+  <span class="kick">2 · 설문</span>
+  <h2 class="t">무엇이 필요하고, 무엇을 좋아하나</h2>
+  <p class="lead">필요한 서비스 · 선호 풍경 · 보상</p>
+  <div class="grid g3" style="gap:26px">
+    <div class="card"><h3>가장 필요한 서비스</h3>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>샤워</span><div class="tr"><i style="width:44%"></i></div><b>44%</b></div>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>짐 맡기기</span><div class="tr"><i style="width:28%"></i></div><b>28%</b></div>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>장비 대여</span><div class="tr"><i style="width:20%"></i></div><b>20%</b></div>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>회복 장비</span><div class="tr"><i style="width:20%"></i></div><b>20%</b></div>
+    </div>
+    <div class="card"><h3>선호 풍경</h3>
+      <div class="bar o" style="grid-template-columns:90px 1fr 46px"><span>해안도로</span><div class="tr"><i style="width:50%"></i></div><b>50%</b></div>
+      <div class="bar o" style="grid-template-columns:90px 1fr 46px"><span>숲길</span><div class="tr"><i style="width:32%"></i></div><b>32%</b></div>
+      <div class="bar o" style="grid-template-columns:90px 1fr 46px"><span>오름</span><div class="tr"><i style="width:30%"></i></div><b>30%</b></div>
+    </div>
+    <div class="card"><h3>원하는 보상</h3>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>카페 할인</span><div class="tr"><i style="width:38%"></i></div><b>38%</b></div>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>기념 배지</span><div class="tr"><i style="width:32%"></i></div><b>32%</b></div>
+      <div class="bar" style="grid-template-columns:90px 1fr 46px"><span>식당 할인</span><div class="tr"><i style="width:16%"></i></div><b>16%</b></div>
+      <p class="cap" style="margin-top:12px">완주 인증 수용 <b>80%</b></p>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:20px">자유 의견(주관식)은 “편의시설” 12건, “코스 정보(난이도·노면·고도)” 11건이 가장 많았습니다. 복수 응답 가능, 상위 항목만 표시.</p>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">7</div>
+</section>
+
+<!-- 8 인사이트 1~3 -->
+<section class="slide">
+  <span class="kick">2 · 인사이트</span>
+  <h2 class="t">핵심 인사이트 5가지 (1/2)</h2>
+  <p class="lead">숫자에서 읽은 것 → 앱에 어떻게 반영할까</p>
+  <div class="grid" style="gap:14px">
+    <div class="card"><h3><span class="num">1</span>코스를 찾아 주는 서비스에 수요가 있다</h3><p><b>근거</b> 이용 의향 84%, 길은 정보를 보고 고르겠다 38%</p><p class="red" style="color:#0b6f65"><b>반영</b> 조건 기반 코스 추천을 핵심 기능으로</p></div>
+    <div class="card"><h3><span class="num">2</span>샤워·짐 보관이 가장 큰 숙제다</h3><p><b>근거</b> 샤워 44%, 짐 맡기기 28%, 화장실·물 모름 22%</p><p style="color:#0b6f65"><b>반영</b> 편의시설 지도를 먼저, 제휴 이용 연결은 그다음</p></div>
+    <div class="card"><h3><span class="num">3</span>시간이 없고, 숙소 근처 길을 모른다</h3><p><b>근거</b> 시간 부족 26%(1위), 숙소 근처 길 모름 20%</p><p style="color:#0b6f65"><b>반영</b> 숙소 위치와 가용 시간(30분·1시간)으로 추천</p></div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">8</div>
+</section>
+
+<!-- 9 인사이트 4~5 -->
+<section class="slide">
+  <span class="kick">2 · 인사이트</span>
+  <h2 class="t">핵심 인사이트 5가지 (2/2)</h2>
+  <p class="lead">숫자에서 읽은 것 → 앱에 어떻게 반영할까</p>
+  <div class="grid" style="gap:14px">
+    <div class="card"><h3><span class="num">4</span>풍경은 해안도로가 압도적이다</h3><p><b>근거</b> 해안도로 50%, 숲길 32%, 오름 30%</p><p style="color:#0b6f65"><b>반영</b> 해안도로 → 숲길 → 오름 순으로 보여 주는 풍경 필터</p></div>
+    <div class="card"><h3><span class="num">5</span>인증은 쉽게, 보상은 지역 상권과 수집 요소로</h3><p><b>근거</b> 인증 수용 80%, 카페 할인 38%, 기념 배지 32%</p><p style="color:#0b6f65"><b>반영</b> 사진 또는 기록 캡처 중 하나만 인정, 카페 쿠폰·배지 보상</p></div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:5px solid var(--brand)"><p style="font-size:18px"><b>한 줄 정리</b> 가장 필요한 것은 “어디를 달릴지 정해 주는 것”이고, 그다음이 “달리기 전후의 불편(샤워·짐·장비)을 없애는 것”입니다.</p></div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">9</div>
+</section>
+
+<!-- 10 4그룹 -->
+<section class="slide">
+  <span class="kick">3 · 사람 정하기</span>
+  <h2 class="t">응답자를 4개 그룹으로 나누면</h2>
+  <p class="lead">달리기 빈도(0~3점) + 한 번에 달리는 거리(0~3점)로 점수를 내고, 여행 중 달리기 경험을 더해 나눴습니다.</p>
+  <div class="grid g2" style="gap:34px">
+    <div>
+      <div class="bar" style="grid-template-columns:250px 1fr 56px"><span>여행 중에도 달리는 러너</span><div class="tr"><i style="width:38%"></i></div><b>38%</b></div>
+      <div class="bar" style="grid-template-columns:250px 1fr 56px"><span>가볍게 시작하는 입문자</span><div class="tr"><i style="width:32%"></i></div><b>32%</b></div>
+      <div class="bar" style="grid-template-columns:250px 1fr 56px"><span>달리고 싶지만 못 달린 잠재 러너</span><div class="tr"><i style="width:16%"></i></div><b>16%</b></div>
+      <div class="bar" style="grid-template-columns:250px 1fr 56px"><span>러닝 마니아</span><div class="tr"><i style="width:14%"></i></div><b>14%</b></div>
+      <p class="cap" style="margin-top:12px">19명 · 16명 · 8명 · 7명</p>
+    </div>
+    <div class="card"><h3>나누는 규칙</h3>
+      <ul><li><b>러닝 마니아</b> 점수 5 이상</li><li><b>여행 중에도 달리는 러너</b> 3~4점 + 여행 중 달린 경험</li><li><b>잠재 러너</b> 3~4점 + 여행 중 달린 경험 없음</li><li><b>입문자</b> 2점 이하</li></ul>
+      <p class="cap" style="margin-top:10px">네 그룹 모두 이용 의향이 81~88%로 높습니다.</p></div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">10</div>
+</section>
+
+<!-- 11 페르소나 4 -->
+<section class="slide">
+  <span class="kick">3 · 페르소나</span>
+  <h2 class="t">그룹마다 한 명씩, 페르소나</h2>
+  <p class="lead">이름·나이·직업·상황은 숫자에 어울리게 지어낸 가상 설정입니다.</p>
+  <div class="grid g4">
+    <div class="card"><h3>김도윤 · 28</h3><span class="pill g">러닝 마니아 14%</span><p style="margin-top:8px"><b>기록을 놓치기 싫은 러너</b></p><p class="cap">시간이 빠듯해 1시간 안에 끝나는 코스, 고도·노면 정보, 회복 장비가 필요</p></div>
+    <div class="card" style="border:3px solid var(--accent)"><h3>이서연 · 26 ⭐</h3><span class="pill">여행 중에도 달리는 러너 38%</span><p style="margin-top:8px"><b>제주에선 바다를 보며 달리는 사람</b></p><p class="cap">해안도로를 달리지만 러닝화를 못 챙기고, 달린 뒤 씻을 곳이 없음</p></div>
+    <div class="card"><h3>박지호 · 27</h3><span class="pill g">잠재 러너 16%</span><p style="margin-top:8px"><b>늘 아쉽게 여행을 끝내는 사람</b></p><p class="cap">어둡고 차가 많은 길이 걱정되어 포기. 짧고 안전한 코스, 짐 보관·샤워가 필요</p></div>
+    <div class="card"><h3>최하은 · 34</h3><span class="pill g">입문자 32%</span><p style="margin-top:8px"><b>첫 달리기를 해 보고 싶은 사람</b></p><p class="cap">쉬운 길, 화장실·급수 위치, 샤워, 숙소로 장비 배달이 필요</p></div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 · 인물 설정은 가상</div><div class="pn">11</div>
+</section>
+
+<!-- 12 핵심 페르소나 -->
+<section class="slide">
+  <span class="kick" style="background:var(--accent)">⭐ 핵심 페르소나</span>
+  <h2 class="t">이서연, 26세 · 마케팅 회사 사원</h2>
+  <p class="lead">“제주에선 바다를 보며 달리는 사람” — 서비스가 가장 먼저 만족시켜야 할 사람</p>
+  <div class="grid g2" style="gap:26px">
+    <div class="card"><h3>이야기</h3>
+      <ul><li><b>상황</b> 주 1~2회 5~10km를 달리는 취미 러너. 이번 휴가에도 해안도로를 달릴 계획</li>
+      <li><b>불편한 순간</b> 공항에서 러닝화를 캐리어에 안 넣은 걸 알았을 때, 달린 뒤 땀에 젖은 채 돌아다닐 때</li>
+      <li><b>바라는 것</b> 러닝화·러닝복 대여, 코스 근처 샤워</li>
+      <li><b>쓰는 순간</b> 공항 도착 직후, 달리기 전 (휴대폰 브라우저)</li></ul></div>
+    <div class="card"><h3>근거 숫자 (여행 중에도 달리는 러너, 19명)</h3>
+      <div class="bar" style="grid-template-columns:200px 1fr 46px"><span>제주에서 달려 본 적</span><div class="tr"><i style="width:53%"></i></div><b>53%</b></div>
+      <div class="bar" style="grid-template-columns:200px 1fr 46px"><span>해안도로 선호</span><div class="tr"><i style="width:53%"></i></div><b>53%</b></div>
+      <div class="bar o" style="grid-template-columns:200px 1fr 46px"><span>장비 미지참(불편)</span><div class="tr"><i style="width:32%"></i></div><b>32%</b></div>
+      <div class="bar" style="grid-template-columns:200px 1fr 46px"><span>샤워(원하는 기능)</span><div class="tr"><i style="width:37%"></i></div><b>37%</b></div>
+      <div class="bar" style="grid-template-columns:200px 1fr 46px"><span>장비 대여</span><div class="tr"><i style="width:26%"></i></div><b>26%</b></div>
+    </div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 · 인물 설정은 가상</div><div class="pn">12</div>
+</section>
+
+<!-- 13 왜 이서연 -->
+<section class="slide">
+  <span class="kick" style="background:var(--accent)">⭐ 핵심 페르소나</span>
+  <h2 class="t">왜 이서연이 먼저일까</h2>
+  <p class="lead">세 가지 이유로 핵심 페르소나로 정했습니다.</p>
+  <div class="grid g3" style="gap:22px">
+    <div class="card"><div class="big">38%</div><h3>가장 큰 그룹</h3><p>이미 여행 중에 달리는 사람이라, 서비스를 쓸 가능성이 가장 큽니다.</p></div>
+    <div class="card"><div class="big">1단계</div><h3>불편이 바로 풀림</h3><p>장비 미지참 32%, 샤워 37%, 장비 대여 26% — 첫 기능(편의시설 지도, 장비 대여)이 곧바로 해결합니다.</p></div>
+    <div class="card"><div class="big">84%</div><h3>이용 의향이 높음</h3><p>코스 추천 사이트 이용 의향 84%로, 가장 큰 그룹이 서비스에도 호의적입니다.</p></div>
+  </div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">13</div>
+</section>
+
+<!-- 14 우선순위 -->
+<section class="slide">
+  <span class="kick">4 · 기능</span>
+  <h2 class="t">기능을 세 단계로 나누면</h2>
+  <p class="lead">핵심 페르소나에게 가장 중요한 기능만 ‘꼭 필요’에 넣고, 4개 이하로 제한했습니다.</p>
+  <div class="grid g3" style="gap:20px">
+    <div class="card" style="border:3px solid var(--brand)"><h3><span class="pill">꼭 필요 4개</span></h3>
+      <ul style="font-size:17px"><li>① 조건 기반 코스 추천</li><li>② 코스 상세·난이도 라벨</li><li>③ 편의시설 지도</li><li>④ 장비 대여·숙소 배달</li></ul></div>
+    <div class="card" style="border:3px dashed var(--opt)"><h3><span class="pill g">있으면 좋음 7개</span></h3>
+      <ul style="font-size:15px"><li>⑤ 숙소 기반 단시간 추천</li><li>⑥ 샤워·짐 보관 제휴 장소</li><li>⑦ 쉬운 기록 남기기</li><li>⑧ 완주 보상</li><li>⑬ 숙소 저장·길 찾기 연결</li><li>⑭ 홈 ‘달리던 중’ 버튼</li><li>⑮ 날씨 대응</li></ul></div>
+    <div class="card"><h3><span class="pill g" style="background:#b4c0be">나중에 4개</span></h3>
+      <ul style="font-size:16px"><li>⑨ 안전 정보 표시</li><li>⑩ 기록 앱 연동</li><li>⑪ 다국어 안내</li><li>⑫ 회복 장비 대여</li></ul></div>
+  </div>
+  <p class="cap" style="margin-top:18px">⑬~⑮는 뒤의 이용 흐름도에서 찾은 빈틈으로 추가했습니다(설문 근거 없음).</p>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">14</div>
+</section>
+
+<!-- 15 꼭 필요 -->
+<section class="slide">
+  <span class="kick">4 · 기능</span>
+  <h2 class="t">꼭 필요한 4가지와 근거</h2>
+  <p class="lead">이서연이 서비스를 써 볼 이유가 되는 기능입니다.</p>
+  <div class="grid g2" style="gap:14px">
+    <div class="feat"><div class="c">①</div><div><b>조건 기반 코스 추천</b><span>거리·난이도·풍경·위치로 코스 3곳, 해안도로 기본</span><span class="ev">이용 의향 84% · 서연 그룹 해안도로 53%</span></div></div>
+    <div class="feat"><div class="c">②</div><div><b>코스 상세·난이도 라벨</b><span>노면, 오르막, 소요 시간</span><span class="ev">정보 보고 고름 38% · 평평한 길 36%</span></div></div>
+    <div class="feat"><div class="c">③</div><div><b>편의시설 지도</b><span>화장실·급수·샤워·짐 보관, 비 피할 곳, 가까운 순</span><span class="ev">샤워 44% · 화장실·물 모름 22%</span></div></div>
+    <div class="feat"><div class="c">④</div><div><b>장비 대여·숙소 배달</b><span>처음엔 대여 업체 안내·연결 수준으로 시작</span><span class="ev">장비 미지참 32% · 대여 26%(서연 그룹)</span></div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><p style="font-size:17px"><b>샤워는 정보부터:</b> 수요가 1위(44%)지만 제휴가 필요해서, 먼저 ③으로 위치를 알려 주고 실제 이용 연결(⑥)은 ‘있으면 좋음’으로 두었습니다.</p></div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">15</div>
+</section>
+
+<!-- 16 있으면 좋음 -->
+<section class="slide">
+  <span class="kick">4 · 기능</span>
+  <h2 class="t">있으면 좋음 · 나중에</h2>
+  <p class="lead">핵심이 갖춰진 뒤 만족도를 높이거나, 근거가 약해 미룬 기능입니다.</p>
+  <div class="grid g2" style="gap:12px">
+    <div class="feat d"><div class="c">⑤</div><div><b>숙소 기반 단시간 추천</b><span>30분·1시간으로 좁히기</span><span class="ev">시간 부족 26% · 숙소 근처 길 모름 20%</span></div></div>
+    <div class="feat d"><div class="c">⑥</div><div><b>샤워·짐 보관 제휴 장소</b><span>안내에서 실제 이용 연결까지</span><span class="ev">샤워 44% · 짐 맡기기 28%</span></div></div>
+    <div class="feat d"><div class="c">⑦</div><div><b>쉬운 기록 남기기</b><span>사진 또는 캡처 하나만, 중도 포기도 인정</span><span class="ev">인증 수용 80%</span></div></div>
+    <div class="feat d"><div class="c">⑧</div><div><b>완주 보상</b><span>기념 배지·기록 카드, 카페 쿠폰</span><span class="ev">카페 38% · 배지 32%</span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>나중에</h3><p style="font-size:16px"><b>⑨ 안전 정보</b>(근거 약함) · <b>⑩ 기록 앱 연동</b>(캡처 인증이 먼저) · <b>⑪ 다국어 안내</b>(의견 3건) · <b>⑫ 회복 장비 대여</b>(러닝 마니아 7명만 높음)</p></div>
+  <p class="cap" style="margin-top:8px">⑬ 숙소 저장·길 찾기, ⑭ 홈 ‘달리던 중’ 버튼, ⑮ 날씨 대응은 이용 흐름도에서 추가했습니다.</p>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">16</div>
+</section>
+
+<!-- 17 메뉴 A -->
+<section class="slide">
+  <span class="kick">5 · 메뉴 구조도</span>
+  <h2 class="t">A안 · 여행 순서 길 지도 (확정)</h2>
+  <p class="lead" style="margin-bottom:6px;font-size:16px">도착 → 코스 → 장비 → 쉬고 씻을 곳 → 완주 순서의 하단 탭 · 실선 꼭 필요, 점선 있으면 좋음</p>
+  <section class="panel">
+      <h2 class="ptitle"><span class="tag a">A안 · 확정</span><span style="font-size:18px">여행 순서 길 지도</span><small>하단 탭 4개 · 올레길 모양</small></h2>
+      <div class="map">
+        <svg class="trail" viewBox="0 0 1000 120" role="img" aria-label="출발에서 완주까지 이어지는 길 위의 4개 메뉴">
+          <path d="M20 70 C 70 20, 90 20, 125 62 S 250 108, 375 62 S 500 14, 625 62 S 750 108, 875 62" fill="none" stroke="#0f8b7d" stroke-width="6" stroke-linecap="round"/>
+          <path d="M875 62 C 920 30, 950 40, 980 70" fill="none" stroke="#8a9a97" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"/>
+          <circle cx="20" cy="70" r="7" fill="#e8573f"/><text x="20" y="98" text-anchor="middle" font-size="15" fill="#5b6b69">출발</text>
+          <g font-weight="700" font-size="22" text-anchor="middle" fill="#fff">
+            <circle cx="125" cy="62" r="23" fill="#0f8b7d"/><text x="125" y="70">1</text>
+            <circle cx="375" cy="62" r="23" fill="#0f8b7d"/><text x="375" y="70">2</text>
+            <circle cx="625" cy="62" r="23" fill="#0f8b7d"/><text x="625" y="70">3</text>
+            <circle cx="875" cy="62" r="23" fill="#fff" stroke="#8a9a97" stroke-width="3" stroke-dasharray="5 4"/><text x="875" y="70" fill="#8a9a97">4</text>
+          </g>
+          <text x="980" y="98" text-anchor="middle" font-size="15" fill="#8a9a97">완주</text>
+          <circle cx="980" cy="70" r="7" fill="none" stroke="#8a9a97" stroke-width="3"/>
+        </svg>
+        <div class="cols">
+          <div class="col">
+            <div class="tab"><span class="home">홈</span><h3>1. 코스 찾기</h3><div class="ph">어디를 달릴까</div></div>
+            <div class="item"><span class="no">①</span><b>조건 입력</b><small>거리 · 힘든 정도 · 풍경(해안도로 기본) · 숙소 위치</small></div>
+            <div class="arrow">▼</div>
+            <div class="item"><span class="no">①</span><b>추천 코스 3곳</b><small>조건에 맞는 코스 3개</small></div>
+            <div class="arrow">▼</div>
+            <div class="item"><span class="no">②</span><b>코스 상세</b><small>난이도 · 노면 · 오르막 · 소요 시간</small></div>
+            <div class="arrow">▼</div>
+            <div class="item"><span class="no">③</span><b>주변 편의시설 요약</b><small>이 코스 근처 화장실 · 급수 · 샤워 · 짐 보관 (누르면 3. 편의 지도로)</small></div>
+            <div class="arrow opt">┆</div>
+            <div class="item opt"><span class="no">⑤</span><b>가용 시간 입력</b><small>30분 · 1시간으로 좁히기</small></div>
+          </div>
+          <div class="col">
+            <div class="tab"><h3>2. 장비 준비</h3><div class="ph">뭘 입고 달릴까</div></div>
+            <div class="item"><span class="no">④</span><b>장비 대여</b><small>러닝화 · 러닝복 (처음엔 업체 안내·연결)</small></div>
+            <div class="arrow">▼</div>
+            <div class="item"><span class="no">④</span><b>숙소로 배달</b><small>받을 장비 선택</small></div>
+          </div>
+          <div class="col">
+            <div class="tab"><h3>3. 편의 지도</h3><div class="ph">어디서 쉬고 씻을까</div></div>
+            <div class="item"><span class="no">③</span><b>화장실 · 급수</b><small>코스 주변 위치</small></div>
+            <div class="item"><span class="no">③</span><b>샤워 · 짐 보관</b><small>이용 가능한 장소 위치</small></div>
+            <div class="arrow opt">┆</div>
+            <div class="item opt"><span class="no">⑥</span><b>제휴 장소 이용 연결</b><small>샤워 · 짐 보관 바로 이용</small></div>
+          </div>
+          <div class="col">
+            <div class="tab optional"><h3>4. 내 완주</h3><div class="ph">달린 뒤 (탭 전체 나중 단계)</div></div>
+            <div class="item opt"><span class="no">⑦</span><b>완주 인증</b><small>사진 또는 기록 캡처 중 하나</small></div>
+            <div class="arrow opt">┆</div>
+            <div class="item opt"><span class="no">⑧</span><b>완주 보상</b><small>배지 · 기록 카드 · 카페 쿠폰</small></div>
+          </div>
+        </div>
+      </div>
+      </section>
+  <div class="pn">17</div>
+</section>
+
+<!-- 18 메뉴 B -->
+<section class="slide">
+  <span class="kick">5 · 메뉴 구조도</span>
+  <h2 class="t">B안 · 코스 중심 마인드맵 (참고)</h2>
+  <p class="lead" style="margin-bottom:6px">코스 상세를 허브로 편의시설·장비·완주가 뻗어 나가는 탭 2개 구성.</p>
+  <div class="bsvg"><svg viewBox="0 0 700 520" role="img" aria-label="코스 상세를 중심으로 편의시설, 장비, 완주가 뻗어 나가는 마인드맵">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d6fb6"/></marker>
+          <marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a9a97"/></marker></defs>
+          <!-- 연결선 -->
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M80 160 L80 222" stroke="#3d6fb6" marker-end="url(#ar)"/>
+            <path d="M150 262 L276 262" stroke="#3d6fb6" marker-end="url(#ar)"/>
+            <path d="M345 196 L345 100" stroke="#3d6fb6" marker-end="url(#ar)"/>
+            <path d="M398 228 L482 178" stroke="#3d6fb6" marker-end="url(#ar)"/>
+            <path d="M345 326 L345 420" stroke="#8a9a97" stroke-dasharray="6 6" marker-end="url(#ard)"/>
+            <path d="M398 296 L482 338" stroke="#8a9a97" stroke-dasharray="6 6" marker-end="url(#ard)"/>
+          </g>
+          <!-- 홈: 조건 입력 -->
+          <rect x="10" y="30" width="145" height="130" rx="14" fill="#eef3fb" stroke="#3d6fb6" stroke-width="2.5"/>
+          <text x="82" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2b2a">조건 입력 ①</text>
+          <text x="82" y="76" text-anchor="middle" font-size="11" fill="#5b6b69">거리 · 힘든 정도</text>
+          <text x="82" y="91" text-anchor="middle" font-size="11" fill="#5b6b69">풍경(해안도로 기본)</text>
+          <text x="82" y="106" text-anchor="middle" font-size="11" fill="#5b6b69">숙소 위치</text>
+          <rect x="22" y="116" width="121" height="34" rx="9" fill="#fff" stroke="#8a9a97" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="82" y="131" text-anchor="middle" font-size="11" fill="#55645f" font-weight="700">가용 시간 ⑤</text>
+          <text x="82" y="144" text-anchor="middle" font-size="10" fill="#55645f">30분 · 1시간</text>
+          <!-- 추천 3곳 -->
+          <rect x="10" y="222" width="140" height="80" rx="14" fill="#eef3fb" stroke="#3d6fb6" stroke-width="2.5"/>
+          <text x="80" y="254" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2b2a">추천 코스 3곳 ①</text>
+          <text x="80" y="276" text-anchor="middle" font-size="11" fill="#5b6b69">탭 1 · 코스 찾기(홈)</text>
+          <!-- 허브: 코스 상세 -->
+          <circle cx="345" cy="262" r="68" fill="#3d6fb6"/>
+          <text x="345" y="254" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">코스 상세 ②</text>
+          <text x="345" y="276" text-anchor="middle" font-size="11" fill="#e3ecf9">난이도 · 노면 · 소요 시간</text>
+          <text x="345" y="291" text-anchor="middle" font-size="11" fill="#e3ecf9">모든 기능의 중심</text>
+          <!-- 편의시설 -->
+          <rect x="245" y="20" width="200" height="80" rx="14" fill="#f1f8f6" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="345" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2b2a">이 코스 주변 편의시설 ③</text>
+          <text x="345" y="66" text-anchor="middle" font-size="11" fill="#5b6b69">화장실 · 급수 · 샤워 · 짐 보관 위치</text>
+          <text x="345" y="82" text-anchor="middle" font-size="10" fill="#5b6b69">(코스 지도 위에 겹쳐 표시)</text>
+          <!-- 장비 -->
+          <rect x="482" y="124" width="200" height="86" rx="14" fill="#f1f8f6" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="582" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2b2a">이 코스용 장비 준비 ④</text>
+          <text x="582" y="172" text-anchor="middle" font-size="11" fill="#5b6b69">러닝화 · 러닝복 대여, 숙소 배달</text>
+          <text x="582" y="188" text-anchor="middle" font-size="10" fill="#5b6b69">(처음엔 대여 업체 안내·연결)</text>
+          <!-- 제휴 -->
+          <rect x="245" y="420" width="200" height="80" rx="14" fill="#fff" stroke="#8a9a97" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text x="345" y="448" text-anchor="middle" font-size="15" font-weight="700" fill="#55645f">제휴 장소 이용 연결 ⑥</text>
+          <text x="345" y="468" text-anchor="middle" font-size="11" fill="#55645f">샤워 · 짐 보관을 코스 화면에서</text>
+          <text x="345" y="484" text-anchor="middle" font-size="11" fill="#55645f">바로 이용</text>
+          <!-- 완주 (탭 2) -->
+          <rect x="482" y="300" width="200" height="200" rx="14" fill="#fff" stroke="#8a9a97" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text x="582" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#55645f">‘완주하기’ → 탭 2 · 내 완주</text>
+          <rect x="498" y="342" width="168" height="62" rx="10" fill="#fff" stroke="#8a9a97" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="582" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#55645f">완주 인증 ⑦</text>
+          <text x="582" y="386" text-anchor="middle" font-size="11" fill="#55645f">사진 또는 기록 캡처 중 하나</text>
+          <rect x="498" y="416" width="168" height="62" rx="10" fill="#fff" stroke="#8a9a97" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="582" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#55645f">완주 보상 ⑧</text>
+          <text x="582" y="460" text-anchor="middle" font-size="11" fill="#55645f">배지 · 기록 카드 · 카페 쿠폰</text>
+        </svg></div>
+  <div class="pn">18</div>
+</section>
+
+<!-- 19 비교 -->
+<section class="slide">
+  <span class="kick">5 · 메뉴 구조도</span>
+  <h2 class="t">두 안 비교, 그리고 결정</h2>
+  <p class="lead">A안을 확정하고, B안의 ‘주변 편의시설 요약’을 코스 상세에 가져왔습니다.</p>
+  <div class="grid g2" style="gap:20px">
+    <div class="card" style="border-top:5px solid var(--brand)"><h3>A안 · 탭 4개</h3>
+      <p><b>장점</b> 순서가 보여 따라가기 쉬움 · 장비·샤워를 메뉴에서 바로 찾음 · 코스 고르기 전에도 장비를 볼 수 있음</p>
+      <p><b>단점</b> 탭을 옮겨 다녀야 함 · 코스와 편의·장비의 연결이 약함</p></div>
+    <div class="card" style="border-top:5px solid var(--blue)"><h3>B안 · 탭 2개</h3>
+      <p><b>장점</b> 코스 한 화면에서 이동 없이 이어짐 · 만들 범위가 좁음</p>
+      <p><b>단점</b> 코스 상세가 복잡해짐 · 코스 전에 장비만 빌릴 입구가 없음</p></div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:6px solid var(--accent)"><h3>결정: A안 + B안의 편의시설 요약</h3><p style="font-size:18px">이서연의 장비 미지참(32%)은 <b>코스를 고르기 전, 도착 직후</b>에 해결해야 하므로 장비·편의를 독립 메뉴로 둔 A안을 택했습니다. 코스 상세 안에 <b>‘이 코스 주변 편의시설 요약’</b>을 넣어 탭 이동 부담을 줄입니다.</p></div>
+  <div class="tag-ai">가상 응답 50건 기준</div><div class="pn">19</div>
+</section>
+
+<!-- 20 흐름1 -->
+<section class="slide">
+  <span class="kick">6 · 이용 흐름도 ①</span>
+  <h2 class="t">달리다가 날씨로 코스를 바꾸고 싶을 때</h2>
+  <div class="grid" style="grid-template-columns:540px 1fr;gap:26px;align-items:start;margin-top:4px">
+    <div><div class="ufmap"><svg viewBox="0 0 800 1010" role="img" aria-label="날씨로 코스를 바꾸는 이용 흐름도">
+          <defs>
+            <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f8b7d"/></marker>
+            <marker id="rr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d93a2b"/></marker>
+          </defs>
+          <g fill="none" stroke="#0f8b7d" stroke-width="2.5" stroke-linecap="round">
+            <path d="M330 54V90" marker-end="url(#g)"/>
+            <path d="M330 146V190" marker-end="url(#g)"/>
+            <path d="M330 256V290" marker-end="url(#g)"/>
+            <path d="M460 345H520" marker-end="url(#g)"/>
+            <path d="M730 307H760V480H460" marker-end="url(#g)"/>
+            <path d="M730 353H760" /><path d="M730 399H760"/>
+            <path d="M330 510V550" marker-end="url(#g)"/>
+            <path d="M330 650V700" marker-end="url(#g)"/>
+            <path d="M330 776V810" marker-end="url(#g)"/>
+            <path d="M460 860H520" marker-end="url(#g)"/>
+            <path d="M625 830V738H460" marker-end="url(#g)"/>
+            <path d="M330 910V950" marker-end="url(#g)"/>
+          </g>
+          <path d="M200 600H70V223H200" fill="none" stroke="#d93a2b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#rr)"/>
+          <g font-size="12" fill="#5b6b69" text-anchor="middle">
+            <text x="490" y="338">선택</text>
+            <text x="135" y="590" fill="#d93a2b">아니오 → 다시 입력</text>
+            <text x="345" y="676" text-anchor="start">예</text>
+            <text x="490" y="853">예</text>
+            <text x="345" y="934" text-anchor="start">아니오</text>
+          </g>
+
+          <!-- 시작 -->
+          <rect x="200" y="10" width="260" height="44" rx="22" fill="#fff4e0" stroke="#e8a93a" stroke-width="2"/>
+          <text x="330" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">달리던 중 비가 오기 시작</text>
+          <text x="330" y="46" text-anchor="middle" font-size="11" fill="#5b6b69">“코스를 바꾸고 싶다”</text>
+
+          <!-- 홈 -->
+          <rect x="200" y="90" width="260" height="56" rx="10" fill="#f1f8f6" stroke="#d93a2b" stroke-width="3"/>
+          <text x="330" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">앱 열기 → 홈 (1. 코스 찾기)</text>
+          <text x="330" y="132" text-anchor="middle" font-size="11" fill="#5b6b69">조건 입력 화면이 첫 화면</text>
+
+          <!-- 조건 입력 -->
+          <rect x="200" y="190" width="260" height="66" rx="10" fill="#f1f8f6" stroke="#d93a2b" stroke-width="3"/>
+          <text x="330" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">조건 입력 화면 ①</text>
+          <text x="330" y="232" text-anchor="middle" font-size="11" fill="#5b6b69">거리 · 힘든 정도 · 풍경 · 숙소 위치</text>
+          <text x="330" y="247" text-anchor="middle" font-size="11" fill="#5b6b69">(날씨 조건은 없음)</text>
+
+          <!-- 선택1 -->
+          <polygon points="330,290 460,345 330,400 200,345" fill="#fff" stroke="#d93a2b" stroke-width="3"/>
+          <text x="330" y="341" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">무엇을 바꿔서</text>
+          <text x="330" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">비를 피할까?</text>
+          <rect x="520" y="290" width="210" height="34" rx="9" fill="#f1f8f6" stroke="#0f8b7d" stroke-width="2"/>
+          <text x="625" y="312" text-anchor="middle" font-size="12" fill="#1d2b2a">거리를 줄인다</text>
+          <rect x="520" y="336" width="210" height="34" rx="9" fill="#f1f8f6" stroke="#0f8b7d" stroke-width="2"/>
+          <text x="625" y="358" text-anchor="middle" font-size="12" fill="#1d2b2a">풍경을 바꾼다 (숲길 등)</text>
+          <rect x="520" y="382" width="210" height="34" rx="9" fill="#fff" stroke="#8a9a97" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="625" y="404" text-anchor="middle" font-size="12" fill="#55645f">⑤ 가용 시간 좁히기</text>
+
+          <!-- 추천 -->
+          <rect x="200" y="450" width="260" height="60" rx="10" fill="#f1f8f6" stroke="#d93a2b" stroke-width="3"/>
+          <text x="330" y="475" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">추천 코스 3곳 ①</text>
+          <text x="330" y="493" text-anchor="middle" font-size="11" fill="#5b6b69">코스 이름 · 거리 · 난이도</text>
+
+          <!-- 선택2 -->
+          <polygon points="330,550 460,600 330,650 200,600" fill="#fff" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="330" y="596" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">지금 상황에 맞는</text>
+          <text x="330" y="613" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">코스가 있나?</text>
+
+          <!-- 코스 상세 -->
+          <rect x="200" y="700" width="260" height="76" rx="10" fill="#f1f8f6" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="330" y="724" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">코스 상세 ②</text>
+          <text x="330" y="742" text-anchor="middle" font-size="11" fill="#5b6b69">난이도 · 노면 · 소요 시간</text>
+          <text x="330" y="760" text-anchor="middle" font-size="11" fill="#5b6b69">③ 주변 편의시설 요약</text>
+
+          <!-- 선택3 -->
+          <polygon points="330,810 460,860 330,910 200,860" fill="#fff" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="330" y="856" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">비를 피할 곳 ·</text>
+          <text x="330" y="873" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">씻을 곳이 필요?</text>
+
+          <!-- 편의 지도 -->
+          <rect x="520" y="830" width="210" height="60" rx="10" fill="#f1f8f6" stroke="#d93a2b" stroke-width="3"/>
+          <text x="625" y="855" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">3. 편의 지도 ③</text>
+          <text x="625" y="873" text-anchor="middle" font-size="11" fill="#5b6b69">다른 탭으로 이동</text>
+          <text x="640" y="790" font-size="11" fill="#5b6b69">보고 나면 코스 상세로 복귀</text>
+
+          <!-- 끝 -->
+          <rect x="200" y="950" width="260" height="44" rx="22" fill="#e1f3ef" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="330" y="970" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">새 코스로 다시 달리기</text>
+          <text x="330" y="986" text-anchor="middle" font-size="11" fill="#5b6b69">목표 달성</text>
+
+          <!-- 빨간 번호 -->
+          <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+            <circle cx="456" cy="94" r="12" fill="#d93a2b"/><text x="456" y="99">1</text>
+            <circle cx="456" cy="194" r="12" fill="#d93a2b"/><text x="456" y="199">2</text>
+            <circle cx="448" cy="312" r="12" fill="#d93a2b"/><text x="448" y="317">3</text>
+            <circle cx="456" cy="454" r="12" fill="#d93a2b"/><text x="456" y="459">4</text>
+            <circle cx="726" cy="834" r="12" fill="#d93a2b"/><text x="726" y="839">5</text>
+          </g>
+        </svg></div></div>
+    <div>
+      <div class="card"><h3>시나리오</h3><p>이서연이 해안도로를 달리다 비가 오기 시작합니다. 앱을 열어 <b>새 코스를 정하고 다시 달리기</b>까지가 목표입니다.</p></div>
+      <div class="card" style="margin-top:14px;border-left:5px solid #d93a2b"><h3 class="red">헤맬 지점 5곳 (빨간색)</h3>
+        <ul><li>1 홈에 ‘코스 바꾸기’ 입구 없음</li><li>2 출발 위치를 숙소로 물음</li><li>3 날씨 조건이 없음</li><li>4 비에 좋은 코스를 구분 못 함</li><li>5 편의 지도에서 돌아오는 길을 잃음</li></ul></div>
+      <p class="cap" style="margin-top:10px">사각형은 화면, 마름모는 선택 지점, 점선은 있으면 좋음 기능.</p>
+    </div>
+  </div>
+  <div class="pn">20</div>
+</section>
+
+<!-- 21 해결1 -->
+<section class="slide">
+  <span class="kick">6 · 이용 흐름도 ①</span>
+  <h2 class="t">코스 바꾸기: 헤맬 지점과 해결안</h2>
+  <p class="lead">흐름을 따라가며 찾은 빈틈이라 설문 숫자 근거는 없습니다.</p>
+  <div class="grid" style="gap:10px">
+    <div class="sol"><b>1 홈에 ‘코스 바꾸기’ 입구 없음</b><span>→ 홈 맨 위 ‘지금 코스 바꾸기’ 버튼</span><em>반영: ⑭ 홈 ‘달리던 중’ 버튼</em></div>
+    <div class="sol"><b>2 출발 위치를 숙소로 물음</b><span>→ ‘현재 위치에서 시작’을 기본으로</span><em>반영: ① 코스 추천 보강 (꼭 필요)</em></div>
+    <div class="sol"><b>3 날씨 조건이 없음</b><span>→ 조건 입력에 ‘비·바람’ 선택지</span><em>반영: ⑮ 날씨 대응</em></div>
+    <div class="sol"><b>4 추천 3곳 중 비에 좋은 곳을 구분 못 함</b><span>→ ‘바람 덜 맞음·그늘 많음’ 한 줄 라벨</span><em>반영: ⑮ 날씨 대응</em></div>
+    <div class="sol"><b>5 편의 지도에서 돌아오는 길을 잃음</b><span>→ ‘보던 코스로 돌아가기’ 버튼</span><em>반영: ③ 편의시설 지도 보강 (꼭 필요)</em></div>
+  </div>
+  <div class="pn">21</div>
+</section>
+
+<!-- 22 흐름2 -->
+<section class="slide">
+  <span class="kick">6 · 이용 흐름도 ②</span>
+  <h2 class="t">달리다가 날씨로 중도 포기하고 싶을 때</h2>
+  <div class="grid" style="grid-template-columns:540px 1fr;gap:26px;align-items:start;margin-top:4px">
+    <div><div class="ufmap"><svg viewBox="0 0 800 1100" role="img" aria-label="날씨로 중도 포기할 때의 이용 흐름도">
+          <defs>
+            <marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f8b7d"/></marker>
+            <marker id="rr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d93a2b"/></marker>
+          </defs>
+          <g fill="none" stroke="#0f8b7d" stroke-width="2.5" stroke-linecap="round">
+            <path d="M330 54V90" marker-end="url(#g2)"/>
+            <path d="M330 146V290" marker-end="url(#g2)"/>
+            <path d="M330 400V440" marker-end="url(#g2)"/>
+            <path d="M330 496V540" marker-end="url(#g2)"/>
+            <path d="M330 606V650" marker-end="url(#g2)"/>
+            <path d="M460 705H520" marker-end="url(#g2)"/>
+            <path d="M625 722V828H460" marker-end="url(#g2)"/>
+            <path d="M330 760V800" marker-end="url(#g2)"/>
+            <path d="M330 856V890" marker-end="url(#g2)"/>
+            <path d="M460 945H520" marker-end="url(#g2)"/>
+            <path d="M625 976V1062H460" marker-end="url(#g2)"/>
+            <path d="M330 1000V1040" marker-end="url(#g2)"/>
+          </g>
+          <path d="M460 345H520" fill="none" stroke="#d93a2b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#rr2)"/>
+          <g font-size="12" fill="#5b6b69">
+            <text x="465" y="320">앱이 도울 일 없음</text>
+            <text x="345" y="426">쉴 곳이 필요함</text>
+            <text x="470" y="698">예</text>
+            <text x="345" y="786">아니오</text>
+            <text x="470" y="938">예</text>
+            <text x="345" y="1026">아니오</text>
+          </g>
+          <rect x="200" y="10" width="260" height="44" rx="22" fill="#fff4e0" stroke="#e8a93a" stroke-width="2"/>
+          <text x="330" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">달리던 중 비바람이 심해짐</text>
+          <text x="330" y="46" text-anchor="middle" font-size="11" fill="#5b6b69">“오늘은 그만 달리고 싶다”</text>
+          <rect x="200" y="90" width="260" height="56" rx="10" fill="#fff" stroke="#d93a2b" stroke-width="3"/><text x="330" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">앱 열기 → 홈 (1. 코스 찾기)</text><text x="330" y="132" text-anchor="middle" font-size="11" fill="#5b6b69">조건 입력 화면이 첫 화면</text><polygon points="330,290 460,345 330,400 200,345" fill="#fff" stroke="#0f8b7d" stroke-width="2.5"/><text x="330" y="341" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">비바람이 심해서</text><text x="330" y="359" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">어떻게 하지?</text><rect x="520" y="328" width="210" height="34" rx="9" fill="#fff" stroke="#d93a2b" stroke-width="2.5" stroke-dasharray="6 4"/><text x="625" y="350" text-anchor="middle" font-size="12" fill="#d93a2b">앱을 닫고 그냥 떠남 (이탈)</text><rect x="200" y="440" width="260" height="56" rx="10" fill="#fff" stroke="#d93a2b" stroke-width="3"/><text x="330" y="464" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">3. 편의 지도 탭으로 이동 ③</text><text x="330" y="482" text-anchor="middle" font-size="11" fill="#5b6b69">탭 4개 중에서 찾아야 함</text><rect x="200" y="540" width="260" height="66" rx="10" fill="#fff" stroke="#d93a2b" stroke-width="3"/><text x="330" y="564" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">내 주변 시설 지도 ③</text><text x="330" y="582" text-anchor="middle" font-size="11" fill="#5b6b69">화장실 · 급수 · 샤워 · 짐 보관</text><text x="330" y="597" text-anchor="middle" font-size="11" fill="#5b6b69">(비 피할 실내 표시는 없음)</text><polygon points="330,650 460,705 330,760 200,705" fill="#fff" stroke="#0f8b7d" stroke-width="2.5"/><text x="330" y="701" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">샤워 · 짐 보관 가능한</text><text x="330" y="719" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">곳이 가까이 있나?</text><rect x="520" y="688" width="210" height="34" rx="9" fill="#fff" stroke="#8a9a97" stroke-width="2" stroke-dasharray="6 4"/><text x="625" y="710" text-anchor="middle" font-size="12" fill="#55645f">⑥ 제휴 장소 이용 연결</text><rect x="200" y="800" width="260" height="56" rx="10" fill="#fff" stroke="#d93a2b" stroke-width="3"/><text x="330" y="824" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">숙소로 돌아가는 방법 찾기</text><text x="330" y="842" text-anchor="middle" font-size="11" fill="#5b6b69">앱에 길 안내 · 교통 없음</text><polygon points="330,890 460,945 330,1000 200,945" fill="#fff" stroke="#0f8b7d" stroke-width="2.5"/><text x="330" y="941" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">오늘 달린 만큼</text><text x="330" y="959" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">기록을 남길까?</text><rect x="520" y="910" width="210" height="66" rx="10" fill="#fff" stroke="#d93a2b" stroke-width="3" stroke-dasharray="6 4"/><text x="625" y="934" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b2a">내 완주 탭 · 완주 인증 ⑦</text><text x="625" y="952" text-anchor="middle" font-size="11" fill="#5b6b69">사진 또는 기록 캡처</text><text x="625" y="967" text-anchor="middle" font-size="11" fill="#5b6b69">(완주한 사람용 이름)</text>
+          <rect x="200" y="1040" width="260" height="44" rx="22" fill="#e1f3ef" stroke="#0f8b7d" stroke-width="2.5"/>
+          <text x="330" y="1060" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2b2a">안전하게 쉬고 숙소에서 마무리</text>
+          <text x="330" y="1076" text-anchor="middle" font-size="11" fill="#5b6b69">목표 달성</text>
+          <circle cx="456" cy="94" r="12" fill="#d93a2b"/><text x="456" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="456" cy="444" r="12" fill="#d93a2b"/><text x="456" y="449" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><circle cx="456" cy="544" r="12" fill="#d93a2b"/><text x="456" y="549" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><circle cx="456" cy="804" r="12" fill="#d93a2b"/><text x="456" y="809" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text><circle cx="726" cy="914" r="12" fill="#d93a2b"/><text x="726" y="919" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+        </svg></div></div>
+    <div>
+      <div class="card"><h3>시나리오</h3><p>비바람이 심해져 “오늘은 그만 달리고 싶다”. 앱으로 <b>쉬고 씻고 숙소로 돌아가 하루를 마무리</b>하는 것이 목표입니다.</p></div>
+      <div class="card" style="margin-top:14px;border-left:5px solid #d93a2b"><h3 class="red">헤맬 지점 5곳 (빨간색)</h3>
+        <ul><li>1 홈에 ‘그만 달리기’ 입구 없음 (이탈 위험)</li><li>2 ‘편의 지도’ 탭 이름이 안 이어짐</li><li>3 비 피할 실내 장소가 없음</li><li>4 숙소로 돌아갈 방법이 앱에 없음</li><li>5 중도 포기에 ‘완주 인증’이 안 맞음</li></ul></div>
+      <p class="cap" style="margin-top:10px">1단계에서는 샤워 이용 연결(⑥)·인증(⑦)이 ‘있으면 좋음’이라 위치 안내까지만 됩니다.</p>
+    </div>
+  </div>
+  <div class="pn">22</div>
+</section>
+
+<!-- 23 해결2 -->
+<section class="slide">
+  <span class="kick">6 · 이용 흐름도 ②</span>
+  <h2 class="t">중도 포기: 헤맬 지점과 해결안</h2>
+  <p class="lead">설문에 없는 상황이라 숫자 근거는 없고, 해결안은 제안입니다.</p>
+  <div class="grid" style="gap:10px">
+    <div class="sol"><b>1 홈에 ‘그만 달리기’ 입구 없음</b><span>→ 홈 맨 위 ‘중단하고 쉴 곳 찾기’ 버튼</span><em>반영: ⑭ 홈 ‘달리던 중’ 버튼</em></div>
+    <div class="sol"><b>2 ‘편의 지도’ 탭 이름이 안 이어짐</b><span>→ 위 버튼이 편의 지도를 바로 열어 줌</span><em>반영: ⑭에 합침</em></div>
+    <div class="sol"><b>3 비 피할 실내 장소 없음</b><span>→ ‘비 피할 곳’ 종류, 가까운 순 정렬</span><em>반영: ③ 편의시설 지도 보강 (꼭 필요)</em></div>
+    <div class="sol"><b>4 숙소로 돌아갈 방법 없음</b><span>→ 숙소 저장, ‘숙소까지 길 찾기’ 버튼</span><em>반영: ⑬ 숙소 저장·길 찾기 연결</em></div>
+    <div class="sol"><b>5 중도 포기에 ‘완주 인증’이 안 맞음</b><span>→ ‘오늘 기록 남기기’, 달린 만큼 인정</span><em>반영: ⑦ 이름·규칙 수정</em></div>
+  </div>
+  <div class="pn">23</div>
+</section>
+
+<!-- 24 기능목록 반영 -->
+<section class="slide">
+  <span class="kick">7 · 반영</span>
+  <h2 class="t">흐름도가 기능목록을 이렇게 바꿨습니다</h2>
+  <p class="lead">‘꼭 필요’는 4개로 유지하고, 새 기능은 ‘있으면 좋음’에 넣었습니다.</p>
+  <div class="grid g2" style="gap:20px">
+    <div class="card" style="border-left:5px solid var(--brand)"><h3>꼭 필요 안에서 보강</h3>
+      <ul><li><b>① 코스 추천</b> 출발 위치 ‘현재 위치’ 기본</li><li><b>③ 편의시설 지도</b> ‘비 피할 곳’ 종류, 가까운 순, ‘보던 코스로 돌아가기’</li></ul></div>
+    <div class="card" style="border-left:5px dashed var(--opt)"><h3>있으면 좋음에 추가·수정</h3>
+      <ul><li><b>⑭</b> 홈 ‘달리던 중’ 버튼 (코스 바꾸기 / 중단하고 쉴 곳 찾기)</li><li><b>⑮</b> 날씨 대응 (비·바람 조건, 코스 라벨)</li><li><b>⑬</b> 숙소 저장·길 찾기 연결</li><li><b>⑦</b> ‘완주 인증’ → ‘오늘 기록 남기기’</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:6px solid var(--accent)"><p style="font-size:18px"><b>다음에 가장 먼저 올릴 후보는 ⑭.</b> 두 흐름도 모두 “홈에 달리던 중 입구가 없다”가 나왔습니다. 올리면 ‘꼭 필요’가 5개가 되므로 ②를 ①에 합치는 정리가 필요합니다.</p></div>
+  <div class="pn">24</div>
+</section>
+
+<!-- 25 기대 효과 -->
+<section class="slide">
+  <span class="kick">8 · 기대 효과</span>
+  <h2 class="t">기대 효과</h2>
+  <p class="lead">여행자, 지역, 서비스 모두에 이점이 있습니다.</p>
+  <div class="grid g3" style="gap:20px">
+    <div class="card"><h3>여행자</h3><ul><li>코스 찾는 시간이 줄어듭니다</li><li>숙소 근처에서 짧게 달릴 수 있습니다</li><li>장비·짐·샤워 걱정이 줄어 달리기를 일정에 넣기 쉽습니다</li></ul></div>
+    <div class="card"><h3>지역</h3><ul><li>완주 보상(카페·식당 할인)이 코스 주변 상권 방문으로 이어집니다</li><li>해안도로·숲길·오름 코스가 알려집니다</li></ul></div>
+    <div class="card"><h3>서비스</h3><ul><li>코스·인증·제휴 데이터가 쌓이면 추천이 정확해집니다</li><li>장비 대여·샤워·짐 보관 제휴가 수익 모델 후보입니다</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>성공 지표 (목표 수치는 실제 설문 후 설정)</h3><p style="font-size:17px">이용 의향 · 코스 추천 후 완주 기록 비율 · 보상 쿠폰 사용률 · 제휴 서비스 이용 건수</p></div>
+  <div class="pn">25</div>
+</section>
+
+<!-- 26 다음 할 일 -->
+<section class="slide">
+  <span class="kick">8 · 다음</span>
+  <h2 class="t">다음 할 일</h2>
+  <p class="lead">가장 먼저 할 일은 <b>가상 응답을 실제 응답으로 바꾸는 것</b>입니다.</p>
+  <div class="grid" style="gap:12px">
+    <div class="card"><p style="font-size:19px"><span class="num">1</span>실제 설문 응답 수집 (가상 응답은 삭제)</p></div>
+    <div class="card"><p style="font-size:19px"><span class="num">2</span>실제 응답으로 ‘설문 반영’ 수치와 기능 우선순위 교체</p></div>
+    <div class="card"><p style="font-size:19px"><span class="num">3</span>동행 형태·이동 수단 문항 추가, 날씨·중도 포기 상황 확인</p></div>
+    <div class="card"><p style="font-size:19px"><span class="num">4</span>코스 후보 조사, 제휴 업체(장비 대여·샤워·짐 보관) 후보 탐색</p></div>
+    <div class="card"><p style="font-size:19px"><span class="num">5</span>코스 추천·코스 상세 화면 와이어프레임 작성</p></div>
+  </div>
+  <div class="pn">26</div>
+</section>
+
+<!-- 27 마무리 -->
+<section class="slide dark">
+  <div style="margin-top:130px">
+    <h2 class="t" style="font-size:60px">RUN JEJU 달리는 여행자</h2>
+    <p class="lead" style="font-size:26px;margin-top:14px">설문 → 인사이트 → 페르소나 → 기능 → 메뉴 → 이용 흐름까지,<br>한 사람(이서연)의 하루를 기준으로 서비스를 설계했습니다.</p>
+    <p style="font-size:20px;margin-top:34px"><b>감사합니다</b></p>
+  </div>
+  <div style="position:absolute;left:64px;bottom:44px;font-size:15px;background:#00000033;border-radius:10px;padding:8px 16px">⚠ 설문 숫자는 AI가 만든 가상의 응답 50건 기준이며 실제 조사 결과가 아닙니다.</div>
+  <div class="pn">27</div>
+</section>
+
+</div>
+<div id="nav"><button id="prev">◀</button><button id="next">▶</button><button id="fs">전체 화면</button></div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let i=0;
+  function fit(){
+    const s=Math.min(innerWidth/1280,innerHeight/720);
+    stage.style.transform='scale('+s+') translate(-50%,-50%)';
+    stage.style.transformOrigin='0 0';
+    stage.style.left='50%';stage.style.top='50%';
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+    document.title='RUN JEJU 발표자료 ('+(i+1)+'/'+slides.length+')';
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F')tf();
+  });
+  function tf(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('fs').onclick=tf;
+  let x0=null;
+  addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null});
+  addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)show(n-1)});
+  fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body>
+</html>
