@@ -1,0 +1,61 @@
+﻿# 내 컴퓨터에서만 쓰는 AI 추천 테스트 서버 (http://localhost:8787)
+# - 앱 파일(index.html 등)을 보여 주고,
+# - 앱의 AI 추천 요청(POST /api/recommend)을 .ai-test 폴더에 req-<번호>.json 으로 저장한 뒤,
+#   하위 에이전트가 res-<번호>.json 으로 답을 넣어 줄 때까지 기다렸다가 앱에 돌려준다.
+# 이 서버는 localhost 에서만 열리고, API 키를 쓰지 않는다.
+param([int]$Port = 8787, [int]$WaitSeconds = 110)
+$ErrorActionPreference = 'Stop'
+$Root  = Split-Path -Parent $PSScriptRoot
+$Queue = Join-Path $Root '.ai-test'
+New-Item -ItemType Directory -Force $Queue | Out-Null
+
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add("http://localhost:$Port/")
+$listener.Start()
+Write-Host "테스트 서버 시작: http://localhost:$Port/index.html  (끄려면 Ctrl+C 또는 이 프로세스를 종료)"
+Write-Host "요청 보관 폴더: $Queue"
+
+$handler = {
+  param($ctx, $Root, $Queue, $WaitSeconds)
+  $req = $ctx.Request; $res = $ctx.Response
+  $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.txt'='text/plain; charset=utf-8'; '.png'='image/png'; '.ico'='image/x-icon'; '.svg'='image/svg+xml' }
+  function Send($code, [byte[]]$bytes, $type) {
+    $res.StatusCode = $code; $res.ContentType = $type
+    $res.Headers.Add('Cache-Control', 'no-store')
+    $res.ContentLength64 = $bytes.Length
+    $res.OutputStream.Write($bytes, 0, $bytes.Length); $res.OutputStream.Close()
+  }
+  function SendText($code, $text, $type) { Send $code ([Text.Encoding]::UTF8.GetBytes($text)) $type }
+  try {
+    $path = [Uri]::UnescapeDataString($req.Url.AbsolutePath)
+    if ($path -eq '/api/recommend') {
+      if ($req.HttpMethod -ne 'POST') { SendText 405 '{"error":"POST only"}' 'application/json'; return }
+      $sr = New-Object IO.StreamReader($req.InputStream, [Text.Encoding]::UTF8); $body = $sr.ReadToEnd()
+      $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
+      $reqFile = Join-Path $Queue "req-$id.json"; $resFile = Join-Path $Queue "res-$id.json"
+      [IO.File]::WriteAllText($reqFile, $body, (New-Object Text.UTF8Encoding($false)))
+      $deadline = (Get-Date).AddSeconds($WaitSeconds)
+      while ((Get-Date) -lt $deadline -and -not (Test-Path $resFile)) { Start-Sleep -Milliseconds 400 }
+      if (Test-Path $resFile) { Send 200 ([IO.File]::ReadAllBytes($resFile)) 'application/json; charset=utf-8' }
+      else { Rename-Item $reqFile "req-$id.expired" -ErrorAction SilentlyContinue; SendText 504 '{"error":"timeout"}' 'application/json' }
+      return
+    }
+    if ($path -eq '/') { $path = '/index.html' }
+    $rel = $path.TrimStart('/').Replace('/', '\')
+    $full = [IO.Path]::GetFullPath((Join-Path $Root $rel))
+    $ext = [IO.Path]::GetExtension($full).ToLower()
+    # 폴더 밖, 점으로 시작하는 폴더·파일(.git, .ai-test 등), 목록에 없는 확장자는 보여 주지 않는다.
+    if (-not $full.StartsWith($Root, [StringComparison]::OrdinalIgnoreCase) -or $rel -match '(^|\\)\.' -or -not $types.ContainsKey($ext) -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
+      SendText 404 'not found' 'text/plain; charset=utf-8'; return
+    }
+    Send 200 ([IO.File]::ReadAllBytes($full)) $types[$ext]
+  } catch { try { SendText 500 ('error: ' + $_.Exception.Message) 'text/plain; charset=utf-8' } catch {} }
+}
+
+$pool = [runspacefactory]::CreateRunspacePool(1, 8); $pool.Open()
+while ($listener.IsListening) {
+  $ctx = $listener.GetContext()
+  $ps = [powershell]::Create(); $ps.RunspacePool = $pool
+  [void]$ps.AddScript($handler).AddArgument($ctx).AddArgument($Root).AddArgument($Queue).AddArgument($WaitSeconds)
+  [void]$ps.BeginInvoke()
+}
