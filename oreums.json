@@ -5,7 +5,8 @@
     "높이는 해발 기준이며, 걷는 시간은 탐방 안내소 또는 주차장에서 정상까지 왕복하는 대략적인 시간입니다.",
     "높이와 소요 시간은 자료와 걷는 속도에 따라 조금씩 다를 수 있으니, 방문 전에 최신 탐방 안내를 한 번 확인해 보세요.",
     "오름은 보호가 필요한 곳이 많으므로 지정된 탐방로만 이용해 주세요.",
-    "area(지역), roundTripMinutes(왕복 분), difficulty(난이도), companions(어울리는 동행), tags(분위기), rainOk(비 오는 날 가능 여부)와 7번 이후 오름의 소요 시간·높이는 일반적인 안내를 바탕으로 정리한 참고용 대략값이며, 공식 자료로 하나하나 확인하지 않았습니다. 비 오는 날 가능 여부는 '짧고 길이 정비된 곳'을 기준으로 한 안내일 뿐 실제 날씨와 통제 여부는 아닙니다."
+    "area(지역), roundTripMinutes(왕복 분), difficulty(난이도), companions(어울리는 동행), tags(분위기), rainOk(비 오는 날 가능 여부)와 7번 이후 오름의 소요 시간·높이는 일반적인 안내를 바탕으로 정리한 참고용 대략값이며, 공식 자료로 하나하나 확인하지 않았습니다. 비 오는 날 가능 여부는 '짧고 길이 정비된 곳'을 기준으로 한 안내일 뿐 실제 날씨와 통제 여부는 아닙니다.",
+    "verify는 사실과 다를 수 있어 방문 전에 공식 자료로 \"확인 필요\"한 항목입니다. factsUnverified가 true인 7번 이후 오름은 해발과 소개 내용까지 아직 확인하지 않았습니다."
   ],
   "oreums": [
     {
@@ -23,6 +24,8 @@
       "rainOk": false,
       "rainNote": "계단이 많고 바람이 세요. 날씨가 나쁘면 통제될 수 있어요.",
       "oneLine": "바다 위로 떠오르는 해돋이를 보는 분화구 오름",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "봄·가을 (맑은 날 일출을 보기 좋은 겨울도 인기)",
       "story": "거인 설문대할망이 이 봉우리를 등잔을 올려 두는 등경돌로 삼아 바느질을 했다고 전해집니다.",
       "description": [
@@ -45,6 +48,8 @@
       "rainOk": false,
       "rainNote": "정상에 바람을 막을 곳이 없어요.",
       "oneLine": "탁 트인 들판 위에서 노을과 억새를 보는 오름",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "가을 (억새가 물드는 시기), 봄 (들불축제 시기)",
       "story": "해 질 무렵 외롭게 떠 있는 샛별(금성)처럼 보인다고 해서 '새별'이라는 이름이 붙었다고 합니다.",
       "description": [
@@ -67,6 +72,8 @@
       "rainOk": false,
       "rainNote": "가파른 길과 계단이 젖으면 미끄러워요.",
       "oneLine": "보름달처럼 둥근 분화구가 인상적인 '오름의 여왕'",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "가을 (억새), 봄 (탁 트인 초록빛 풍경)",
       "story": "분화구가 보름달처럼 둥글고 아름답다 하여 '달랑쉬', 곧 '다랑쉬'라는 이름이 붙었다고 합니다.",
       "description": [
@@ -89,6 +96,8 @@
       "rainOk": false,
       "rainNote": "능선에 바람과 비를 피할 곳이 없어요.",
       "oneLine": "부드러운 능선을 걷는 쉬운 오름",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "가을 (억새), 봄·여름 (부드러운 초록 능선)",
       "story": "용이 몸을 틀고 누워 있는 모습이라 '용눈이'라는 이름이 붙었다는 이야기가 전해집니다.",
       "description": [
@@ -111,6 +120,8 @@
       "rainOk": false,
       "rainNote": "능선이 길고 바람을 막을 곳이 없어요.",
       "oneLine": "세 분화구와 여섯 봉우리가 이어지는 억새 명소",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "가을 (억새가 가장 아름다운 시기)",
       "story": "땅을 일구는 농기구 '따비'를 닮았다는 설과, 모지오름을 어미로 삼아 곁에 선 오름이라는 설이 함께 전해집니다.",
       "description": [
@@ -132,6 +143,8 @@
       "rainOk": true,
       "rainNote": "짧아요. 풀밭이 젖어 미끄러울 수 있어요.",
       "oneLine": "20~30분이면 도는 낮은 분화구 오름",
+      "factsUnverified": false,
+      "verify": ["왕복 시간(분)","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "봄·가을 (분화구 풀밭과 주변 억새가 아름다운 시기)",
       "story": "아버지를 뜻하는 '아부'라는 이름처럼, 이웃한 오름들 사이에서 아버지처럼 자리한 오름이라는 이야기가 전해집니다.",
       "description": [
@@ -154,6 +167,8 @@
       "rainOk": false,
       "rainNote": "정상 바람이 세고, 안개가 끼면 전망이 없어요.",
       "oneLine": "분화구 호수와 노을을 가볍게 보는 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","분화구 호수에 물이 있는 시기"],
       "bestSeason": "사계절 (맑은 날 노을 무렵 인기)",
       "story": null,
       "description": [
@@ -175,6 +190,8 @@
       "rainOk": false,
       "rainNote": "예약제라 비가 오면 운영 여부를 먼저 확인해야 해요.",
       "oneLine": "예약하고 숲길을 걷는 세계유산 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","예약제 운영 방식","정상 코스 소요 시간"],
       "bestSeason": "봄·가을 (숲길 걷기 좋은 때)",
       "story": null,
       "description": [
@@ -196,6 +213,8 @@
       "rainOk": true,
       "rainNote": "평탄한 둘레길이에요. 우산을 챙기세요.",
       "oneLine": "큰 분화구 둘레를 걷는 억새 산책",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","입장료와 운영 시간","둘레길 소요 시간"],
       "bestSeason": "가을 (억새 시기)",
       "story": null,
       "description": [
@@ -217,6 +236,8 @@
       "rainOk": false,
       "rainNote": "능선에 바람을 막을 곳이 없어요.",
       "oneLine": "능선에서 들판과 오름을 내려다보는 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "가을 (억새)",
       "story": null,
       "description": [
@@ -238,6 +259,8 @@
       "rainOk": false,
       "rainNote": "정상으로 가는 길이 젖으면 미끄러워요.",
       "oneLine": "중산간 풍경이 트이는 한적한 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","해발 342m가 따라비오름과 같아 확인 필요","소개 문장이 모호함"],
       "bestSeason": "봄·가을",
       "story": null,
       "description": [
@@ -259,6 +282,8 @@
       "rainOk": false,
       "rainNote": "나무 계단과 습지 길이 미끄러워요.",
       "oneLine": "분화구 습지를 보러 계단을 오르는 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","람사르 습지 등록 여부","계단 상태"],
       "bestSeason": "봄·가을",
       "story": null,
       "description": [
@@ -280,6 +305,8 @@
       "rainOk": false,
       "rainNote": "정상 가까이가 가팔라서 젖으면 미끄러워요.",
       "oneLine": "산방산과 바다 쪽 전망이 좋은 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "맑은 날 일출·노을 무렵",
       "story": null,
       "description": [
@@ -301,6 +328,8 @@
       "rainOk": false,
       "rainNote": "해안 쪽 바람이 세요.",
       "oneLine": "바다를 끼고 둘레길을 걷는 낮은 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "사계절 (바람이 센 날은 주의)",
       "story": null,
       "description": [
@@ -322,6 +351,8 @@
       "rainOk": false,
       "rainNote": "가파른 계단이 젖으면 미끄러워요.",
       "oneLine": "우도와 성산일출봉이 보이는 바닷가 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","정상 계단과 전망 설명"],
       "bestSeason": "맑은 날 일출 무렵",
       "story": null,
       "description": [
@@ -343,6 +374,8 @@
       "rainOk": true,
       "rainNote": "짧고 길이 정비돼 있어요. 바닥이 미끄러울 수 있어요.",
       "oneLine": "공항 가까이에서 바다와 노을을 보는 낮은 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부"],
       "bestSeason": "맑은 날 노을 무렵",
       "story": null,
       "description": [
@@ -364,6 +397,8 @@
       "rainOk": true,
       "rainNote": "산책로가 정비돼 있어요. 비 온 뒤 젖은 길을 조심하세요.",
       "oneLine": "도심 가까이에서 노을을 보는 산책 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","'사봉낙조' 표현"],
       "bestSeason": "맑은 날 노을 무렵",
       "story": null,
       "description": [
@@ -385,6 +420,8 @@
       "rainOk": true,
       "rainNote": "해안 산책로예요. 바람이 세면 쉬었다 가세요.",
       "oneLine": "함덕 해변 옆 바다 전망 산책 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","유채꽃 시기"],
       "bestSeason": "봄 (유채꽃 시기)",
       "story": null,
       "description": [
@@ -406,6 +443,8 @@
       "rainOk": false,
       "rainNote": "길고 숲길이 젖어 미끄러워요. 안개가 낄 수 있어요.",
       "oneLine": "숲길을 따라 오르는 긴 코스의 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","해발 834m가 큰노꼬메 기준인지","코스별 소요 시간"],
       "bestSeason": "봄·가을",
       "story": null,
       "description": [
@@ -427,6 +466,8 @@
       "rainOk": false,
       "rainNote": "높은 곳이라 안개와 바람이 심할 수 있어요.",
       "oneLine": "계단길로 올라 제주시 쪽을 내려다보는 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","탐방로 상태"],
       "bestSeason": "봄·가을 (맑은 날)",
       "story": null,
       "description": [
@@ -448,6 +489,8 @@
       "rainOk": false,
       "rainNote": "정상으로 가는 길이 젖으면 미끄러워요.",
       "oneLine": "주변 오름과 들판이 펼쳐지는 높은 오름",
+      "factsUnverified": true,
+      "verify": ["해발","왕복 시간","난이도","어울리는 동행","비 오는 날 가능 여부","이름이 같은 다른 오름과 혼동 가능","소개 문장이 모호함"],
       "bestSeason": "봄·가을",
       "story": null,
       "description": [
