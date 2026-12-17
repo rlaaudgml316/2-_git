@@ -5,46 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RUN JEJU 달리는 여행자</title>
 <style>
-:root{--sea:#0f8b7d;--sea-d:#0b6f65;--tan:#f28c28;--deep:#123a38;--foam:#f4f8f7;--line:#d3e3df;--sub:#55706c;--grad:linear-gradient(110deg,#0b6f65 0%,#0f8b7d 50%,#5fb9a6 68%,#f4c58a 86%,#f28c28 100%);--grad-o:linear-gradient(110deg,#f28c28 0%,#f6a94d 60%,#f9d08e 100%);--grad-bg:linear-gradient(170deg,#e4f3ef 0%,#f4f8f7 45%,#fdf1e3 100%)}
+:root{--sea:#0f8b7d;--sea-d:#0b6f65;--tan:#f28c28;--deep:#123a38;--foam:#f4f8f7;--line:#d3e3df;--sub:#55706c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--deep);background:#dbe9e6;display:flex;align-items:center;justify-content:center}
 #app{width:100%;height:100%;max-width:420px;max-height:880px;background:var(--foam);display:flex;flex-direction:column;overflow:hidden;position:relative}
 @media (min-width:480px) and (min-height:700px){#app{height:min(860px,96vh);border:8px solid var(--deep);border-radius:38px;box-shadow:0 18px 50px #123a3855}}
-.top{background:var(--grad);color:#fff;padding:12px 16px 10px;flex:none;display:flex;align-items:center;gap:10px}
+.top{background:var(--sea);color:#fff;padding:12px 16px 10px;flex:none;display:flex;align-items:center;gap:10px}
 .top h1{margin:0;font-size:17px;flex:1}.top small{display:block;font-weight:400;font-size:11.5px;opacity:.92}
 .back{background:#ffffff26;border:0;color:#fff;border-radius:12px;width:34px;height:34px;font-size:18px;cursor:pointer}
-main{background:var(--grad-bg);flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:11px}
+main{flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:11px}
 .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:5px 0 8px}
 .tabs a{text-align:center;font-size:11.5px;color:var(--sub);padding:3px 0;cursor:pointer}
-.tabs a span{display:block;font-size:20px;line-height:1.2}.tabs a.on{color:var(--sea-d);font-weight:800;border-bottom:3px solid transparent;border-image:var(--grad) 1}
+.tabs a span{display:block;font-size:20px;line-height:1.2}.tabs a.on{color:var(--sea-d);font-weight:800}
 .ask{font-size:23px;font-weight:800;line-height:1.3;margin:4px 0 0}
 .hint{color:var(--sub);font-size:13px}
 .say{display:flex;gap:10px;align-items:flex-start}
 .avw{position:relative;flex:none;cursor:pointer}
-.av{width:44px;height:44px;border-radius:50%;background:#fde9d2;border:2px solid var(--tan);overflow:hidden}.av svg{width:100%;height:100%;display:block}
+.av{width:44px;height:44px;border-radius:50%;background:#fde9d2;border:2px solid var(--tan);overflow:hidden}.av svg,.av img{width:100%;height:100%;display:block}.av img{object-fit:cover}
 .bdg{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:17px;transform-origin:70% 80%}
 .hi .bdg{animation:wave 1.2s ease-in-out infinite}.run .av{animation:bob .5s ease-in-out infinite}.rest .bdg,.done .bdg{animation:pop 1.6s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(28deg)}60%{transform:rotate(-14deg)}}
 @keyframes bob{50%{transform:translateY(-3px)}}@keyframes pop{50%{transform:scale(1.25)}}
 .bub{background:#fff;border:1.5px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 13px;font-size:15px;font-weight:600;line-height:1.4}
 .hero{display:flex;justify-content:center;position:relative;margin:0 0 -2px}
-.hero svg{width:190px;height:168px;animation:float 3s ease-in-out infinite;cursor:pointer}
+.hero svg,.hero .heroimg{width:190px;height:168px;object-fit:contain;animation:float 3s ease-in-out infinite;cursor:pointer}
 .hero .bdg{font-size:30px;right:calc(50% - 120px);top:2px}
 @keyframes float{50%{transform:translateY(-6px)}}
 .wx{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--sea);border-radius:14px;padding:9px 12px;cursor:pointer}
 .wx.rain{border-left-color:var(--tan);background:#fff7ec}.wx .i{font-size:26px}.wx b{font-size:14px;display:block;line-height:1.35}.wx small{color:var(--sub);font-size:11px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;color:var(--deep);cursor:pointer}
-.chip.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
 .lab{font-size:12.5px;font-weight:700;color:var(--sub);margin-top:2px}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 13px;cursor:pointer}
 .card.sel{border-color:var(--tan);box-shadow:0 2px 0 var(--tan)}
 .card b{font-size:15.5px}.card .meta{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
-.rk{display:inline-block;background:var(--grad);color:#fff;border-radius:50%;width:21px;height:21px;text-align:center;line-height:21px;font-size:12px;font-weight:700;margin-right:6px}
+.rk{display:inline-block;background:var(--sea);color:#fff;border-radius:50%;width:21px;height:21px;text-align:center;line-height:21px;font-size:12px;font-weight:700;margin-right:6px}
 .tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 10px;background:#e3f3ef;color:var(--sea-d);font-weight:700;align-self:flex-start}
-.btn{display:block;width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:16px;font-weight:800;text-align:center;cursor:pointer;color:#fff;background:var(--grad)}
-.btn.a{background:var(--grad-o);color:var(--deep)}.btn.o{background:#fff;color:var(--sea-d);border:2px solid var(--sea)}.btn.g{background:#e3eeec;color:var(--deep)}
+.btn{display:block;width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:16px;font-weight:800;text-align:center;cursor:pointer;color:#fff;background:var(--sea)}
+.btn.a{background:var(--tan);color:var(--deep)}.btn.o{background:#fff;color:var(--sea-d);border:2px solid var(--sea)}.btn.g{background:#e3eeec;color:var(--deep)}
 .btn:active{transform:scale(.98)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .spacer{flex:1}.center{text-align:center}
@@ -55,15 +55,15 @@ main{background:var(--grad-bg);flex:1;overflow-y:auto;padding:14px 14px 18px;dis
 .maphint{position:absolute;left:8px;bottom:6px;font-size:11px;color:#fff;background:#0007;padding:2px 8px;border-radius:8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#e3eeec;border-radius:13px;padding:3px}
 .seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;padding:8px;border-radius:10px;color:var(--sub);cursor:pointer}
-.seg button.on{background:#fff;border-bottom:3px solid transparent;border-image:var(--grad) 1;color:var(--sea-d);box-shadow:0 1px 3px #0002}
+.seg button.on{background:#fff;color:var(--sea-d);box-shadow:0 1px 3px #0002}
 .mapbox{background:linear-gradient(#e7f1d9 0 78%,#cfe9f2 78%);border:1.5px solid var(--line);border-radius:16px;height:190px;position:relative;overflow:hidden;flex:none}
 .mapbox svg{width:100%;height:100%}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;font-size:16px;text-align:center;line-height:30px;cursor:pointer}.pin.on{background:var(--tan);transform:translate(-50%,-50%) scale(1.3);z-index:2}
-.timer{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1;color:var(--sea-d)}
 .track{height:96px;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(#e4f3f7 0 72%,#cfe9c9 72%);flex:none}
 .track::after{content:"";position:absolute;left:-30px;right:-30px;bottom:12px;border-top:4px dashed #ffffffcc;animation:slide .6s linear infinite}
 @keyframes slide{to{transform:translateX(-24px)}}
-.runner{position:absolute;left:50%;bottom:8px;width:120px;height:104px;margin-left:-60px;animation:gallop .45s ease-in-out infinite}
+.runner{position:absolute;left:50%;bottom:8px;width:112px;height:112px;margin-left:-56px;object-fit:contain;animation:gallop .45s ease-in-out infinite}
 @keyframes gallop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 .big3{flex:1;display:flex;flex-direction:column;gap:12px;min-height:200px}
 .big3 .btn{flex:1;font-size:21px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -75,19 +75,47 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .photo{width:100%;max-height:150px;object-fit:cover;border-radius:12px}
 .stamps{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .stamp{border:2px dashed var(--line);border-radius:16px;padding:10px;text-align:center;font-size:13px;color:var(--sub);background:#fff}
-.stamp .s{width:46px;height:46px;margin:0 auto 2px;filter:grayscale(1);opacity:.3}.stamp .s svg{width:100%;height:100%;display:block}
+.stamp .s{width:46px;height:46px;margin:0 auto 2px;filter:grayscale(1);opacity:.3}.stamp .s svg,.stamp .s img{width:100%;height:100%;display:block;object-fit:cover}
 .stamp.on{border:2px solid var(--tan);color:var(--deep);background:#fff7ec;font-weight:700}
 .stamp.on .s{filter:none;opacity:1;animation:pop 1.8s ease-in-out infinite}
+.src{font-size:11px;color:var(--sub);text-align:right;margin-top:-6px;min-height:14px}
+.src.busy{color:var(--sea-d);font-weight:700}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--line);border-top-color:var(--tan);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.thinking{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--line);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--sub)}
+.drafts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.drafts .chip{text-align:left;line-height:1.4}
 .link{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;align-self:center}
 .gears{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kitcta{cursor:pointer;border:2px dashed var(--tan);background:#fff8f0}
+.kitgrp{font-size:12px;font-weight:800;color:var(--sub);margin:12px 0 2px}
+.kit{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.kit.on{border-color:var(--sea);background:#eef8f6}
+.kit .gi{font-size:22px}.kit .tx{flex:1;min-width:0}.kit .tx b{display:block;font-size:14px}.kit .tx small{display:block;color:var(--sub);font-size:12px;line-height:1.35}
+.kit em{font-style:normal;font-weight:700;color:var(--sea-d);font-size:13px;white-space:nowrap;text-align:right;line-height:1.25}.kit .ktags{display:block;font-size:11px;color:var(--sea-d);margin-top:2px}.kit .kchk{font-style:normal;font-weight:700;color:#a85a00;background:#fff1de;border-radius:6px;padding:0 5px;margin-left:2px}
+.kit .ck{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
+.kit.on .ck{background:var(--sea);border-color:var(--sea)}
+.kprog{display:flex;align-items:center;gap:10px;margin:0 0 12px}.kbar{flex:1;display:flex;gap:5px}.kbar i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s}.kbar i.on{background:var(--tan)}.kprog span{font-size:12px;font-weight:800;color:var(--sea-d);white-space:nowrap}
+.kq{animation:kin .28s ease}@keyframes kin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.ksub{font-size:13px;color:var(--sub);margin:-4px 0 6px 64px}
+.kopts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.kopts.one{grid-template-columns:1fr;gap:11px}
+.kopt{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 8px;font:inherit;font-size:14px;font-weight:700;color:var(--deep);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.kopt .e{font-size:26px;line-height:1.1}.kopt small{font-size:12px;font-weight:500;color:var(--sub)}
+.kopts.one .kopt{flex-direction:row;justify-content:flex-start;gap:14px;padding:17px 18px;font-size:17px;text-align:left}.kopts.one .kopt .e{font-size:30px}.kopts.one .kopt span{display:flex;flex-direction:column}
+.kopt.on{border-color:var(--sea);background:#eef8f6;color:var(--sea-d)}.kopt.on::after{content:'✓';position:absolute;top:7px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--sea);color:#fff;font-size:12px;display:grid;place-items:center}
+.kopt.wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px}
+.knav{display:flex;gap:8px}.knav .btn{flex:1}.knav .btn.g{flex:0 0 38%}
+.kittot{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.kittot b{font-size:20px;color:var(--sea-d)}
 .gear{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 9px 8px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
-.gear.on{border-color:var(--sea);background:linear-gradient(160deg,#eaf6f3,#fff4e6)}.gear .gi{font-size:24px}.gear b{font-size:13.5px}.gear small{color:var(--sub);font-size:11px;line-height:1.3}.gear em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea-d);margin-top:2px}
+.gear.on{border-color:var(--sea);background:#eaf6f3}.gear .gi{font-size:24px}.gear b{font-size:13.5px}.gear small{color:var(--sub);font-size:11px;line-height:1.3}.gear em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea-d);margin-top:2px}
 .gear.on::after{content:"✓";position:absolute;right:8px;top:6px;color:#fff;background:var(--sea);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px}
-.rec{position:absolute;left:8px;top:-8px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--grad-o);color:var(--deep);border-radius:999px;padding:1px 8px}
+.rec{position:absolute;left:8px;top:-8px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--tan);color:var(--deep);border-radius:999px;padding:1px 8px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
+<script src="config.js"></script>
+<script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
   <defs>
     <g id="shoe">
@@ -281,19 +309,55 @@ function mountMap(box,o){
 
 /* ============ 앱 상태 (코스·시간·날씨는 모두 시제품 예시) ============ */
 const AREAS=['제주시','애월','함덕·조천','서귀포'];
-// 빌릴 수 있는 장비 (시제품용 가상 목록·가격): [id, 아이콘, 이름, 사이즈 종류, 하루 대여료, 설명]
-const GEAR=[
- ['shoes','👟','러닝화','shoe',5000,'쿠션이 있는 일반 러닝화'],
- ['cloth','👕','러닝 옷 (상의·하의)','cl',4000,'땀이 빨리 마르는 옷'],
- ['vest','🦺','러닝 조끼','cl',3000,'물병·휴대폰을 담고, 눈에 잘 띄어요'],
- ['knee','🦵','무릎 보호대','free',2000,'오르막·계단이 있는 코스에 좋아요'],
- ['cap','🧢','러닝 모자','free',1500,'햇빛 센 해안도로에 좋아요'],
- ['belt','💧','물병 허리벨트','free',2000,'손 없이 물을 들고 달려요'],
- ['lamp','🔦','헤드랜턴','free',2500,'이른 아침·저녁 숲길에 좋아요'],
- ['rain','🧥','우비·바람막이','cl',2500,'비 오는 날 코스를 바꿀 때'],
- ['sock','🧦','러닝 양말 (새 제품)','shoe',1000,'발 물집을 줄여 줘요'],
- ['towel','🧣','쿨 스포츠 타월','free',1000,'땀 닦고 목에 둘러요']
+// 사이즈 분류 (시제품용 예시): 신발은 mm, 옷은 아동=키(cm), 성인=표기 사이즈
+const WHO=['아동','성인 여성','성인 남성'];
+const SZ={shoe:{'아동':['170','180','190','200','210','220','230'],'성인 여성':['220','230','235','240','245','250','255','260'],'성인 남성':['250','255','260','265','270','275','280','285','290']},
+ cl:{'아동':['110','120','130','140','150','160'],'성인 여성':['XS','S','M','L','XL'],'성인 남성':['S','M','L','XL','2XL']}};
+const SZDEF={'아동':['200','130'],'성인 여성':['240','M'],'성인 남성':['270','L']};/* ===== 장비 데이터 (시제품용 가상 목록·가격) — 빈손 장비 꾸러미와 장비 화면이 함께 씀 → docs/장비꾸러미.md =====
+ id, icon, name, desc
+ size  : 'shoe' 신발 사이즈 / 'cl' 옷 사이즈 / 'free' 사이즈 없음
+ type  : 'rent' 하루 대여 (× 날 수) / 'sale' 한 번 구매
+ price : 원 (가상)
+ bring : 사용자가 "챙겨 온 것"으로 고를 수 있으면 그 이름 (없으면 고르는 칸에 안 나옴)
+ covered: 이 장비들 중 하나를 챙겨 왔으면 추천하지 않음
+ replaces: 이 장비가 오늘 추천되면, 적힌 장비를 '있으면 좋아요'로 내림
+ tags  : 특징 (화면에 작게 보이고, 검색·필터용)
+ group : 'must' 항상 / 'cond' 조건이 맞을 때만
+ rules : [{when, why}] — when의 조건이 모두 맞으면 "오늘 조건 때문에" + why
+         when 키: weather[날씨] time[시간대] kmMin kmMax surface[노면 글자] scenery[풍경] uphill(true) daysMin who[대상]
+         why 안의 {km} {up} 는 코스 값으로 바뀜
+ opt   : 조건이 안 맞아도 '있으면 좋아요'에 보여 줄 이유 (없으면 숨김)
+ check : 확인 필요 — AI가 만든 정보라 사실과 다를 수 있는 부분 (효과·제품 설명·추천 기준). 꾸러미 화면에 '확인 필요'로 표시됨
+ ※ 모든 가격과 대여/구매 구분은 가상값이라 따로 적지 않음 (화면에 '가상 가격'으로 표시) */
+const DARK='이른 아침·저녁';
+const GEAR_DATA=[
+ {id:'shoes',icon:'👟',name:'러닝화',size:'shoe',type:'rent',price:5000,desc:'쿠션이 있는 일반 러닝화',bring:'러닝화',tags:['기본','신발'],group:'must',rules:[{why:'달리기에 꼭 필요해요'}]},
+ {id:'cloth',icon:'👕',name:'러닝 옷 (상의·하의)',size:'cl',type:'rent',price:4000,desc:'땀이 빨리 마르는 옷',bring:'운동복',tags:['기본','옷','속건'],group:'must',rules:[{why:'땀이 빨리 마르는 옷이에요'}],check:'속건 소재라는 설명: 실제 대여 옷의 소재를 확인해야 함'},
+ {id:'sock',icon:'🧦',name:'러닝 양말 (새 제품)',size:'shoe',type:'sale',price:1000,desc:'발 물집을 줄여 줘요',bring:'양말',tags:['기본','신발','물집'],group:'must',rules:[{why:'새 양말이라 물집을 줄여 줘요'}],check:'새 러닝 양말이 물집을 줄인다는 효과'},
+ {id:'trail',icon:'🥾',name:'트레일 러닝화',size:'shoe',type:'rent',price:7000,desc:'흙길에서 덜 미끄러운 바닥',covered:['shoes'],replaces:'shoes',tags:['신발','흙길','숲길','오름'],group:'cond',rules:[{when:{surface:['흙길']},why:'흙길이 있는 코스라 덜 미끄러워요 (러닝화 대신)'}],check:'흙길에서 덜 미끄럽다는 설명, 흙길이면 일반 러닝화 대신 트레일화를 권하는 기준'},
+ {id:'cap',icon:'🧢',name:'러닝 모자',size:'free',type:'rent',price:1500,desc:'햇빛 센 해안도로에 좋아요',bring:'모자',tags:['햇빛','땀'],group:'cond',rules:[{when:{weather:['맑음'],time:['낮']},why:'맑은 낮이라 햇빛을 가려 줘요'},{when:{weather:['맑음']},why:'맑은 날이라 햇빛을 가려 줘요'}],opt:'햇빛이나 땀을 막아 줘요',check:'"햇빛 센 해안도로"라는 설명 (기온·자외선 자료 없음)'},
+ {id:'sunglass',icon:'🕶️',name:'스포츠 선글라스',size:'free',type:'rent',price:2000,desc:'흔들려도 잘 안 흘러내려요',tags:['햇빛','해안도로'],group:'cond',rules:[{when:{weather:['맑음'],time:['낮'],scenery:['해안도로']},why:'맑은 낮 해안도로라 눈부심을 줄여 줘요'}],opt:'눈부신 날 쓰기 좋아요',check:'"흔들려도 잘 안 흘러내림"이라는 제품 설명 (가상 제품)'},
+ {id:'sunscreen',icon:'🧴',name:'선크림 (1회용)',size:'free',type:'sale',price:3000,desc:'땀에 잘 지워지지 않는 작은 용량',bring:'선크림',tags:['햇빛','판매'],group:'cond',rules:[{when:{weather:['맑음'],time:['낮']},why:'맑은 낮에 달려요'}],check:'"땀에 잘 지워지지 않음"이라는 제품 설명, 1회용 판매가 가능한지'},
+ {id:'sleeve',icon:'🦾',name:'쿨 토시',size:'free',type:'rent',price:1500,desc:'팔에 끼우는 햇빛 가리개',tags:['햇빛','팔'],group:'cond',rules:[{when:{weather:['맑음'],time:['낮'],kmMin:5},why:'맑은 낮에 {km}km를 달려요'}],check:'맑은 낮 5km 이상이면 권하는 기준'},
+ {id:'rain',icon:'🧥',name:'우비·바람막이',size:'cl',type:'rent',price:2500,desc:'비 오는 날 코스를 바꿀 때',bring:'우비·바람막이',tags:['비','방수','옷'],group:'cond',rules:[{when:{weather:['비']},why:'오늘은 비가 와요'},{when:{weather:['흐림']},why:'흐린 날이라 비가 올 수도 있어요'}],opt:'날씨가 바뀔 때를 대비해요'},
+ {id:'pouch',icon:'📱',name:'방수 휴대폰 파우치',size:'free',type:'rent',price:1000,desc:'목이나 허리에 거는 투명 파우치',tags:['비','방수','휴대폰'],group:'cond',rules:[{when:{weather:['비']},why:'비에 휴대폰이 젖지 않게요'}]},
+ {id:'wetbag',icon:'🛍️',name:'젖은 옷 방수 가방',size:'free',type:'sale',price:1000,desc:'달린 뒤 젖은 옷을 따로 담아요',tags:['비','여러 날','판매'],group:'cond',rules:[{when:{weather:['비']},why:'젖은 옷을 따로 담아요'},{when:{daysMin:2},why:'여러 날 달리면 빨래를 나눠 담아요'}]},
+ {id:'knee',icon:'🦵',name:'무릎 보호대',size:'free',type:'rent',price:2000,desc:'오르막·계단이 있는 코스에 좋아요',tags:['계단','오르막','무릎'],group:'cond',rules:[{when:{surface:['계단']},why:'계단이 있는 코스예요 ({up})'},{when:{uphill:true},why:'코스 정보: {up}'}],check:'무릎 보호대가 오르막·계단 코스에 도움이 된다는 효과 (건강 관련이라 전문가 확인)'},
+ {id:'calf',icon:'🦿',name:'종아리 압박 슬리브',size:'free',type:'rent',price:2000,desc:'다리 피로를 덜어 줘요',tags:['오르막','여러 날','다리'],group:'cond',rules:[{when:{uphill:true,daysMin:2},why:'오르막 코스를 여러 날 달려요'}],opt:'다리 피로를 덜어 줘요',check:'압박 슬리브가 다리 피로를 덜어 준다는 효과 (연구 결과가 엇갈림, 건강 관련)'},
+ {id:'belt',icon:'💧',name:'물병 허리벨트',size:'free',type:'rent',price:2000,desc:'손 없이 물을 들고 달려요',bring:'물병',tags:['물','긴 코스'],group:'cond',rules:[{when:{kmMin:8},why:'{km}km 코스라 물을 들고 달리면 좋아요'}],opt:'손 없이 물을 들고 달려요',check:'8km 이상이면 물을 들고 달리도록 권하는 기준'},
+ {id:'bottle',icon:'🥤',name:'접이식 물병',size:'free',type:'sale',price:2000,desc:'다 마시면 접어서 주머니에',covered:['belt'],tags:['물','판매'],group:'cond',rules:[{when:{weather:['맑음'],kmMin:5,kmMax:7},why:'맑은 날 {km}km를 달려요'}],check:'맑은 날 5~7km면 물병을 권하는 기준'},
+ {id:'gel',icon:'🍯',name:'에너지젤',size:'free',type:'sale',price:2500,desc:'달리는 중에 먹는 작은 간식',tags:['긴 코스','판매'],group:'cond',rules:[{when:{kmMin:10},why:'{km}km 코스라 중간에 먹어요'}],check:'10km 이상이면 에너지젤을 권하는 기준 (보통은 달리는 시간 기준으로 정함)'},
+ {id:'vest',icon:'🦺',name:'러닝 조끼',size:'cl',type:'rent',price:3000,desc:'물병·휴대폰을 담고, 눈에 잘 띄어요',tags:['긴 코스','어두운 시간','수납'],group:'cond',rules:[{when:{kmMin:8},why:'긴 코스라 물병·휴대폰을 담아요'},{when:{time:[DARK]},why:'어두울 때 눈에 잘 띄어요'}],check:'8km 이상 기준, 조끼가 눈에 잘 띈다는 설명 (반사 소재 여부)'},
+ {id:'lamp',icon:'🔦',name:'헤드랜턴',size:'free',type:'rent',price:2500,desc:'이른 아침·저녁 숲길에 좋아요',bring:'랜턴',tags:['어두운 시간','숲길'],group:'cond',rules:[{when:{time:[DARK]},why:'어두운 시간에 앞을 비춰 줘요'}],check:'이른 아침·저녁에 숲길 코스에 들어갈 수 있는지 (출입 시간)'},
+ {id:'reflect',icon:'✨',name:'반사 밴드',size:'free',type:'rent',price:500,desc:'팔이나 발목에 감는 빛 반사 띠',tags:['어두운 시간','안전'],group:'cond',rules:[{when:{time:[DARK]},why:'차와 자전거에서 잘 보여요'}],check:'"차와 자전거에서 잘 보여요": 숲길 코스에는 차가 다니지 않을 수 있음'},
+ {id:'armband',icon:'📲',name:'휴대폰 암밴드',size:'free',type:'rent',price:1000,desc:'휴대폰을 팔에 차고 달려요',tags:['휴대폰','수납'],group:'cond',rules:[],opt:'휴대폰을 팔에 차고 달려요'},
+ {id:'bandage',icon:'🩹',name:'물집 밴드',size:'free',type:'sale',price:1500,desc:'발에 붙이는 쿠션 밴드',tags:['물집','여러 날','판매'],group:'cond',rules:[{when:{daysMin:2},why:'여러 날 달리면 물집이 생기기 쉬워요'}],opt:'발 물집에 붙여요',check:'2일 이상 달리면 물집이 생기기 쉽다는 기준'},
+ {id:'towel',icon:'🧣',name:'쿨 스포츠 타월',size:'free',type:'rent',price:1000,desc:'땀 닦고 목에 둘러요',bring:'수건',tags:['땀','햇빛'],group:'cond',rules:[{when:{weather:['맑음'],time:['낮']},why:'맑은 낮이라 땀이 많이 나요'}],opt:'땀 닦고 목에 둘러요',check:'맑은 낮이면 "땀이 많이 나요"라는 단정 (기온 자료 없음)'},
+ {id:'kidvest',icon:'🧒',name:'어린이 안전 조끼',size:'cl',type:'rent',price:2000,desc:'밝은 색에 반사 띠가 있어요',tags:['아동','안전'],group:'cond',rules:[{when:{who:['아동']},why:'아이가 눈에 잘 띄어요'}],check:'어린이용 조끼를 대여할 수 있는지, 반사 띠가 있는지 (가상 제품)'}
 ];
+// 장비 화면이 쓰는 짧은 형태: [id, 아이콘, 이름, 사이즈 종류, 가격, 설명, 대여/구매]
+const GEAR=GEAR_DATA.map(g=>[g.id,g.icon,g.name,g.size,g.price,g.desc,g.type]);
+
 const FT={cafe:['☕','카페'],store:['🏪','편의점'],shower:['🚿','샤워'],locker:['🧳','짐 보관']};
 // 가상의 장소 (시제품용): [종류, 이름, 도보 분, 지도 x%, 지도 y%, 운영 시간, 설명]
 const PLACES=[
@@ -318,9 +382,9 @@ const PLACES=[
  ['locker','돌담 게스트하우스 보관',12,78,44,'09:00~20:00','숙박하지 않아도 짐을 맡길 수 있어요 (가상).'],
  ['locker','공항 앞 짐 보관',18,90,56,'05:00~23:00','공항에서 가까워 도착 직후에 편해요.']
 ];
-const S={km:5,sc:'해안도로',where:'현재 위치',sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],shoe:'260',cl:'M',items:['shoes','cloth']};
+const S={km:5,sc:'해안도로',where:'현재 위치',sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],who:'성인 여성',shoe:'240',cl:'M',items:['shoes','cloth'],kit:{have:[],days:1,time:'낮',off:[],add:[]}};
 try{const l=JSON.parse(localStorage.getItem('runjeju_app_log')||'[]');if(Array.isArray(l))S.log=l}catch(e){}
-function saveLog(){try{localStorage.setItem('runjeju_app_log',JSON.stringify(S.log.map(r=>{const c=Object.assign({},r);delete c.photo;return c})))}catch(e){}}
+function saveLog(){try{localStorage.setItem('runjeju_app_log',JSON.stringify(S.log.map(r=>{const c=Object.assign({},r);delete c.photo;delete c.aiBusy;return c})))}catch(e){}}
 const $=s=>document.querySelector(s), app=$('#app');
 let CUR='#/',STACK=[],TI=0;
 window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
@@ -328,9 +392,9 @@ window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()|
 /* ===== ① 조랑이 표정·인사말 ===== */
 const BADGE={hi:'👋',run:'💨',rain:'☔',rest:'💧',done:'🎉',sun:'🕶️'};
 const CHEERS=['오늘도 한 걸음부터예요!','러닝화 끈만 묶으면 준비 끝이에요.','바다 보면서 천천히 가요.','빈손이어도 괜찮아요!','물 한 모금 마시고 갈까요?'];
-const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"><svg viewBox="232 44 160 160"><use href="#pony"/></svg></div>${m?`<i class="bdg">${BADGE[m]}</i>`:''}</div>`;
+const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"><img src="../images/cutout/main-head.png" alt="조랑이"></div>${m?`<i class="bdg">${BADGE[m]}</i>`:''}</div>`;
 const say=(t,m,id)=>`<div class="say">${pony(m)}<div class="bub"${id?` id="${id}"`:''}>${t}</div></div>`;
-window.cheer=el=>{const b=el.parentNode.querySelector('.bub');if(b)b.textContent=CHEERS[Math.floor(Math.random()*CHEERS.length)]};
+window.cheer=el=>{const b=el.parentNode.querySelector('.bub');if(!b)return;const pool=CUR==='#/run'&&S.aiCheers&&S.aiCheers.length?S.aiCheers:CHEERS;b.textContent=pool[Math.floor(Math.random()*pool.length)]};
 function greet(){const h=new Date().getHours();return h<5?'늦은 시간이에요. 가볍게 걸어도 좋아요.':h<11?'좋은 아침이에요!':h<17?'안녕하세요!':h<21?'저녁 노을 보러 가요!':'오늘 하루 수고했어요.'}
 /* ===== ④ 날씨 배너 (시제품: 눌러서 바꿔 보는 흉내) ===== */
 const WX={'맑음':['☀️','오늘은 맑아요. 바다 쪽 코스가 좋아요.'],'흐림':['⛅','오후엔 비가 올 수도 있어요. 아침에 달려 볼까요?'],'비':['🌧️','비가 와요. 숲길이나 짧은 코스를 먼저 보여 드릴게요.']};
@@ -349,20 +413,73 @@ function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setWhere=v=>{S.where=v;route()};
 const keep=f=>{const m=document.querySelector('main'),y=m?m.scrollTop:0;f();const n=document.querySelector('main');if(n)n.scrollTop=y};
+window.setWho=v=>keep(()=>{S.who=v;S.shoe=SZDEF[v][0];S.cl=SZDEF[v][1];route()});
 window.setShoe=v=>keep(()=>{S.shoe=v;route()});window.setCl=v=>keep(()=>{S.cl=v;route()});window.setView=v=>{S.view=v;route()};
 window.setFt=v=>{S.ft=v;S.fp=-1;route()};window.setFp=i=>{S.fp=i;document.querySelectorAll('.pin,.card[data-i]').forEach(el=>{const on=+el.dataset.i===i;el.classList.toggle('on',on);if(el.classList.contains('card'))el.classList.toggle('sel',on)})};
 const gk=id=>GEAR.find(g=>g[0]===id)[3];
-window.gearSum=()=>{const n=S.items.length,sum=S.items.reduce((a,id)=>a+GEAR.find(g=>g[0]===id)[4],0),s=document.querySelector('#gsum');if(!s)return;
- s.textContent=n?`선택 ${n}개 · 하루 합계 약 ${sum.toLocaleString()}원 (가상 가격)`:'아직 고른 장비가 없어요.';
- const sh=document.querySelector('#szShoe'),cl=document.querySelector('#szCl');if(sh)sh.style.display=S.items.some(i=>gk(i)==='shoe')?'':'none';if(cl)cl.style.display=S.items.some(i=>gk(i)==='cl')?'':'none'};
+window.gearSum=()=>{const n=S.items.length,sum=S.items.filter(id=>GD(id).type==='rent').reduce((a,id)=>a+GD(id).price,0),buy=S.items.filter(id=>GD(id).type==='sale').reduce((a,id)=>a+GD(id).price,0),s=document.querySelector('#gsum');if(!s)return;
+ s.textContent=n?`선택 ${n}개 · 대여 하루 약 ${sum.toLocaleString()}원${buy?' · 구매 '+buy.toLocaleString()+'원':''} (가상 가격)`:'아직 고른 장비가 없어요.';
+ const sh=document.querySelector('#szShoe'),cl=document.querySelector('#szCl');if(sh)sh.style.display=S.items.some(i=>gk(i)==='shoe')?'':'none';if(cl)cl.style.display=S.items.some(i=>gk(i)==='cl')?'':'none';const wh=document.querySelector('#szWho');if(wh)wh.style.display=S.items.some(i=>gk(i)!=='free')?'':'none'};
+const sizeTxt=()=>{const ns=S.items.some(i=>gk(i)==='shoe'),nc=S.items.some(i=>gk(i)==='cl');return (ns||nc)?' · '+S.who+(ns?' 신발 '+S.shoe+'mm':'')+(nc?' 옷 '+S.cl:''):''};
 window.toggleGear=id=>{const k=S.items.indexOf(id);if(k>=0)S.items.splice(k,1);else S.items.push(id);const el=document.querySelector(`.gear[data-g="${id}"]`);if(el)el.classList.toggle('on',k<0);gearSum()};
-window.sendGear=label=>keep(()=>{S.gear=label+' · '+(S.items.length?S.items.map(i=>GEAR.find(g=>g[0]===i)[2]).join(', '):'고른 장비 없음');route()});window.selCourse=id=>{S.sel=id;go('#/course/'+id)};
+window.sendGear=label=>keep(()=>{S.gear=label+' · '+(S.items.length?S.items.map(i=>GEAR.find(g=>g[0]===i)[2]).join(', '):'고른 장비 없음')+sizeTxt();route()});window.selCourse=id=>{S.sel=id;go('#/course/'+id)};
+/* ===== 빈손 장비 꾸러미 추천 (규칙으로 계산 · 시제품용 가상 가격) ===== */
+// 챙겨 온 것으로 고를 수 있는 장비 (GEAR_DATA의 bring)
+const HAVE=GEAR_DATA.filter(g=>g.bring).map(g=>[g.id,g.bring]);
+const KITTIME=[DARK,'낮'];
+const GD=id=>GEAR_DATA.find(g=>g.id===id);
+function kitMatch(w,x){w=w||{};const c=x.c;
+ return (!w.weather||w.weather.includes(x.wx))&&(!w.time||w.time.includes(x.time))&&(!w.kmMin||c.km>=w.kmMin)&&(!w.kmMax||c.km<=w.kmMax)&&
+  (!w.surface||w.surface.some(s=>c.surface.includes(s)))&&(!w.scenery||w.scenery.includes(c.sc))&&(!w.uphill||x.uphill)&&(!w.daysMin||x.days>=w.daysMin)&&(!w.who||w.who.includes(x.who))}
+function kitPlan(){const c=C(S.sel),k=S.kit;
+ const x={c,wx:S.weather,time:k.time,days:k.days,who:S.who,uphill:/계단/.test(c.surface)||(c.lv>=1&&!/없음|평지/.test(c.up))};
+ const fill=s=>s.replace('{km}',c.km).replace('{up}',c.up);
+ const out=[];
+ GEAR_DATA.forEach(g=>{if(k.have.includes(g.id)||(g.covered||[]).some(id=>k.have.includes(id)))return;
+  const r=g.rules.find(r=>kitMatch(r.when,x));
+  // must: 빈손 약속의 기본 / today: 오늘 날씨·코스·시간 때문에 / opt: 있으면 좋아요 (처음엔 빼 둠)
+  if(g.group==='must')out.push({id:g.id,lvl:'must',why:fill(g.rules[0].why)});
+  else if(r)out.push({id:g.id,lvl:'today',why:fill(r.why)});
+  else if(g.opt)out.push({id:g.id,lvl:'opt',why:g.opt})});
+ // 대신 쓰는 장비가 오늘 들어가면 원래 장비는 '있으면 좋아요'로 내림 (예: 흙길 → 트레일 러닝화가 러닝화 대신)
+ out.filter(o=>o.lvl==='today'&&GD(o.id).replaces).forEach(o=>{const t=out.find(p=>p.id===GD(o.id).replaces);if(t){t.lvl='opt';t.why=GD(o.id).name+'를 넣어서 빼 두었어요'}});
+ const ord={must:0,today:1,opt:2};return out.sort((a,b)=>ord[a.lvl]-ord[b.lvl])}const kitOn=o=>o.lvl==='opt'?S.kit.add.includes(o.id):!S.kit.off.includes(o.id);
+const tg=(a,v)=>{const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)};
+window.kitHave=id=>keep(()=>{if(id==='none')S.kit.have=[];else tg(S.kit.have,id);route()});
+window.kitDays=v=>keep(()=>{S.kit.days=parseInt(v);route()});
+window.kitTime=v=>keep(()=>{S.kit.time=v;route()});
+window.kitWx=v=>keep(()=>{S.weather=v;route()});
+window.kitTog=(id,lvl)=>keep(()=>{tg(lvl==='opt'?S.kit.add:S.kit.off,id);route()});
+window.kitApply=()=>{const ids=kitPlan().filter(kitOn).map(o=>o.id);S.items=ids;S.gear=null;S.kitN=ids.length;go('#/gear')};
+// 입력 화면: 한 화면에 질문 하나 (① 챙겨 온 것 ② 날 수 ③ 날씨 ④ 시간대)
+const KQ=[
+ {q:'가방에 뭘 챙겨 오셨어요?',sub:'여러 개 골라도 돼요. 없으면 "아무것도 없어요"',multi:true},
+ {q:'제주에서 며칠 달릴 거예요?',sub:'대여료는 날 수만큼 계산돼요',get:()=>String(S.kit.days),set:v=>S.kit.days=+v,
+  opts:[['1','🏃','하루','오늘만 가볍게'],['2','📅','이틀','내일도 한 번 더'],['3','🗓️','사흘 이상','여행 내내 달려요']]},
+ {q:'오늘 날씨는 어때요?',sub:'시제품이라 직접 골라 주세요 (실제 날씨 아님)',get:()=>S.weather,set:v=>S.weather=v,
+  opts:[['맑음','☀️','맑아요','햇빛 준비를 챙길게요'],['흐림','⛅','흐려요','비 대비를 살짝 더할게요'],['비','🌧️','비가 와요','방수 장비를 넣을게요']]},
+ {q:'언제 달릴 생각이에요?',sub:'어두운 시간이면 잘 보이는 장비를 넣어요',get:()=>S.kit.time,set:v=>S.kit.time=v,
+  opts:[[DARK,'🌅','이른 아침·저녁','해 뜨기 전, 해 질 무렵'],['낮','🌞','낮','밝을 때 달려요']]}
+];
+window.kqStart=()=>{S.kitStep=0;S.kit.off=[];S.kit.add=[];// 결과 화면에서 다시 하면 쌓인 '질문 화면' 기록을 되돌려 써서, 뒤로 가기가 장비 화면으로 가게 함
+ if(CUR==='#/kit'){if(STACK[STACK.length-1]==='#/kitq')STACK.pop();CUR='#/kitq';route()}else go('#/kitq')};
+window.kqGo=d=>{S.kitStep=Math.max(0,Math.min(KQ.length-1,S.kitStep+d));route()};
+window.kqPick=j=>{const i=S.kitStep,q=KQ[i];q.set(q.opts[j][0]);route();
+ // 하나만 고르는 질문은 고르면 다음 질문으로 넘어감 (마지막 질문은 '결과 받기'를 직접 누름)
+ if(i<KQ.length-1)setTimeout(()=>{if(CUR==='#/kitq'&&S.kitStep===i){S.kitStep++;route()}},280)};
+window.kqDone=()=>{S.kit.off=[];S.kit.add=[];go('#/kit')};
+function kitSay(plan){const k=S.kit,need=plan.filter(o=>o.lvl!=='opt');
+ if(!need.length)return '다 챙겨 오셨네요! 오늘은 바로 달려도 돼요.';
+ if(!need.some(o=>o.lvl==='must'))return '기본은 다 챙겨 오셨네요. 오늘 조건에 맞는 것만 더할게요!';
+ if(!k.have.length)return '정말 빈손이시네요! 괜찮아요, 필요한 건 제가 다 준비할게요.';
+ if(k.have.includes('shoes'))return '러닝화는 챙겨 오셨네요. 나머지는 제가 준비할게요!';
+ return HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(', ')+' 챙겨 오셨네요. 빠진 것만 채울게요!'}
 
 const R={
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
-   <div class="hero avw hi" onclick="cheer(this)"><svg viewBox="0 30 420 370" aria-label="조랑이"><use href="#pony"/></svg><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
+   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="../images/cutout/main.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
    ${say(greet()+' 오늘은 '+(rain?'숲길로 달려 볼까요?':'바다 쪽으로 달려 볼까요?'),rain?'rain':'')}
    <div class="ask" style="font-size:21px">지금 어디시나요?</div>
    ${chips(['현재 위치','숙소'],S.where,'setWhere')}
@@ -395,28 +512,63 @@ const R={
   const rec=id=>({rain:S.weather==='비',cap:S.weather==='맑음',knee:c.lv>=1,belt:c.km>=8,vest:c.km>=8})[id];
   shell('장비 준비','빈손으로 오셔도 돼요',
   `${say('러닝화는 저희가 준비할게요. 필요한 걸 골라 보세요.','hi')}
+   <div class="card kitcta" onclick="kqStart()"><b>🎒 뭘 빌려야 할지 모르겠다면</b><span class="meta">질문 4개에 답하면, 빌릴 것만 꾸러미로 묶어 드려요 →</span></div>
+   ${S.kitN&&!sent?`<div class="card sel"><b>🎒 꾸러미에서 ${S.kitN}개를 담았어요</b><span class="meta">아래에서 더 고치거나 사이즈를 확인한 뒤 받는 방법을 골라 주세요.</span></div>`:''}
    <div class="lab">필요한 장비 고르기 (여러 개 가능)</div>
-   <div class="gears">${GEAR.map(g=>`<div class="gear ${S.items.includes(g[0])?'on':''}" data-g="${g[0]}" onclick="toggleGear('${g[0]}')">${rec(g[0])?'<i class="rec">오늘 추천</i>':''}<span class="gi">${g[1]}</span><b>${g[2]}</b><small>${g[5]}</small><em>${g[4].toLocaleString()}원</em></div>`).join('')}</div>
+   <div class="gears">${GEAR.map(g=>`<div class="gear ${S.items.includes(g[0])?'on':''}" data-g="${g[0]}" onclick="toggleGear('${g[0]}')">${rec(g[0])?'<i class="rec">오늘 추천</i>':''}<span class="gi">${g[1]}</span><b>${g[2]}</b><small>${g[5]}</small><em>${g[6]==='sale'?'구매 ':''}${g[4].toLocaleString()}원</em></div>`).join('')}</div>
    <div class="center hint" id="gsum"></div>
-   <div id="szShoe"><div class="lab">신발 사이즈 (러닝화·양말)</div>${chips(['240','250','260','270'],S.shoe,'setShoe')}</div>
-   <div id="szCl"><div class="lab">옷 사이즈 (옷·조끼·우비)</div>${chips(['S','M','L'],S.cl,'setCl')}</div>
+   <div id="szWho"><div class="lab">누가 입나요?</div>${chips(WHO,S.who,'setWho')}</div>
+   <div id="szShoe"><div class="lab">신발 사이즈 (mm) · 러닝화·양말</div>${chips(SZ.shoe[S.who],S.shoe,'setShoe')}</div>
+   <div id="szCl"><div class="lab">옷 사이즈 (${S.who==='아동'?'키 cm 기준':'표기 사이즈'}) · 옷·조끼·우비</div>${chips(SZ.cl[S.who],S.cl,'setCl')}</div>
    ${sent?`<div class="card sel"><b>✅ 문의를 보냈어요</b><span class="meta">${sent} · 답이 오면 알려 드릴게요. (시제품 흉내)</span></div>`:''}
    <div class="spacer"></div>
    <button class="btn a" onclick="sendGear('숙소로 보내 주세요')">숙소로 보내 주세요</button>
    <div class="row"><button class="btn o" onclick="sendGear('대여점에서 받을래요')">대여점에서 받을래요</button><button class="btn g" onclick="tabGo('#/')">나중에 할래요</button></div>
    <div class="note">장비 종류·대여료는 시제품용 가상 정보이고, 실제로 신청되지 않는 흉내예요.</div>`,{tab:'#/gear'});gearSum()},
- /* ===== ② 달리는 중: 타이머 + 달리는 조랑이 + 응원 ===== */
- run(){const c=C(S.sel);if(!S.runStart)S.runStart=Date.now();
+
+ kitq(){const i=S.kitStep||0,q=KQ[i],k=S.kit,last=i===KQ.length-1;
+  const body=q.multi
+   ?`<div class="kopts">${HAVE.map(([id,n])=>`<button class="kopt ${k.have.includes(id)?'on':''}" onclick="kitHave('${id}')"><span class="e">${GD(id).icon}</span>${n}</button>`).join('')}<button class="kopt wide ${k.have.length?'':'on'}" onclick="kitHave('none')"><span class="e">🙌</span>아무것도 없어요</button></div>`
+   :`<div class="kopts one">${q.opts.map((o,j)=>`<button class="kopt ${q.get()===o[0]?'on':''}" onclick="kqPick(${j})"><span class="e">${o[1]}</span><span>${o[2]}<small>${o[3]}</small></span></button>`).join('')}</div>`;
+  shell('빈손 장비 꾸러미','질문에 답하면 꾸러미를 묶어 드려요',
+  `<div class="kprog"><div class="kbar">${KQ.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><span>${i+1} / ${KQ.length}</span></div>
+   <div class="kq">${say(q.q,'hi')}<div class="ksub">${q.sub}</div>${body}</div>
+   <div class="spacer"></div>
+   <div class="knav">${i>0?`<button class="btn g" onclick="kqGo(-1)">← 이전</button>`:''}${last?`<button class="btn a" onclick="kqDone()">🎒 결과 받기</button>`:`<button class="btn" onclick="kqGo(1)">다음 →</button>`}</div>
+   <div class="note">달릴 코스(${C(S.sel).name})와 오늘 조건으로 계산해요. 장비·가격은 시제품용 가상 정보예요.</div>`,{back:1,tab:'#/gear'})},
+
+ kit(){const c=C(S.sel),k=S.kit,plan=kitPlan(),G=id=>GEAR.find(g=>g[0]===id);
+  const on=plan.filter(kitOn),day=on.filter(o=>GD(o.id).type==='rent').reduce((a,o)=>a+GD(o.id).price,0),buy=on.filter(o=>GD(o.id).type==='sale').reduce((a,o)=>a+GD(o.id).price,0);
+  const needS=on.some(o=>G(o.id)[3]==='shoe'),needC=on.some(o=>G(o.id)[3]==='cl');
+  const st=PLACES.filter(p=>p[0]==='store').sort((a,b)=>a[2]-b[2])[0];
+  const row=o=>{const g=G(o.id),y=kitOn(o);return `<div class="kit ${y?'on':''}" onclick="kitTog('${o.id}','${o.lvl}')"><span class="ck">${y?'✓':''}</span><span class="gi">${g[1]}</span><div class="tx"><b>${g[2]}</b><small>${o.why}</small><span class="ktags">${GD(o.id).tags.map(x=>'#'+x).join(' ')}${GD(o.id).check?' <i class="kchk" title="'+esc(GD(o.id).check)+'">확인 필요</i>':''}</span></div><em>${GD(o.id).type==='sale'?'구매':'하루'}<br>${g[4].toLocaleString()}원</em></div>`};
+  const grp=(lvl,title)=>{const l=plan.filter(o=>o.lvl===lvl);return l.length?`<div class="kitgrp">${title}</div>`+l.map(row).join(''):''};
+  shell('빈손 장비 꾸러미','챙겨 온 것만 골라 주세요',
+  `${say(kitSay(plan),'hi','kitsay')}
+   <div class="card"><b>내 답</b><span class="meta">챙겨 온 것: ${k.have.length?HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(", "):"없음 (빈손)"}</span><span class="meta">${k.days===3?"사흘 이상":k.days===2?"이틀":"하루"} · 날씨 ${S.weather} · ${k.time}에 달려요</span><button class="link" onclick="kqStart()">질문 다시 하기</button></div>
+   <div class="card"><b>달릴 코스: ${c.name}</b><span class="meta">${c.area} · ${c.km}km · ${c.up} · ${c.surface}</span><button class="link" onclick="tabGo('#/')">다른 코스로 바꾸기</button></div>
+   <div class="lab" style="margin-top:14px">🎒 조랑이가 고른 꾸러미 <small>(눌러서 빼거나 넣기)</small></div>
+   ${plan.length?grp('must','꼭 필요해요')+grp('today','오늘 조건 때문에 넣었어요')+grp('opt','있으면 좋아요 (골라서 넣기)'):''}
+   <div class="card sel"><div class="kittot"><span>${on.length}개 · 대여 하루 ${day.toLocaleString()}원 × ${k.days}일${buy?' + 구매 '+buy.toLocaleString()+'원':''}</span><b>${(day*k.days+buy).toLocaleString()}원</b></div><span class="meta">가상 가격 · 여러 날 할인은 아직 정하지 않았어요</span></div>
+   ${(needS||needC)?`<div class="lab">사이즈</div>${chips(WHO,S.who,'setWho')}${needS?`<div class="lab">신발 (mm)</div>${chips(SZ.shoe[S.who],S.shoe,'setShoe')}`:''}${needC?`<div class="lab">옷 (${S.who==='아동'?'키 cm 기준':'표기 사이즈'})</div>${chips(SZ.cl[S.who],S.cl,'setCl')}`:''}`:''}
+   <div class="note">깜빡한 게 있으면 가까운 ${st[1]} (걸어서 ${st[2]}분, ${st[5]}): ${st[6]}</div>
+   <div class="spacer"></div>
+   <button class="btn a" onclick="kitApply()" ${on.length?'':'disabled'}>이 꾸러미로 담을래요</button>
+   <div class="note">추천은 정해 둔 규칙으로 계산해요. 장비·가격·장소는 시제품용 가상 정보예요. '확인 필요' 표시는 효과나 추천 기준이 실제와 다를 수 있어 확인이 필요한 장비예요.</div>`,{back:1,tab:'#/gear'})},
+/* ===== ② 달리는 중: 타이머 + 달리는 조랑이 + 응원 ===== */
+ run(){const c=C(S.sel);if(!S.runStart){S.runStart=Date.now();S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
   `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간 (거리·속도 숫자는 보여 드리지 않아요)</div>
-   <div class="track"><svg class="runner" viewBox="0 30 420 370"><use href="#pony"/></svg></div>
-   ${say('천천히, 숨 고르면서 가요.','run','runsay')}
+   <div class="track"><img class="runner" src="../images/cutout/main.png" alt="달리는 조랑이"></div>
+   ${say('천천히, 숨 고르면서 가요.','run','runsay')}<div class="src" id="cheerSrc"></div>
    <div class="big3"><button class="btn a" onclick="S.rain=true;S.from='run';go('#/map')">☂️ 쉴 곳 찾기</button>
    <button class="btn" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
    <button class="btn g" onclick="stopSheet()">🏁 그만하기</button></div>
    <div class="center hint">그만해도 괜찮아요. 오늘의 기록으로 남겨요.</div>`,{notab:1});
   const RC=['천천히, 숨 고르면서 가요.','잘하고 있어요. 어깨 힘을 빼고요.','바다 냄새 한 번 맡아 볼까요?','물 한 모금 어때요?','좋아요, 이 느낌 그대로요!'];
-  clearInterval(TI);const tick=()=>{const tm=$('#tm');if(!tm){clearInterval(TI);return}const s=Math.floor((Date.now()-S.runStart)/1000);tm.textContent=fmt(s);const b=$('#runsay');if(b&&s>0&&s%15===0)b.textContent=RC[(s/15)%RC.length]};
+  const iv=(window.RUNJEJU_AI&&RUNJEJU_AI.cheerIntervalSec)||15,pool=()=>S.aiCheers&&S.aiCheers.length?S.aiCheers:RC;
+  clearInterval(TI);const tick=()=>{const tm=$('#tm');if(!tm){clearInterval(TI);return}const s=Math.floor((Date.now()-S.runStart)/1000);tm.textContent=fmt(s);if(cheerStage(c)!==S.aiStage&&!S.aiBusy)askCheers(c,RC);const b=$('#runsay');if(b&&s>0&&s%iv===0){const p=pool();b.textContent=p[(s/iv)%p.length]}};
+  askCheers(c,RC);
   TI=setInterval(tick,1000);tick()},
 
  map(){const rain=S.rain&&S.from==='run',ft=S.ft||(rain?'cafe':'all');
@@ -432,20 +584,45 @@ const R={
    <div class="note">장소 이름·운영 시간·요금·거리는 모두 시제품용 가상 정보예요. 실제 가게가 아니에요.</div>`,{back:1,tab:'#/map'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
-  const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><svg viewBox="232 44 160 160"><use href="#pony"/></svg></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
+  const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="../images/cutout/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
   if(!last){shell('오늘의 기록','내 완주',
    `${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button><button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`,{tab:'#/done'});return}
   shell('오늘의 기록','내 완주',
-  `<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.full?'오늘도 제주를 달렸어요. 수고했어요!':'오늘은 여기까지! 달린 만큼이 멋진 기록이에요.','done')}
+  `<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
    ${stamps}
-   <div class="lab">한 줄 메모</div><textarea id="memo" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${last.memo||''}</textarea>
+   <div class="lab">한 줄 메모</div><textarea id="memo" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
    ${last.photo?`<img class="photo" src="${last.photo}" alt="오늘의 사진">`:''}
    <label class="btn a" style="cursor:pointer">📷 사진과 함께 남길래요<input type="file" accept="image/*" hidden onchange="photoPick(this)"></label>
    <button class="btn" onclick="tabGo('#/')">내일 코스 볼래요</button>
-   <div class="note">사진은 이 화면을 닫기 전까지만 보이고 저장되지 않아요. 메모와 스탬프는 이 기기에 저장돼요.</div>`,{tab:'#/done'})}
+   <div class="note">사진은 이 화면을 닫기 전까지만 보이고 저장되지 않아요. 메모와 스탬프는 이 기기에 저장돼요.</div>`,{tab:'#/done'});askRecap(last)}
 };
-window.memoSave=v=>{if(S.log[0]){S.log[0].memo=v;saveLog()}};
+/* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const DONE_FULL='오늘도 제주를 달렸어요. 수고했어요!',DONE_PART='오늘은 여기까지! 달린 만큼이 멋진 기록이에요.';
+function busyLabel(id,text){const el=$('#'+id);if(!el)return;el.classList.add('busy');el.innerHTML='<span class="spin"></span>'+text}
+function srcLabel(id,ai){const el=$('#'+id),c=window.RUNJEJU_AI||{};if(el)el.classList.remove('busy');if(!el||c.showSourceLabel===false)return;
+ el.textContent=ai?(window.AI&&AI.isMock()?'조랑이 AI · 화면 확인용 가짜 답':'조랑이 AI가 만든 문구'):'기본 문구'}
+// 달린 시간 구간: 0 = 0~5분, 1 = 5~15분, 2 = 15분~, 3 = 코스 예상 시간 넘음. 구간이 바뀌면 응원을 새로 받음
+function cheerStage(c){const m=(Date.now()-S.runStart)/60000;return c.min&&m>=c.min?3:m>=15?2:m>=5?1:0}
+function askCheers(c,examples){if(S.aiBusy)busyLabel('cheerSrc','조랑이가 응원을 쓰는 중이에요…');else srcLabel('cheerSrc',!!S.aiCheers);
+ const stage=cheerStage(c),key=c.id+'|'+S.weather+'|'+S.rain+'|'+stage;if(!window.AI||!AI.enabled()||S.aiKey===key)return;
+ // 이전 구간의 문장(예: '이제 막 출발')은 새 구간에 맞지 않으므로 바로 내리고, 새 답이 올 때까지 기본 문구를 씀
+ const old=S.aiCheers||[];if(stage!==S.aiStage)S.aiCheers=null;S.aiKey=key;S.aiStage=stage;
+ const b=$('#runsay');busyLabel('cheerSrc','조랑이가 응원을 쓰는 중이에요…');S.aiBusy=true;
+ AI.cheer({course:c,weather:S.weather,pressedRestOrChange:S.rain,elapsedMin:Math.floor((Date.now()-S.runStart)/60000),recent:(b?[b.textContent]:[]).concat(old).slice(0,10),examples})
+  .then(r=>{S.aiBusy=false;if(r&&S.runStart&&S.aiKey===key)S.aiCheers=r.lines;if(CUR==='#/run')srcLabel('cheerSrc',!!S.aiCheers)},()=>{S.aiBusy=false;if(CUR==='#/run')srcLabel('cheerSrc',!!S.aiCheers)})}
+function showRecap(rec){const r=rec.aiRecap;srcLabel('recapSrc',!!r);if(!r)return;
+ const b=$('#recapsay');if(b)b.textContent=r.summary;const d=$('#drafts');
+ if(d)d.innerHTML=r.memo_drafts.length?'<div class="lab">조랑이의 메모 초안 · 눌러서 넣기</div>'+r.memo_drafts.map((m,i)=>`<button class="chip" onclick="useDraft(${i})">${esc(m)}</button>`).join(''):''}
+window.useDraft=i=>{const r=S.log[0]&&S.log[0].aiRecap,m=$('#memo');if(!r||!m)return;m.value=r.memo_drafts[i];memoSave(m.value)};
+function askRecap(rec){showRecap(rec);if(rec.aiBusy){busyLabel('recapSrc','조랑이가 오늘의 기록을 정리하는 중이에요…');return}if(rec.aiRecap||rec.aiAsked||!window.AI||!AI.enabled())return;rec.aiAsked=true;rec.aiBusy=true;busyLabel('recapSrc','조랑이가 오늘의 기록을 정리하는 중이에요…');
+ {const d=$('#drafts');if(d&&!rec.memo)d.innerHTML='<div class="thinking"><span class="spin"></span>메모 초안을 쓰고 있어요. 그동안 직접 써도 돼요.</div>'}
+ const same=S.log.slice(1).filter(r=>r.id===rec.id),prev=same.length?Math.max(...same.map(r=>r.sec)):null;
+ AI.recap({record:rec,course:C(rec.id),weather:S.weather,memo:rec.memo||'',
+  firstStampInArea:S.log.filter(r=>r.area===rec.area).length===1,stampsTotal:new Set(S.log.map(r=>r.area)).size,
+  longerThanBeforeSec:prev!==null&&rec.sec>prev?rec.sec-prev:null,examples:[DONE_FULL,DONE_PART]})
+  .then(r=>{rec.aiBusy=false;if(r&&S.log[0]===rec){rec.aiRecap=r;saveLog()}if(CUR==='#/done'&&S.log[0]===rec){showRecap(rec);if(!r){const d=$('#drafts');if(d)d.innerHTML=''}}},()=>{rec.aiBusy=false})}window.memoSave=v=>{if(S.log[0]){S.log[0].memo=v;saveLog()}};
 window.photoPick=inp=>{const f=inp.files&&inp.files[0];if(!f||!S.log[0])return;const r=new FileReader();r.onload=()=>{S.log[0].photo=r.result;route()};r.readAsDataURL(f)};
 window.demoLog=()=>{const c=C(S.sel);S.log.unshift({id:c.id,name:c.name,area:c.area,sec:754,full:true,demo:true,date:Date.now()});saveLog();route()};
 window.stopSheet=()=>{const d=document.createElement('div');d.id='sh';
@@ -455,7 +632,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
  S.log.unshift({id:c.id,name:c.name,area:c.area,sec,full,date:Date.now()});saveLog();S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
 function route(){const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
- else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/run')R.run();
+ else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
  else if(h==='#/map')R.map();else if(h==='#/done')R.done();else R.home()}
 route();
 </script>

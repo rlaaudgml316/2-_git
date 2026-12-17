@@ -1,0 +1,36 @@
+# RUN JEJU — GitHub에 올리지 않을 파일
+# 키·비밀번호·실제 연결 주소가 들어갈 수 있는 파일은 모두 여기에 적습니다.
+
+# --- AI 연결 설정 ---
+# 실제 연결값을 넣는 파일. 올리는 것은 app/config.example.js(빈 값 견본)뿐입니다.
+app/config.js
+app/config.local.js
+
+# --- 키·비밀 정보 ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+secret.*
+secrets.*
+credentials*.json
+*service-account*.json
+
+# --- 앞으로 만들 중간 서버 (키는 여기에만 둠) ---
+server/.env
+server/config.local.*
+
+# --- Claude Code 개인 설정 ---
+.claude/settings.local.json
+
+# --- 운영체제가 만드는 파일 ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- 내 컴퓨터 AI 테스트 서버의 요청·답 파일 (사용자 메모가 들어갈 수 있음) ---
+test-server/queue/
