@@ -41,7 +41,8 @@
 
 | 파일 | 역할 | 고치는 때 |
 |---|---|---|
-| `config.js` | **AI 연결 설정 한 곳.** 켜짐 여부(`enabled`), 중계 서버 주소(`endpoint`), 기다리는 시간(`timeoutMs`), 고정 지시 파일 위치(`systemPromptPath`). 지금은 `enabled: false`. | AI를 켜거나 주소를 바꿀 때 |
+| `config.example.js` | `config.js`의 **빈 양식**. 이 파일만 GitHub에 올라갑니다. 비밀 값은 적지 않습니다. | `config.js` 항목이 늘어날 때 |
+| `config.js` | **AI 연결 설정 한 곳.** `.gitignore`에 들어 있어 **GitHub에 올라가지 않는 내 컴퓨터용 파일**입니다. `config.example.js`를 복사해서 만듭니다. 켜짐 여부(`enabled`), 중계 서버 주소(`endpoint`), 기다리는 시간(`timeoutMs`), 고정 지시 파일 위치(`systemPromptPath`). 지금은 `enabled: false`. | AI를 켜거나 주소를 바꿀 때 |
 | `prompts/system-prompt.md` | **AI에게 매번 똑같이 보낼 고정 지시.** 역할(추천 도우미), `oreums.json` 안에서만 고르기, 말투, 답의 형식이 들어 있습니다. | AI의 역할·말투·형식을 바꿀 때 (이 파일만 고치면 됨) |
 | `oreums.json` | 오름 21곳의 데이터. 규칙 추천과 AI 추천이 **같은 데이터**를 씁니다. AI에게도 이 데이터를 그대로 보냅니다. | 오름을 더하거나 고칠 때 |
 | `index.html` | 앱 본체. 취향 질문, 규칙 추천 계산, AI 요청 만들기, AI 답 검사, 화면 바꾸기를 모두 합니다. | 화면·로직을 바꿀 때 |
@@ -137,7 +138,7 @@ AI가 빠뜨려도 안전하도록, 아래 두 가지는 앱이 직접 화면에
 
 1. 요청을 받아 AI에 전달하는 **중계 서버**를 만듭니다. 위 3번 요청을 받고, 4번 형식의 JSON을 돌려줘야 합니다. API 키는 이 서버에만 둡니다.
 2. 브라우저에서 다른 주소의 서버를 부르려면 중계 서버가 이 앱의 주소를 허용(CORS)해야 합니다.
-3. `config.js`에서 `enabled`를 `true`로, `endpoint`를 중계 서버 주소로 바꿉니다.
+3. `config.example.js`를 `config.js`로 복사한 뒤(없으면 앱은 'AI 연결 안 함'으로 동작), `config.js`에서 `enabled`를 `true`로, `endpoint`를 중계 서버 주소로 바꿉니다.
 4. 앱을 **웹 주소(http 또는 https)로 열어야** 합니다. 파일을 그냥 더블클릭해서 열면(`file://`) 브라우저가 `prompts/system-prompt.md`를 읽지 못해 AI 추천이 항상 규칙 추천으로 대신 나옵니다.
 5. 결과 화면에서 'AI 추천 받기'를 눌러 확인합니다.
 
@@ -145,6 +146,8 @@ AI가 빠뜨려도 안전하도록, 아래 두 가지는 앱이 직접 화면에
 
 - **API 키는 `config.js`나 `index.html`에 절대 넣지 않습니다.** 이 파일들은 누구나 볼 수 있습니다(저장소가 공개입니다).
 - `config.js`의 `headers`에도 비밀 값을 넣지 않습니다.
+- `.gitignore`가 `config.js`, `.env*`, `*.pem`, `*.key`, `secrets/`, `credentials*.json` 등을 막아 줍니다. 그래도 `.gitignore`는 **아직 올리지 않은(추적하지 않는) 파일만** 막습니다. 이미 올린 파일에 키를 적으면 소용이 없습니다.
+- GitHub Pages처럼 웹으로 열면 `config.js`가 없으므로 AI는 꺼진 채로 규칙 추천만 보여 줍니다. 웹에서 AI를 켜려면 배포 서버에 `config.js`를 따로 두어야 합니다. 이때도 키는 중계 서버에만 둡니다.
 - 사용자가 고른 답과 오름 데이터가 외부 AI에게 전달됩니다. 이름이나 연락처 같은 개인정보는 보내지 않습니다(취향 답 4개와 날씨뿐).
 - 오름 데이터의 새 15곳은 공식 자료로 확인하지 않은 값입니다. AI에게도 `factsUnverified`로 알려 주고, 고정 지시에서 지어내지 말라고 막아 두었습니다.
 

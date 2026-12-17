@@ -1,3 +1,5 @@
+// 빈 양식입니다. 이 파일을 config.js 로 복사해서 쓰세요. (config.js 는 .gitignore 때문에 GitHub 에 올라가지 않습니다.)
+// 어떤 경우에도 API 키를 이 파일이나 config.js 에 적지 마세요. 키는 중계 서버에만 둡니다.
 // 제주길잡이 설정 파일 — AI 연결 설정은 이 파일 한 곳에만 모아 둡니다.
 // index.html 이 이 파일을 먼저 읽습니다. 이 파일이 없거나 enabled 가 false 이면 AI 없이 규칙 추천만 보여 줍니다.
 window.JEJU_CONFIG = {

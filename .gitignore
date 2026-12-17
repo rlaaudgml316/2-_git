@@ -1,0 +1,34 @@
+# 비밀 값·내 컴퓨터에만 둘 설정은 GitHub에 올리지 않는다.
+
+# AI 연결 설정 (서버 주소 등 내 설정). 빈 양식은 config.example.js 로 올려 둔다.
+config.js
+config.local.js
+*.local.js
+
+# 키·비밀번호·인증서
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+secret*.json
+credentials*.json
+service-account*.json
+*apikey*
+*api-key*
+*api_key*
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 도구가 만드는 파일
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office 가 열려 있는 동안 생기는 임시 파일
+~$*
