@@ -119,6 +119,7 @@
   .spin { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; border: 3px solid var(--line); border-top-color: var(--teal); border-radius: 50%; animation: sp .9s linear infinite; }
   @keyframes sp { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  .share { white-space: pre-wrap; word-break: keep-all; margin: 8px 0 0; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; line-height: 1.55; color: var(--ink); user-select: text; }
 </style>
 </head>
 <body>
@@ -840,11 +841,18 @@
       else slot = `<div class="aislot"><b>AI 추천</b><p>${showAi ? 'AI가 고른 3곳이에요. 정보는 방문 전에 확인해 주세요.' : '규칙 추천을 보고 있어요.'}</p><button type="button" class="btn ghost" data-ai="${showAi ? 'rule' : 'ai'}">${showAi ? '규칙 추천으로 보기' : 'AI 추천으로 보기'}</button></div>`;
       const aiWeak = showAi && ai.data.picks.every(p => p.fit === '낮음');
       const say = showAi ? (aiWeak ? '딱 맞는 곳이 많지 않아요. 가장 가까운 3곳이에요.' : (ai.data.summary || '고른 답에 맞는 3곳이에요.')) : sayTxt;
+      // 복사할 글은 지금 화면에 보이는 추천(규칙 또는 AI)으로 만든다. 한 줄 이유는 첫 문장(규칙 추천은 첫 이유와 풍경 이유)만 쓴다.
+      S.shareText = shareMake(A, showAi
+        ? ai.data.picks.map(p => ({ o: byId(p.id), line: firstSentence(p.reason) }))
+        : list.map(x => ({ o: x.o, line: [x.o.oneLine, x.r[0] || '고른 답과 가장 가까운 곳이에요'].filter(Boolean).join(' · ') + '.' })));
+      const copyBox = S.copied ? `<div class="aislot${S.copied === 'ok' ? '' : ' warn'}" role="status"><b>${S.copied === 'ok' ? '복사했어요. 메신저에 붙여 넣어 보세요.' : '복사하지 못했어요. 아래 글을 길게 눌러 직접 복사해 주세요.'}</b><pre class="share">${esc(S.shareText)}</pre></div>` : '';
       return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(say, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
         ${slot}
         ${showAi ? ai.data.picks.map(aiCard).join('') : list.map(card).join('')}
         ${A[4] === 'sun' ? '<p class="small"><b>일출·노을을 보러 갈 때는</b> 해 뜨고 지는 시각을 미리 확인하고, 어두워지기 전에 내려오세요.</p>' : ''}
         ${showAi ? '' : '<p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>'}
+        <button type="button" class="btn ghost" data-copy="1">결과 복사하기</button>
+        ${copyBox}
         <button type="button" class="btn ghost" data-go="#/quiz/1">다시 고르기</button>`;
     },    me() {
       const t = S.today ? byId(S.today) : null;
@@ -859,6 +867,25 @@
   const aiCfg = () => (window.JEJU_CONFIG && window.JEJU_CONFIG.ai) || { enabled: false };
   const aiReady = () => { const c = aiCfg(); return !!(c.enabled && c.endpoint); };
   // AI에게 보낼 요청: 취향 입력 + 오름 데이터. (고정 지시 system 은 보낼 때 붙인다.)
+  // 결과 복사하기: 카카오톡 같은 메신저에 붙여 넣기 좋은 글로 만든다. (이름·한 줄 이유·오르는 시간만)
+  const SHARE_NAME = '제주길잡이 (시제품)';
+  const SHARE_URL = '';   // 서비스를 인터넷에 올린 뒤 그 주소를 여기에 적는다. 비어 있으면 열려 있는 주소를 쓰되, 내 컴퓨터 주소(localhost)나 파일은 넣지 않는다.
+  function shareUrl() {
+    const c = (window.JEJU_CONFIG && window.JEJU_CONFIG.shareUrl) || SHARE_URL; if (c) return c;
+    const l = location; return /^https?:$/.test(l.protocol) && !/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(l.hostname) ? l.origin + l.pathname : '';
+  }
+  const firstSentence = s => { s = String(s || '').trim(); const m = s.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : s; };
+  function shareMake(A, items) {
+    const who = { 혼자: '혼자 걷는 분', 커플: '두 분', 가족: '가족', 친구: '친구들' }[A[1]] || '여행하는 분';
+    const lines = [`${who}을 위한 오늘의 오름 3곳`, ''];
+    items.forEach((it, i) => lines.push(`${i + 1}. ${it.o.name}`, it.line, `왕복 약 ${it.o.maxMin}분`, ''));
+    lines.push(SHARE_NAME); const u = shareUrl(); if (u) lines.push(u);
+    return lines.join('\n');
+  }
+  function copyText(text) {
+    const old = () => new Promise((ok, no) => { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand('copy'); } catch (e) {} ta.remove(); r ? ok() : no(new Error('copy')); });
+    return (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).catch(old) : old());
+  }
   function aiRequest() {
     const A = S.ans, lab = n => Q[n - 1].o.find(x => x[0] === A[n]);
     return {
@@ -912,9 +939,11 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans],[data-ai]'); if (!t) return;
+    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans],[data-ai],[data-copy]'); if (!t) return;
     if (t.dataset.reload) { location.reload(); return; }
     if (!DATA || t.disabled) return;
+    if (!t.dataset.copy) S.copied = null;     // 다른 곳을 누르면 '복사했어요' 안내를 지운다
+    if (t.dataset.copy) { copyText(S.shareText || '').then(() => { S.copied = 'ok'; route(true); }, () => { S.copied = 'fail'; route(true); }); return; }
     if (t.dataset.ai) { if (t.dataset.ai === 'run') aiRun(); else { S.aiView = t.dataset.ai === 'ai'; route(true); } return; }
     if (t.dataset.ans) { const p = t.dataset.ans.split(':'); S.ans[p[0]] = p[1]; route(true); return; }
     if (t.dataset.type) { S.sel = t.dataset.type; route(true); return; }     // 눌러 두기만 한다. 시작하기를 눌러야 넘어간다.
