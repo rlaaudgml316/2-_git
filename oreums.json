@@ -12,6 +12,7 @@
     {
       "id": 1,
       "name": "성산일출봉",
+      "image": "images/seongsan-ilchulbong.png",
       "location": "서귀포시 성산읍 성산리",
       "area": "동",
       "heightAboveSeaM": 182,
@@ -36,6 +37,7 @@
     {
       "id": 2,
       "name": "새별오름",
+      "image": "images/saebyeol-oreum.png",
       "location": "제주시 애월읍 봉성리",
       "area": "중산간",
       "heightAboveSeaM": 519,
@@ -60,6 +62,7 @@
     {
       "id": 3,
       "name": "다랑쉬오름",
+      "image": "images/darangswi-oreum.png",
       "location": "제주시 구좌읍 세화리",
       "area": "중산간",
       "heightAboveSeaM": 382,
@@ -84,6 +87,7 @@
     {
       "id": 4,
       "name": "용눈이오름",
+      "image": "images/yongnuni-oreum.png",
       "location": "제주시 구좌읍 종달리",
       "area": "중산간",
       "heightAboveSeaM": 248,
@@ -108,6 +112,7 @@
     {
       "id": 5,
       "name": "따라비오름",
+      "image": "images/ttarabi-oreum.png",
       "location": "서귀포시 표선면 가시리",
       "area": "중산간",
       "heightAboveSeaM": 342,
@@ -131,6 +136,7 @@
     {
       "id": 6,
       "name": "아부오름",
+      "image": "images/abu-oreum.png",
       "location": "제주시 구좌읍 송당리",
       "area": "중산간",
       "heightAboveSeaM": 301,
@@ -155,6 +161,7 @@
     {
       "id": 7,
       "name": "금오름",
+      "image": "images/geum-oreum.png",
       "location": "제주시 한림읍 금악리",
       "area": "서",
       "heightAboveSeaM": 427,
@@ -178,6 +185,7 @@
     {
       "id": 8,
       "name": "거문오름",
+      "image": "images/geomun-oreum.png",
       "location": "제주시 구좌읍 선흘리",
       "area": "중산간",
       "heightAboveSeaM": 456,
