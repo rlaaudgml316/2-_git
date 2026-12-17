@@ -107,6 +107,8 @@
   .opt[aria-pressed="true"] { background: var(--teal); color: #fff; }
   .opt:focus-visible { outline: 4px solid var(--deep); outline-offset: 2px; }
 
+  .why { background: var(--foam); border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 17px; color: var(--deep); }
+  .why b { display: block; color: var(--teal); }
 </style>
 </head>
 <body>
@@ -782,22 +784,34 @@
     pick() {
       const A = S.ans;
       if (!A[1] || !A[2] || !A[3] || !A[4]) return lost('아직 고르지 않은 질문이 있어요.', '처음부터 차례로 골라 주세요.', '질문 시작하기', '#/quiz/1');
-      const tags = SCENE[A[4]];
-      const ok = { who: o => o.companions.indexOf(A[1]) >= 0, walk: o => o.maxMin <= WALK[A[2]], time: o => o.maxMin <= TIME[A[3]], scene: o => !tags.length || o.tags.some(t => tags.indexOf(t) >= 0) };
-      // 조건을 다 만족하는 곳이 없으면 덜 중요한 조건부터 하나씩 풀어 준다.
-      const steps = [[], ['scene'], ['scene', 'time'], ['scene', 'time', 'walk'], ['scene', 'time', 'walk', 'who']], dropName = { scene: '풍경', time: '시간', walk: '걷는 시간', who: '동행' };
-      let list = [], relaxed = [];
-      for (const dr of steps) { list = DATA.oreums.filter(o => ['who', 'walk', 'time', 'scene'].every(k => dr.indexOf(k) >= 0 || ok[k](o))); relaxed = dr; if (list.length) break; }
-      const score = o => (tags.length && o.tags.some(t => tags.indexOf(t) >= 0) ? 3 : 0) + (S.weather === 'rain' && o.rainOk ? 2 : 0) + (o.maxMin <= WALK[A[2]] ? 1 : 0);
-      list = list.slice().sort((x, y) => score(y) - score(x) || x.maxMin - y.maxMin).slice(0, 3);
-      const who = { '혼자': '혼자 가기 좋아요', '커플': '커플에게 어울려요', '가족': '가족에게 어울려요', '친구': '친구와 가기 좋아요' }[A[1]];
-      const why = o => [o.companions.indexOf(A[1]) >= 0 ? who : '', '왕복 약 ' + o.maxMin + '분', tags.length ? o.tags.filter(t => tags.indexOf(t) >= 0).join('·') : ''].filter(Boolean);
-      const sayTxt = relaxed.length ? `딱 맞는 곳이 없어서 ${relaxed.map(r => dropName[r]).join('·')} 조건은 줄였어요.` : '취향에 맞는 곳을 골랐어요.';
-      const card = (o, i) => `<div class="card hero"><div class="tag">${i === 0 ? '추천 1순위' : '추천 ' + (i + 1) + '순위'}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(o.oneLine)}</div>${badges(o)}
-          <p class="small">이유: ${esc(why(o).join(' · '))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
-          <button type="button" class="btn ghost" data-go="#/place/${o.id}">자세히 보기</button></div>`;
-      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 결과</h1>${guide(sayTxt, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
+      // 점수 규칙은 docs/추천규칙.md 와 같다. 조건에 안 맞아도 빼지 않고, 맞을 때마다 점수를 더한다.
+      const sc = o => {
+        const r = [], tags = SCENE[A[4]];
+        let s = 0, w = 0, tm = 0, sn = 0, who = 0;
+        if (o.companions.indexOf(A[1]) >= 0) { who = 3; r.push({ '혼자': '혼자 가기 좋아요', '커플': '커플에게 어울려요', '가족': '가족에게 어울려요', '친구': '친구와 가기 좋아요' }[A[1]]); }
+        w = { light: { '쉬움': 3, '보통': 1, '어려움': 0 }, mid: { '쉬움': 2, '보통': 3, '어려움': 1 }, long: { '쉬움': 1, '보통': 2, '어려움': 3 } }[A[2]][o.difficulty] || 0;
+        if (w >= 2) r.push({ light: '쉬운 길이라 가볍게 걸어요', mid: '1시간쯤 걷기에 알맞아요', long: o.difficulty === '어려움' ? '긴 코스라 오래 걷기 좋아요' : '걷는 맛이 있어요' }[A[2]]);
+        const lim = TIME[A[3]];
+        tm = o.maxMin <= lim ? 3 : o.maxMin <= lim + 20 ? 1 : 0;
+        if (tm === 3) r.push(`왕복 약 ${o.maxMin}분이라 ${{ h1: '1시간 안', h2: '2시간', half: '반나절' }[A[3]]} 일정에 맞아요`);
+        const hit = o.tags.filter(t => tags.indexOf(t) >= 0);
+        sn = hit.length ? Math.min(4, 3 + (hit.length - 1)) : 0;
+        if (sn) r.push(`고른 풍경(${hit.join('·')})이 있어요`);
+        s = who + w + tm + sn;
+        return { o, s, r, parts: { who, w, tm, sn } };
+      };
+      // 동점이면 비 오는 날 갈 수 있는 곳, 그다음 걷는 시간이 짧은 곳을 앞에 둔다.
+      const all = DATA.oreums.map(sc).sort((x, y) => y.s - x.s || (S.weather === 'rain' ? (y.o.rainOk ? 1 : 0) - (x.o.rainOk ? 1 : 0) : 0) || x.o.maxMin - y.o.maxMin);
+      const list = all.slice(0, 3);
+      const reason = x => x.r.length ? x.r.join(' · ') : '고른 답과 맞는 점은 적지만 가장 가까운 곳이에요.';
+      const good = list.filter(x => x.s >= 6).length;
+      const sayTxt = good === 0 ? '딱 맞는 곳이 많지 않아요. 가장 가까운 3곳이에요.' : '고른 답에 맞는 3곳이에요.';
+      const card = (x, i) => `<div class="card hero"><div class="tag">추천 ${i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${badges(x.o)}
+          <p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
+          <button type="button" class="btn ghost" data-go="#/place/${x.o.id}">자세히 보기</button></div>`;
+      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(sayTxt, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
         ${list.map(card).join('')}
+        <p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>
         <button type="button" class="btn ghost" data-go="#/quiz/1">다시 고르기</button>`;
     },
     me() {
