@@ -125,7 +125,27 @@
   .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pic .picnote { display: block; margin-top: 4px; font-size: 13px; color: var(--mute); text-align: right; }
   .pic.noimg .picnote { display: none; }
-</style>
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; }
+  .facts div { background: var(--foam); border-radius: 10px; padding: 6px 10px; }
+  .facts dt { font-size: 14px; color: var(--mute); }
+  .facts dd { margin: 0; font-weight: 800; font-size: 18px; color: var(--deep); }
+  .facts + .badges { margin-top: 8px; }
+  .loading { background: #fff; border: 2px solid var(--line); border-radius: 18px; overflow: hidden; margin: 8px 0 12px; }
+  .loadscene { display: block; width: 100%; height: auto; }
+  .loadscene .sun { animation: sunpulse 1.8s ease-in-out infinite; transform-origin: 300px 78px; }
+  @keyframes sunpulse { 0%, 100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+  .loadtxt { margin: 0; padding: 10px 14px 12px; color: var(--mute); font-size: 16px; }
+  .dots { display: inline-flex; gap: 5px; margin-right: 10px; vertical-align: 2px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); animation: dotb 1.2s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes dotb { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .skel { background: #fff; border: 3px solid var(--line); border-radius: 18px; padding: 14px; margin: 10px 0; display: grid; gap: 10px; }
+  .skel i { display: block; background: var(--foam); border-radius: 10px; animation: skelp 1.4s ease-in-out infinite; }
+  @keyframes skelp { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .empty { background: #fff; border: 2px dashed var(--line); border-radius: 18px; overflow: hidden; margin: 8px 0 12px; }
+  .empty svg { display: block; width: 100%; height: auto; }
+  .empty p { margin: 0; padding: 10px 14px 0; color: var(--mute); font-size: 17px; } .empty p b { color: var(--deep); } .empty p:last-child { padding-bottom: 14px; }
+  @media (prefers-reduced-motion: reduce) { .loadscene .sun, .dots i, .skel i { animation: none; } }</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -701,6 +721,9 @@
   // 추천 카드 그림: 그림 파일이 있으면 보여 주고 아래에 작게 표시, 없거나 못 불러오면 콘셉트 색 기본 그림(배경)만 보인다.
   const pic = o => `<div class="pic${o.image ? '' : ' noimg'}" role="img" aria-label="${esc(o.name)} 그림"><div class="frame">${o.image ? `<img src="${esc(o.image)}" alt="" loading="lazy" onerror="this.closest('.pic').classList.add('noimg');this.remove()">` : ''}</div><span class="picnote">AI로 만든 이미지</span></div>`;
   const badges = o =>`<div class="badges"><span class="badge ok">${esc(walk(o).replace('왕복 ', ''))}</span><span class="badge">${esc(o.difficulty)}</span>${S.weather === 'rain' && o.rainOk ? '<span class="badge ok">비 와도 가능</span>' : ''}${S.today === o.id ? '<span class="badge ok">✔ 오늘 갈 곳</span>' : ''}${o.factsUnverified ? '<span class="badge warn">확인 필요</span>' : ''}</div>`;
+  // 추천 결과 카드: 오르는 시간과 난이도는 이름표를 붙여 크게, 나머지 표시(비 와도 가능·오늘 갈 곳·확인 필요)는 작게 보여 준다.
+  const facts = o => `<dl class="facts"><div><dt>오르는 시간</dt><dd>${esc(walk(o))}</dd></div><div><dt>난이도</dt><dd>${esc(o.difficulty)}</dd></div></dl>`;
+  const flags = o => { const h = (S.weather === 'rain' && o.rainOk ? '<span class="badge ok">비 와도 가능</span>' : '') + (S.today === o.id ? '<span class="badge ok">✔ 오늘 갈 곳</span>' : '') + (o.factsUnverified ? '<span class="badge warn">확인 필요</span>' : ''); return h ? `<div class="badges">${h}</div>` : ''; };
   const placeCard = (o, i, goto) => `<button type="button" class="card" data-go="${goto || '#/place/' + o.id}"><h3>${i != null ? `<span class="rank" aria-hidden="true">${i + 1}</span>` : ''}${esc(o.name)}</h3>
     <div class="meta">${esc(o.oneLine)}</div><div class="meta small">${esc(o.area)} · ${esc(o.location)}</div>${badges(o)}</button>`;
   const sw = () => `<label class="switch"><input type="checkbox" id="fam" ${S.family ? 'checked' : ''}><span class="track"></span><span>가족 동반 모드 ${S.family ? '켜짐' : '꺼짐'}</span></label>`;
@@ -836,14 +859,18 @@
       };
       // 동점이면 비 오는 날 갈 수 있는 곳, 그다음 걷는 시간이 짧은 곳을 앞에 둔다.
       const all = DATA.oreums.map(sc).sort((x, y) => y.s - x.s || (S.weather === 'rain' ? (y.o.rainOk ? 1 : 0) - (x.o.rainOk ? 1 : 0) : 0) || Math.abs(REF[A[3]] - x.o.maxMin) - Math.abs(REF[A[3]] - y.o.maxMin) || x.o.id - y.o.id);
-      const list = all.slice(0, 3);
+      // 취향·날씨가 바뀌면 처음부터 다시 본다. '다시 추천 받기'를 누를 때마다 다음 3곳(4~6순위…)을 보여 준다.
+      const rkey = JSON.stringify([A, S.weather]);
+      if (S.roundKey !== rkey) { S.roundKey = rkey; S.round = 0; S.skipWait = false; }
+      const R = (S.round || 0) * 3 < all.length ? S.round || 0 : 0;
+      const list = all.slice(R * 3, R * 3 + 3);
       const reason = x => x.r.length ? x.r.join(' · ') : '고른 답과 맞는 점은 적지만 가장 가까운 곳이에요.';
       const good = list.filter(x => x.s >= 6).length;
       const sayTxt = good === 0 ? '딱 맞는 곳이 많지 않아요. 가장 가까운 3곳이에요.' : '고른 답에 맞는 3곳이에요.';
-      const card = (x, i) => `<div class="card hero">${pic(x.o)}<div class="tag">추천 ${i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${badges(x.o)}
-          <p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
+      const card = (x, i) => `<div class="card hero">${pic(x.o)}<div class="tag">추천 ${R * 3 + i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${facts(x.o)}${flags(x.o)}
+          ${S.weather === 'rain' && !x.o.rainOk ? `<p class="why warnline"><b>비 오는 날은 추천하지 않아요</b> ${esc(x.o.rainNote)}</p>` : ''}<p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${x.o.id}">자세히 보기</button></div>`;
-      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai">${pic(o)}<div class="tag">AI 추천 ${i + 1}순위 · 맞는 정도 ${esc(p.fit)}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(p.title || o.oneLine)}</div>${badges(o)}
+      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai">${pic(o)}<div class="tag">AI 추천 ${i + 1}순위 · 맞는 정도 ${esc(p.fit)}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(p.title || o.oneLine)}</div>${facts(o)}${flags(o)}
           ${S.weather === 'rain' && !o.rainOk ? `<p class="why warnline"><b>비 오는 날은 추천하지 않아요</b> ${esc(o.rainNote)}</p>` : ''}<p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${p.tip ? `<p class="why"><b>꿀팁</b> ${esc(p.tip)}</p>` : ''}${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${o.id}">자세히 보기</button></div>`; };
       // AI 추천 자리: 연결 안 함 / 받기 / 기다리는 중 / 실패(규칙 추천으로 대신) / 완료
@@ -861,14 +888,32 @@
         ? ai.data.picks.map(p => ({ o: byId(p.id), line: firstSentence(p.reason) }))
         : list.map(x => ({ o: x.o, line: [x.o.oneLine, x.r[0] || '고른 답과 가장 가까운 곳이에요'].filter(Boolean).join(' · ') + '.' })));
       const copyBox = S.copied ? `<div class="aislot${S.copied === 'ok' ? '' : ' warn'}" role="status"><b>${S.copied === 'ok' ? '복사했어요. 메신저에 붙여 넣어 보세요.' : '복사하지 못했어요. 아래 글을 길게 눌러 직접 복사해 주세요.'}</b><pre class="share">${esc(S.shareText)}</pre></div>` : '';
-      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(say, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
+      const picked = '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · ');
+      // 1) 고르는 동안: 콘셉트에 맞는 로딩 화면. 기다리기 싫으면 규칙 추천을 먼저 볼 수 있다.
+      if (ai && ai.status === 'loading' && !S.skipWait) return `<h1>추천 3곳</h1>${guide('추천을 고르는 중이에요', '고른 답에 맞는 오름을 찾고 있어요. 잠시만 기다려 주세요.')}
+        <div class="loading" role="status" aria-live="polite"><svg class="loadscene" viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="240" fill="#e3f4f6"/><circle class="sun" cx="300" cy="78" r="24" fill="#f28c1b"/><path d="M0 172 Q95 108 195 160 T400 132 V240 H0Z" fill="#0a5c6b"/><path d="M0 210 Q120 160 240 202 T400 186 V240 H0Z" fill="#0a3d4a"/></svg>
+          <p class="loadtxt"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(picked)}</p></div>
+        <div class="skel" aria-hidden="true"><i style="height:120px"></i><i style="height:22px;width:55%"></i><i style="height:16px;width:80%"></i></div>
+        <button type="button" class="btn ghost" data-wait="skip">기다리지 않고 규칙 추천 먼저 보기</button>`;
+      // 2) 맞는 오름이 없을 때: 이유를 말하고 막다른 길이 되지 않게 다음 행동을 준다.
+      const none = !all.length || (all[0].s < 6 && S.nearKey !== rkey);
+      if (none) return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide('조건에 맞는 오름을 찾지 못했어요', picked)}
+        <div class="empty"><svg viewBox="0 0 400 160" aria-hidden="true"><rect width="400" height="160" fill="#e3f4f6"/><circle cx="300" cy="52" r="18" fill="#f28c1b" opacity=".5"/><path d="M0 120 Q95 70 195 108 T400 90 V160 H0Z" fill="#0a5c6b" opacity=".55"/><path d="M0 146 Q120 112 240 140 T400 126 V160 H0Z" fill="#0a3d4a" opacity=".6"/></svg>
+          <p><b>고른 답을 모두 만족하는 오름이 아직 없어요.</b></p><p>동행, 걷는 시간, 풍경 중 하나를 바꾸면 찾을 수 있어요.</p></div>
+        <button type="button" class="btn main" data-go="#/quiz/1">취향 바꾸기</button>
+        ${all.length ? '<button type="button" class="btn ghost" data-near="1">그래도 가장 가까운 3곳 보기</button>' : ''}
+        <button type="button" class="btn ghost" data-go="#/list">오름 전체 보기</button>`;
+      const roundNote = !showAi && R > 0 ? `<p class="small">지금은 ${R * 3 + 1}~${R * 3 + list.length}순위예요. 끝까지 보면 처음 3곳부터 다시 보여 드려요.</p>` : '';
+      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(say, picked)}
         ${slot}
         ${showAi ? ai.data.picks.map(aiCard).join('') : list.map(card).join('')}
         ${A[4] === 'sun' ? '<p class="small"><b>일출·노을을 보러 갈 때는</b> 해 뜨고 지는 시각을 미리 확인하고, 어두워지기 전에 내려오세요.</p>' : ''}
         ${showAi ? '' : '<p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>'}
+        ${roundNote}
+        <button type="button" class="btn ghost" data-again="1">다시 추천 받기</button>
         <button type="button" class="btn ghost" data-copy="1">결과 복사하기</button>
         ${copyBox}
-        <button type="button" class="btn ghost" data-go="#/quiz/1">다시 고르기</button>`;
+        <button type="button" class="btn ghost" data-go="#/quiz/1">취향 바꾸기</button>`;
     },    me() {
       const t = S.today ? byId(S.today) : null;
       return `<h1>내 여행</h1><dl class="info"><dt>여행 유형</dt><dd>${S.type ? esc(S.type) : '아직 고르지 않았어요'}</dd><dt>가족 동반</dt><dd>${S.family ? '켜짐' : '꺼짐'}</dd><dt>오늘 갈 곳</dt><dd>${t ? esc(t.name) : '아직 정하지 않았어요'}</dd></dl>
@@ -924,7 +969,7 @@
   }
   async function aiRun() {
     const key = JSON.stringify([S.ans, S.weather]), c = aiCfg(), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), c.timeoutMs || 15000);
-    S.ai = { key, status: 'loading' }; S.aiView = true; route(true);
+    S.ai = { key, status: 'loading' }; S.aiView = true; S.skipWait = false; route(true);
     let result;
     try {
       if (!aiReady()) throw new Error('AI 연결이 꺼져 있어요');
@@ -954,11 +999,18 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans],[data-ai],[data-copy]'); if (!t) return;
+    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans],[data-ai],[data-copy],[data-again],[data-wait],[data-near]'); if (!t) return;
     if (t.dataset.reload) { location.reload(); return; }
     if (!DATA || t.disabled) return;
     if (!t.dataset.copy) S.copied = null;     // 다른 곳을 누르면 '복사했어요' 안내를 지운다
     if (t.dataset.copy) { copyText(S.shareText || '').then(() => { S.copied = 'ok'; route(true); }, () => { S.copied = 'fail'; route(true); }); return; }
+    if (t.dataset.wait) { S.skipWait = true; route(true); return; }
+    if (t.dataset.near) { S.nearKey = JSON.stringify([S.ans, S.weather]); route(); return; }
+    if (t.dataset.again) {
+      const a = S.ai && S.ai.key === JSON.stringify([S.ans, S.weather]) ? S.ai : null;
+      if (a && a.status === 'done' && S.aiView !== false) { aiRun(); return; }      // AI 추천을 보는 중이면 AI에게 다시 묻는다
+      S.round = ((S.round || 0) + 1) * 3 < DATA.oreums.length ? (S.round || 0) + 1 : 0; S.copied = null; route(); return;   // 규칙 추천은 다음 3곳
+    }
     if (t.dataset.ai) { if (t.dataset.ai === 'run') aiRun(); else { S.aiView = t.dataset.ai === 'ai'; route(true); } return; }
     if (t.dataset.ans) { const p = t.dataset.ans.split(':'); S.ans[p[0]] = p[1]; route(true); return; }
     if (t.dataset.type) { S.sel = t.dataset.type; route(true); return; }     // 눌러 두기만 한다. 시작하기를 눌러야 넘어간다.
