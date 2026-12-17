@@ -109,7 +109,12 @@
 
   .why { background: var(--foam); border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 17px; color: var(--deep); }
   .why b { display: block; color: var(--teal); }
-</style>
+  .aislot { background: #fff; border: 2px dashed var(--line); border-radius: 14px; padding: 10px 14px 12px; margin: 10px 0; }
+  .aislot b { color: var(--deep); font-size: 18px; }
+  .aislot p { margin: 4px 0 0; color: var(--mute); font-size: 16px; }
+  .aislot.warn { border-color: var(--warn); } .aislot.warn b, .aislot.warn p { color: var(--warn); }
+  .aislot .btn { margin-top: 8px; }
+  .card.ai .tag { color: var(--teal); }</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -123,6 +128,8 @@
   </nav>
 </div>
 
+<!-- AI 연결 설정(없어도 앱은 규칙 추천으로 동작) -->
+<script src="config.js"></script>
 <!-- oreums.json 의 복사본: 파일을 직접 열어 oreums.json 을 불러올 수 없을 때만 쓴다. -->
 <script id="oreums-fallback" type="application/json">{
   "title": "제주 오름 21곳 소개",
@@ -815,12 +822,24 @@
       const card = (x, i) => `<div class="card hero"><div class="tag">추천 ${i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${badges(x.o)}
           <p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${x.o.id}">자세히 보기</button></div>`;
-      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(sayTxt, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
-        ${list.map(card).join('')}
-        <p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>
+      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai"><div class="tag">AI 추천 ${i + 1}순위</div><h3>${esc(o.name)}</h3><div class="meta">${esc(o.oneLine)}</div>${badges(o)}
+          <p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
+          <button type="button" class="btn ghost" data-go="#/place/${o.id}">자세히 보기</button></div>`; };
+      // AI 추천 자리: 연결 안 함 / 받기 / 기다리는 중 / 실패(규칙 추천으로 대신) / 완료
+      const key = JSON.stringify([A, S.weather]), ai = S.ai && S.ai.key === key ? S.ai : null, showAi = ai && ai.status === 'done' && S.aiView !== false;
+      let slot;
+      if (!aiReady()) slot = `<div class="aislot"><b>AI 추천</b><p>지금은 '연결 안 함'이에요. 아래는 규칙 추천이에요.</p><button type="button" class="btn ghost" disabled>AI 추천 받기 (연결 안 함)</button></div>`;
+      else if (!ai) slot = `<div class="aislot"><b>AI 추천</b><p>AI에게 같은 취향으로 물어볼 수 있어요. 오름 정보는 이 앱의 oreums.json 안에서만 골라요.</p><button type="button" class="btn ghost" data-ai="run">AI 추천 받기</button></div>`;
+      else if (ai.status === 'loading') slot = `<div class="aislot"><b>AI 추천</b><p>AI가 고르는 중이에요. 잠시만 기다려 주세요.</p><button type="button" class="btn ghost" disabled>고르는 중…</button></div>`;
+      else if (ai.status === 'failed') slot = `<div class="aislot warn"><b>AI가 답하지 못했어요</b><p>${esc(ai.error)}. 규칙 추천을 대신 보여 드려요.</p><button type="button" class="btn ghost" data-ai="run">다시 시도</button></div>`;
+      else slot = `<div class="aislot"><b>AI 추천</b><p>${showAi ? 'AI가 고른 3곳이에요. 정보는 방문 전에 확인해 주세요.' : '규칙 추천을 보고 있어요.'}</p><button type="button" class="btn ghost" data-ai="${showAi ? 'rule' : 'ai'}">${showAi ? '규칙 추천으로 보기' : 'AI 추천으로 보기'}</button></div>`;
+      const say = showAi ? (ai.data.summary || '고른 답에 맞는 3곳이에요.') : sayTxt;
+      return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(say, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
+        ${slot}
+        ${showAi ? ai.data.picks.map(aiCard).join('') : list.map(card).join('')}
+        ${showAi ? '' : '<p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>'}
         <button type="button" class="btn ghost" data-go="#/quiz/1">다시 고르기</button>`;
-    },
-    me() {
+    },    me() {
       const t = S.today ? byId(S.today) : null;
       return `<h1>내 여행</h1><dl class="info"><dt>여행 유형</dt><dd>${S.type ? esc(S.type) : '아직 고르지 않았어요'}</dd><dt>가족 동반</dt><dd>${S.family ? '켜짐' : '꺼짐'}</dd><dt>오늘 갈 곳</dt><dd>${t ? esc(t.name) : '아직 정하지 않았어요'}</dd></dl>
         <button type="button" class="btn sub" data-go="#/type">여행 유형 바꾸기</button>
@@ -829,6 +848,47 @@
     }
   };
 
+  /* ---------- AI 추천 (설정은 config.js, 고정 지시는 prompts/system-prompt.md) ---------- */
+  const aiCfg = () => (window.JEJU_CONFIG && window.JEJU_CONFIG.ai) || { enabled: false };
+  const aiReady = () => { const c = aiCfg(); return !!(c.enabled && c.endpoint); };
+  // AI에게 보낼 요청: 취향 입력 + 오름 데이터. (고정 지시 system 은 보낼 때 붙인다.)
+  function aiRequest() {
+    const A = S.ans, lab = n => Q[n - 1].o.find(x => x[0] === A[n]);
+    return {
+      version: 1, weather: S.weather,
+      preferences: { who: { code: A[1], label: lab(1)[1] }, walk: { code: A[2], label: lab(2)[1] }, time: { code: A[3], label: lab(3)[1] }, scene: { code: A[4], label: lab(4)[1] } },
+      oreums: DATA.oreums.map(o => ({ id: o.id, name: o.name, location: o.location, area: o.area, heightAboveSeaM: o.heightAboveSeaM, roundTripMinutes: o.roundTripMinutes, walkTime: o.walkTime, difficulty: o.difficulty, companions: o.companions, tags: o.tags, rainOk: o.rainOk, rainNote: o.rainNote, oneLine: o.oneLine, bestSeason: o.bestSeason, factsUnverified: !!o.factsUnverified }))
+    };
+  }
+  // AI가 보낸 답을 믿기 전에 검사한다. 어긋나면 오류를 던지고, 앱은 규칙 추천으로 대신한다.
+  function aiParse(d) {
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { throw new Error('답을 읽지 못했어요'); } }
+    if (!d || !Array.isArray(d.picks) || d.picks.length !== 3) throw new Error('답의 형식이 맞지 않아요(추천이 3곳이 아니에요)');
+    const seen = {}, picks = d.picks.map(p => {
+      const id = p && +p.id;
+      if (!id || !byId(id)) throw new Error('목록에 없는 오름이 들어 있어요');
+      if (seen[id]) throw new Error('같은 오름이 두 번 들어 있어요'); seen[id] = 1;
+      if (!p.reason || typeof p.reason !== 'string' || !p.reason.trim()) throw new Error('추천 이유가 비어 있어요');
+      return { id, reason: p.reason.trim().slice(0, 160), course: typeof p.course === 'string' ? p.course.trim().slice(0, 240) : '' };
+    });
+    return { summary: typeof d.summary === 'string' ? d.summary.trim().slice(0, 160) : '', picks };
+  }
+  async function aiRun() {
+    const key = JSON.stringify([S.ans, S.weather]), c = aiCfg(), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), c.timeoutMs || 15000);
+    S.ai = { key, status: 'loading' }; S.aiView = true; route(true);
+    let result;
+    try {
+      if (!aiReady()) throw new Error('AI 연결이 꺼져 있어요');
+      const txt = await fetch(c.systemPromptPath || 'prompts/system-prompt.md', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('고정 지시 파일을 읽지 못했어요'); return r.text(); });
+      const system = txt.indexOf('\n---') >= 0 ? txt.slice(txt.indexOf('\n---') + 4).trim() : txt.trim();   // 첫 --- 아래만 보낸다
+      const res = await fetch(c.endpoint, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, c.headers || {}), body: JSON.stringify(Object.assign({ system }, aiRequest())), signal: ctl.signal });
+      if (!res.ok) throw new Error('서버가 ' + res.status + ' 오류로 답했어요');
+      result = { key, status: 'done', data: aiParse(await res.json().catch(() => { throw new Error('답을 읽지 못했어요'); })) };
+    } catch (e) { result = { key, status: 'failed', error: e.name === 'AbortError' ? '시간이 너무 오래 걸렸어요' : e.name === 'TypeError' ? '서버에 연결하지 못했어요' : (e.message || '연결하지 못했어요') }; }
+    clearTimeout(timer);
+    if (S.ai && S.ai.key === key) S.ai = result;
+    if (location.hash === '#/pick') route(true);
+  }
   function route(keep) {
     const h = location.hash || (S.type ? '#/home' : '#/type'), parts = h.split('/'), page = parts[1] || 'type', arg = parts[2];
     const top = view.scrollTop;
@@ -845,9 +905,10 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans]'); if (!t) return;
+    const t = e.target.closest('[data-go],[data-type],[data-start],[data-weather],[data-sort],[data-today],[data-fam],[data-reload],[data-ans],[data-ai]'); if (!t) return;
     if (t.dataset.reload) { location.reload(); return; }
     if (!DATA || t.disabled) return;
+    if (t.dataset.ai) { if (t.dataset.ai === 'run') aiRun(); else { S.aiView = t.dataset.ai === 'ai'; route(true); } return; }
     if (t.dataset.ans) { const p = t.dataset.ans.split(':'); S.ans[p[0]] = p[1]; route(true); return; }
     if (t.dataset.type) { S.sel = t.dataset.type; route(true); return; }     // 눌러 두기만 한다. 시작하기를 눌러야 넘어간다.
     if (t.dataset.start) {
