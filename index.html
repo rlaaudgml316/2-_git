@@ -114,7 +114,9 @@
   .aislot p { margin: 4px 0 0; color: var(--mute); font-size: 16px; }
   .aislot.warn { border-color: var(--warn); } .aislot.warn b, .aislot.warn p { color: var(--warn); }
   .aislot .btn { margin-top: 8px; }
-  .card.ai .tag { color: var(--teal); }</style>
+  .card.ai .tag { color: var(--teal); }  .why.warnline { background: #fff; border-left: 6px solid var(--warn); border-radius: 8px; color: var(--warn); }
+  .why.warnline b { color: var(--warn); }
+</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -822,8 +824,8 @@
       const card = (x, i) => `<div class="card hero"><div class="tag">추천 ${i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${badges(x.o)}
           <p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${x.o.id}">자세히 보기</button></div>`;
-      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai"><div class="tag">AI 추천 ${i + 1}순위</div><h3>${esc(o.name)}</h3><div class="meta">${esc(o.oneLine)}</div>${badges(o)}
-          <p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
+      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai"><div class="tag">AI 추천 ${i + 1}순위 · 맞는 정도 ${esc(p.fit)}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(o.oneLine)}</div>${badges(o)}
+          ${S.weather === 'rain' && !o.rainOk ? `<p class="why warnline"><b>비 오는 날은 추천하지 않아요</b> ${esc(o.rainNote)}</p>` : ''}<p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${o.id}">자세히 보기</button></div>`; };
       // AI 추천 자리: 연결 안 함 / 받기 / 기다리는 중 / 실패(규칙 추천으로 대신) / 완료
       const key = JSON.stringify([A, S.weather]), ai = S.ai && S.ai.key === key ? S.ai : null, showAi = ai && ai.status === 'done' && S.aiView !== false;
@@ -833,10 +835,12 @@
       else if (ai.status === 'loading') slot = `<div class="aislot"><b>AI 추천</b><p>AI가 고르는 중이에요. 잠시만 기다려 주세요.</p><button type="button" class="btn ghost" disabled>고르는 중…</button></div>`;
       else if (ai.status === 'failed') slot = `<div class="aislot warn"><b>AI가 답하지 못했어요</b><p>${esc(ai.error)}. 규칙 추천을 대신 보여 드려요.</p><button type="button" class="btn ghost" data-ai="run">다시 시도</button></div>`;
       else slot = `<div class="aislot"><b>AI 추천</b><p>${showAi ? 'AI가 고른 3곳이에요. 정보는 방문 전에 확인해 주세요.' : '규칙 추천을 보고 있어요.'}</p><button type="button" class="btn ghost" data-ai="${showAi ? 'rule' : 'ai'}">${showAi ? '규칙 추천으로 보기' : 'AI 추천으로 보기'}</button></div>`;
-      const say = showAi ? (ai.data.summary || '고른 답에 맞는 3곳이에요.') : sayTxt;
+      const aiWeak = showAi && ai.data.picks.every(p => p.fit === '낮음');
+      const say = showAi ? (aiWeak ? '딱 맞는 곳이 많지 않아요. 가장 가까운 3곳이에요.' : (ai.data.summary || '고른 답에 맞는 3곳이에요.')) : sayTxt;
       return `<button type="button" class="link" data-go="#/quiz/4">← 이전 질문</button><h1>추천 3곳</h1>${guide(say, '고른 답: ' + [A[1], Q[1].o.find(x => x[0] === A[2])[1], Q[2].o.find(x => x[0] === A[3])[1], Q[3].o.find(x => x[0] === A[4])[1]].join(' · '))}
         ${slot}
         ${showAi ? ai.data.picks.map(aiCard).join('') : list.map(card).join('')}
+        ${A[4] === 'sun' ? '<p class="small"><b>일출·노을을 보러 갈 때는</b> 해 뜨고 지는 시각을 미리 확인하고, 어두워지기 전에 내려오세요.</p>' : ''}
         ${showAi ? '' : '<p class="small">점수는 동행·체력·시간·풍경이 맞을 때마다 더한 값이에요. 규칙은 docs/추천규칙.md에 있어요.</p>'}
         <button type="button" class="btn ghost" data-go="#/quiz/1">다시 고르기</button>`;
     },    me() {
@@ -869,7 +873,7 @@
       if (!id || !byId(id)) throw new Error('목록에 없는 오름이 들어 있어요');
       if (seen[id]) throw new Error('같은 오름이 두 번 들어 있어요'); seen[id] = 1;
       if (!p.reason || typeof p.reason !== 'string' || !p.reason.trim()) throw new Error('추천 이유가 비어 있어요');
-      return { id, reason: p.reason.trim().slice(0, 160), course: typeof p.course === 'string' ? p.course.trim().slice(0, 240) : '' };
+      return { id, fit: ['높음', '보통', '낮음'].indexOf(p.fit) >= 0 ? p.fit : '보통', reason: p.reason.trim().slice(0, 160), course: typeof p.course === 'string' ? p.course.trim().slice(0, 240) : '' };
     });
     return { summary: typeof d.summary === 'string' ? d.summary.trim().slice(0, 160) : '', picks };
   }
