@@ -827,8 +827,8 @@
       const card = (x, i) => `<div class="card hero"><div class="tag">추천 ${i + 1}순위 · 점수 ${x.s}/13</div><h3>${esc(x.o.name)}</h3><div class="meta">${esc(x.o.oneLine)}</div>${badges(x.o)}
           <p class="why"><b>왜 추천했나요?</b> ${esc(reason(x))}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${x.o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${x.o.id}">자세히 보기</button></div>`;
-      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai"><div class="tag">AI 추천 ${i + 1}순위 · 맞는 정도 ${esc(p.fit)}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(o.oneLine)}</div>${badges(o)}
-          ${S.weather === 'rain' && !o.rainOk ? `<p class="why warnline"><b>비 오는 날은 추천하지 않아요</b> ${esc(o.rainNote)}</p>` : ''}<p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
+      const aiCard = (p, i) => { const o = byId(p.id); return `<div class="card hero ai"><div class="tag">AI 추천 ${i + 1}순위 · 맞는 정도 ${esc(p.fit)}</div><h3>${esc(o.name)}</h3><div class="meta">${esc(p.title || o.oneLine)}</div>${badges(o)}
+          ${S.weather === 'rain' && !o.rainOk ? `<p class="why warnline"><b>비 오는 날은 추천하지 않아요</b> ${esc(o.rainNote)}</p>` : ''}<p class="why"><b>왜 추천했나요?</b> ${esc(p.reason)}</p><p class="why"><b>코스 설명</b> ${esc(p.course)}</p>${p.tip ? `<p class="why"><b>꿀팁</b> ${esc(p.tip)}</p>` : ''}${i === 0 ? `<button type="button" class="btn main" data-today="${o.id}">오늘 갈 곳으로 정하기</button>` : ''}
           <button type="button" class="btn ghost" data-go="#/place/${o.id}">자세히 보기</button></div>`; };
       // AI 추천 자리: 연결 안 함 / 받기 / 기다리는 중 / 실패(규칙 추천으로 대신) / 완료
       const key = JSON.stringify([A, S.weather]), ai = S.ai && S.ai.key === key ? S.ai : null, showAi = ai && ai.status === 'done' && S.aiView !== false;
@@ -864,7 +864,7 @@
     return {
       version: 1, weather: S.weather,
       preferences: { who: { code: A[1], label: lab(1)[1] }, walk: { code: A[2], label: lab(2)[1] }, time: { code: A[3], label: lab(3)[1] }, scene: { code: A[4], label: lab(4)[1] } },
-      oreums: DATA.oreums.map(o => ({ id: o.id, name: o.name, location: o.location, area: o.area, heightAboveSeaM: o.heightAboveSeaM, roundTripMinutes: o.roundTripMinutes, walkTime: o.walkTime, difficulty: o.difficulty, companions: o.companions, tags: o.tags, rainOk: o.rainOk, rainNote: o.rainNote, oneLine: o.oneLine, bestSeason: o.bestSeason, factsUnverified: !!o.factsUnverified }))
+      oreums: DATA.oreums.map(o => ({ id: o.id, name: o.name, location: o.location, area: o.area, heightAboveSeaM: o.heightAboveSeaM, roundTripMinutes: o.roundTripMinutes, walkTime: o.walkTime, difficulty: o.difficulty, companions: o.companions, tags: o.tags, rainOk: o.rainOk, rainNote: o.rainNote, oneLine: o.oneLine, bestSeason: o.bestSeason, factsUnverified: !!o.factsUnverified, verify: o.verify || [] }))
     };
   }
   // AI가 보낸 답을 믿기 전에 검사한다. 어긋나면 오류를 던지고, 앱은 규칙 추천으로 대신한다.
@@ -876,7 +876,7 @@
       if (!id || !byId(id)) throw new Error('목록에 없는 오름이 들어 있어요');
       if (seen[id]) throw new Error('같은 오름이 두 번 들어 있어요'); seen[id] = 1;
       if (!p.reason || typeof p.reason !== 'string' || !p.reason.trim()) throw new Error('추천 이유가 비어 있어요');
-      return { id, fit: ['높음', '보통', '낮음'].indexOf(p.fit) >= 0 ? p.fit : '보통', reason: p.reason.trim().slice(0, 160), course: typeof p.course === 'string' ? p.course.trim().slice(0, 240) : '' };
+      return { id, fit: ['높음', '보통', '낮음'].indexOf(p.fit) >= 0 ? p.fit : '보통', title: typeof p.title === 'string' ? p.title.trim().slice(0, 60) : '', tip: typeof p.tip === 'string' ? p.tip.trim().slice(0, 100) : '', reason: p.reason.trim().slice(0, 160), course: typeof p.course === 'string' ? p.course.trim().slice(0, 240) : '' };
     });
     return { summary: typeof d.summary === 'string' ? d.summary.trim().slice(0, 160) : '', picks };
   }
