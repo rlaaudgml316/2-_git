@@ -37,3 +37,17 @@ test-server/queue/
 
 # --- 가입자(아이디·비밀번호 해시)와 달린 기록 파일: 개인 정보라 올리지 않음 ---
 test-server/private/
+
+# --- 안드로이드 앱: 서명 키 파일과 비밀번호는 절대 올리지 않음 ---
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+*.apk
+*.aab
