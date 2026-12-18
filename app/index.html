@@ -16,7 +16,7 @@ body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;colo
 .top h1{margin:0;font-size:17px;flex:1}.top small{display:block;font-weight:400;font-size:11.5px;opacity:.92}
 .back{background:#ffffff26;border:0;color:#fff;border-radius:12px;width:34px;height:34px;font-size:18px;cursor:pointer}
 main{flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:11px}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:5px 0 8px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-top:1px solid var(--line);padding:5px 0 8px}
 .tabs a{text-align:center;font-size:11.5px;color:var(--sub);padding:3px 0;cursor:pointer}
 .tabs a span{display:block;font-size:20px;line-height:1.2}.tabs a.on{color:var(--sea-d);font-weight:800}
 .ask{font-size:23px;font-weight:800;line-height:1.3;margin:4px 0 0}
@@ -209,6 +209,8 @@ main{padding:10px 16px 20px;gap:13px}
 .chatsend{background:var(--deep);color:#fff}.chatsend:disabled{background:#cfc4ae}
 .chatfab:focus-visible,.chatx:focus-visible,.chatsend:focus-visible{outline-color:var(--deep)}
 .scene{position:relative;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);flex:none}.scene svg{width:100%;height:100%;display:block}
+.rwitem{display:flex;gap:12px;align-items:center}.rwi{font-size:30px;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#fff3cf,#f4f6b8);display:grid;place-items:center;flex:none}
+.tabs a{font-size:10.5px}
 .scap{position:absolute;left:12px;top:12px;background:#fffdf8d9;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 .snote{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:#0006;border-radius:8px;padding:2px 8px}
 </style>
@@ -535,7 +537,7 @@ function pick(){const rain=S.rain||S.weather==='비';
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
  app.innerHTML=`<div class="top">${opt.back?`<button class="back" onclick="goBack()" aria-label="뒤로">←</button>`:''}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1></div><main>${body}</main>`+
- (opt.notab?'':`<nav class="tabs">${[['#/main','🏝️','제주'],['#/','🏃','코스'],['#/gear','👟','장비'],['#/map','🗺️','편의'],['#/done','🏅','완주']].map(([h,i,n])=>`<a role="button" tabindex="0" onclick="tabGo('${h}')" class="${tab===h?'on':''}"><span>${i}</span>${n}</a>`).join('')}</nav>`);
+ (opt.notab?'':`<nav class="tabs">${[['#/main','🏝️','제주'],['#/','🏃','코스'],['#/gear','👟','장비'],['#/map','🗺️','편의'],['#/done','🏅','완주'],['#/rewards','🎁','보상']].map(([h,i,n])=>`<a role="button" tabindex="0" onclick="tabGo('${h}')" class="${tab===h?'on':''}"><span>${i}</span>${n}</a>`).join('')}</nav>`);
  app.querySelector('main').scrollTop=0}
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setWhere=v=>{S.where=v;route()};
@@ -656,7 +658,7 @@ function saveNote(r){return S.mode!=='user'?'로그인 없이 쓰는 중이라 �
  r.saveErr?esc(r.saveErr)+' <button class="link" onclick="saveRemote(S.log[0])">다시 저장</button>':r.rid?'내 기록에 저장했어요. 사진은 저장되지 않아요.':'내 기록에 저장하는 중이에요…'}
 function setSaveNote(){const el=$('#savest');if(el&&S.log[0])el.innerHTML=saveNote(S.log[0])}
 async function saveRemote(rec){rec.saveErr='';setSaveNote();
- try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
+ try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;if(rec.reward){RW[rec.rid]=rec.reward;try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
  catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}rec.saveErr=(e.msg||'저장하지 못했어요.')}
  setSaveNote()}
 let MT=0;function memoPush(r){clearTimeout(MT);MT=setTimeout(async()=>{if(!r.rid)return;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{memo:r.memo||''}})}catch(e){}},700)}
@@ -666,6 +668,7 @@ function drawRecs(){if(CUR!=='#/records')return;const b=$('#reclist');if(!b)retu
 function drawRec(r){const b=$('#recbox');if(!b)return;
  b.innerHTML=`<div class="bigno">${r.full?'🏅':'🌿'}</div><div class="card sel"><b>${esc(r.name)}</b><span class="meta">${esc(r.area)} · ${r.full?'끝까지 달렸어요':'여기까지 달렸어요'}</span></div>
   <div class="gst"><div class="gs"><b>${durTxt(r.sec)}</b><small>걸린 시간</small></div><div class="gs"><b>${r.full?'완주':'중간'}</b><small>결과</small></div><div class="gs"><b>${dsTxt(r.date)}</b><small>날짜</small></div></div>
+  ${rwBox(r,r.rid)}
   <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" oninput="memoSaveRid('${r.rid}',this.value)">${esc(r.memo||'')}</textarea>
   <div class="note">${dtTxt(r.date)}에 저장된 기록이에요.</div>
   <button class="btn o" onclick="goBack()">목록으로</button><button class="btn danger" onclick="delAsk('${r.rid}')">이 기록 지우기</button>`}
@@ -825,6 +828,17 @@ const R={
   `<div class="spacer"></div><button class="btn" onclick="go(S.from==='run'?'#/run':'#/course/'+S.sel)">보던 코스로 돌아가기</button>
    <button class="btn o" onclick="go('#/results')">${rain?'비를 피할 수 있는 길로 다시 골라 줘요':'다른 코스 보기'}</button>
    <div class="note">장소 이름·운영 시간·요금·거리는 모두 시제품용 가상 정보예요. 실제 가게가 아니에요.</div>`,{back:1,tab:'#/map'})},
+ /* ===== 보상함: 받은 보상 모아 보기 ===== */
+ rewards(){const got=S.log.filter(r=>rwGet(r)&&RWD[rwGet(r)]),wait=S.log.filter((r,i)=>!rwGet(r)&&(S.mode==='user'?r.rid:i===0));
+  const cnt=k=>got.filter(r=>rwGet(r)===k).length,coupons=got.filter(r=>rwGet(r)!=='badge').length,badges=cnt('badge');
+  const item=r=>{const d=RWD[rwGet(r)];return `<div class="card rwitem" ${r.rid?`onclick="go('#/rec/${r.rid}')"`:''}><span class="rwi">${d[0]}</span><div><b>${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">${esc(r.name)} · ${TIERS[rwTier(r)].n.replace(' 보상','')} · ${dsTxt(r.date)}</span></div></div>`};
+  const pend=r=>`<div class="card" onclick="go('${r.rid?'#/rec/'+r.rid:'#/done'}')"><b>🎁 ${esc(r.name)}</b><span class="meta">${TIERS[rwTier(r)].n} · 아직 고르지 않았어요 · 눌러서 고르기</span></div>`;
+  shell('보상함','내가 받은 보상',
+  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>기념 배지</small></div></div>`:say('아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!','hi')}
+   ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
+   ${got.length?`<div class="lab">받은 보상</div>${got.map(item).join('')}`:''}
+   <div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
+   <div class="note">보상은 시제품용 가상 쿠폰이에요. 실제 가게에서 쓸 수 없고, 고른 보상은 이 기기에만 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
@@ -833,6 +847,7 @@ const R={
   shell('오늘의 기록','내 완주',
   `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
+   ${rwBox(last,last.rid||'last')}
    ${stamps}
    <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
    ${last.photo?`<img class="photo" src="${last.photo}" alt="오늘의 사진">`:''}
@@ -841,6 +856,17 @@ const R={
    ${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:''}
    <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});askRecap(last)}
 };
+/* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 이 기기에만 저장) ===== */
+const RWD={badge:['🏅','기념 배지','조랑이 기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 가상'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 가상'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 가상'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 가상'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 가상']};
+const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge']}];
+const rwTier=r=>{if(!r.full)return 0;const c=C(r.id);return c&&c.min&&r.sec<=c.min*60?2:1};
+let RW={};try{RW=JSON.parse(localStorage.getItem('runjeju_rw')||'{}')}catch(e){}
+const rwGet=r=>r.reward||(r.rid&&RW[r.rid])||'';
+function rwBox(r,key){const t=TIERS[rwTier(r)],got=rwGet(r);
+ if(got&&RWD[got]){const d=RWD[got];return `<div class="lab">🎁 ${t.n}</div><div class="card sel rwdone"><b>${d[0]} ${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">받았어요 · 시제품이라 실제로 쓸 수 있는 쿠폰은 아니에요</span></div>`}
+ return `<div class="lab">🎁 ${t.n} · 하나를 골라 주세요</div><div class="meta" style="margin:-2px 0 2px;color:var(--sub);font-size:12.5px">${t.d}</div><div class="kopts one">${t.o.map(id=>{const d=RWD[id];return `<button class="kopt" onclick="pickRw('${key}','${id}')"><span class="e">${d[0]}</span><span>${d[1]}<small>${d[2]}</small></span></button>`}).join('')}</div><div class="note">보상은 시제품용 가상 쿠폰이에요. 고르면 바꿀 수 없어요.</div>`}
+window.pickRw=(key,id)=>{const r=key==='last'?S.log[0]:S.log.find(x=>x.rid===key);if(!r||rwGet(r)||!TIERS[rwTier(r)].o.includes(id))return;r.reward=id;
+ if(r.rid){RW[r.rid]=id;try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}route()};
 /* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const DONE_FULL='오늘도 제주를 달렸어요. 수고했어요!',DONE_PART='오늘은 여기까지! 달린 만큼이 멋진 기록이에요.';
@@ -877,7 +903,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
 if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
