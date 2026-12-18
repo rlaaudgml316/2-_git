@@ -3,9 +3,10 @@
 # - POST /api/ai          : puts the request into test-server/queue/req-<id>.json and answers {"type":"pending","poll":...}
 # - GET  /api/ai/result   : returns test-server/queue/res-<id>.json when the sub-agent has written it
 # - GET  /api/ai/status   : is the sub-agent waiting? how many requests are queued?
+# - feature "chat" (러닝 도우미): the server attaches test-server/data/courses.json as materials before queueing
 # Run:  powershell -NoProfile -ExecutionPolicy Bypass -File test-server\server.ps1
 # See docs/AI테스트서버.md
-param([string]$Root = '', [int]$Port = 8765)
+param([string]$Root = '', [int]$Port = 8770)
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $Root = [IO.Path]::GetFullPath($Root).TrimEnd('\')
 $Queue = Join-Path $Root 'test-server\queue'
@@ -41,7 +42,12 @@ while ($l.IsListening) {
       if ($req.ContentLength64 -gt 65536) { Send-Json $ctx 413 '{"type":"none"}'; continue }
       $sr = New-Object IO.StreamReader($req.InputStream, $utf8); $body = $sr.ReadToEnd(); $sr.Close()
       try { $obj = $body | ConvertFrom-Json } catch { Send-Json $ctx 400 '{"type":"none"}'; continue }
-      if ($obj.feature -notin @('cheer', 'recap')) { Send-Json $ctx 400 '{"type":"none"}'; continue }
+      if ($obj.feature -notin @('cheer', 'recap', 'chat')) { Send-Json $ctx 400 '{"type":"none"}'; continue }
+      if ($obj.feature -eq 'chat') {
+        # 러닝 도우미: 답에 쓸 정보는 앱이 보낸 것이 아니라 이 서버에 저장된 파일(test-server/data/courses.json)만 붙인다
+        if (($body -notmatch '"question"\s*:\s*"[^"]') -or ($body -match '"materials"')) { Send-Json $ctx 400 '{"type":"none"}'; continue }
+        $body = $body.TrimEnd().TrimEnd('}') + ',"materials":' + [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'data\courses.json'), $utf8) + '}'
+      }
       $n++; $id = (Get-Date -Format 'HHmmss') + '-' + $n
       [IO.File]::WriteAllText((Join-Path $Queue "req-$id.json"), $body, $utf8)
       Write-Host "[$(Get-Date -Format T)] queued  $id ($($obj.feature))"
@@ -78,7 +84,7 @@ while ($l.IsListening) {
       } else { Send-Bytes $ctx 404 'text/plain' ($utf8.GetBytes('not found')) }
     }
   } catch {
-    Write-Host "error: $($_.Exception.Message)"
+    Write-Host "error: $($_.Exception.Message) @ line $($_.InvocationInfo.ScriptLineNumber): $($_.InvocationInfo.Line.Trim())"
     try { $ctx.Response.StatusCode = 500; $ctx.Response.Close() } catch {}
   }
 }

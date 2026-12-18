@@ -34,9 +34,9 @@ window.RUNJEJU_AI = {
   showSourceLabel: true
 };
 
-// 내 컴퓨터의 AI 테스트 서버(test-server/server.ps1, 포트 8765)로 열었을 때만 자동으로 테스트 연결합니다.
+// 내 컴퓨터의 AI 테스트 서버(test-server/server.ps1, 포트 8770)로 열었을 때만 자동으로 테스트 연결합니다.
 // 다른 주소(파일로 열기, GitHub 링크)에서는 위의 mode 값이 그대로 쓰입니다. → docs/AI테스트서버.md
-if (location.hostname === 'localhost' && location.port === '8765') {
+if (location.hostname === 'localhost' && location.port === '8770') {
   Object.assign(window.RUNJEJU_AI, {
     mode: 'server',
     endpoint: '/api/ai',

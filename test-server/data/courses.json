@@ -1,0 +1,25 @@
+{
+ "note": "RUN JEJU 시제품용 가상 정보입니다. 실제 코스·시간·난이도가 아닙니다.",
+ "fields": {
+  "distance_km": "거리(km)",
+  "expected_min": "걸리는 시간(분)",
+  "level": "난이도(쉬움 / 보통 / 조금 힘들어요)",
+  "scenery": "분위기·풍경 종류(해안도로 / 오름 / 숲길)",
+  "surface": "바닥",
+  "uphill": "오르막",
+  "description": "설명"
+ },
+ "courses": [
+  {"id": "c1", "name": "이호테우~용두암 해안도로", "area": "제주시", "scenery": "해안도로", "distance_km": 5, "expected_min": 40, "level": "쉬움", "surface": "포장 평지, 인도 있음", "uphill": "오르막 거의 없음", "description": "바다와 말 등대를 보며 달리는 평평한 해안길. 처음 달려도 부담이 적습니다."},
+  {"id": "c2", "name": "용담 해안도로 왕복", "area": "제주시", "scenery": "해안도로", "distance_km": 3, "expected_min": 30, "level": "쉬움", "surface": "포장 평지", "uphill": "오르막 없음", "description": "공항에서 가까워 도착 직후 짧게 달리기 좋은 코스입니다."},
+  {"id": "c3", "name": "도두봉 한 바퀴", "area": "제주시", "scenery": "오름", "distance_km": 2, "expected_min": 30, "level": "쉬움", "surface": "포장·계단 섞임", "uphill": "짧은 오르막 1곳", "description": "낮은 봉우리 둘레를 걷고 뛰는 가벼운 오름 코스."},
+  {"id": "c4", "name": "절물 숲길 순환", "area": "제주시", "scenery": "숲길", "distance_km": 3, "expected_min": 35, "level": "쉬움", "surface": "흙길·데크", "uphill": "완만한 오르내림", "description": "나무 그늘이 많아 햇볕이 강한 날에 좋은 숲길."},
+  {"id": "c5", "name": "애월 한담 해안길", "area": "애월", "scenery": "해안도로", "distance_km": 5, "expected_min": 45, "level": "보통", "surface": "포장·돌길 섞임", "uphill": "작은 오르내림 여러 번", "description": "해안 절벽과 카페 거리를 지나는 풍경 좋은 코스. 일부 구간은 노면이 울퉁불퉁합니다."},
+  {"id": "c6", "name": "새별오름 오르기", "area": "애월", "scenery": "오름", "distance_km": 3, "expected_min": 60, "level": "조금 힘들어요", "surface": "흙길·계단", "uphill": "정상까지 긴 오르막", "description": "정상에서 사방이 트이는 대신 오르막이 깁니다. 달리기보다 오르기에 가깝습니다."},
+  {"id": "c7", "name": "함덕 해변~서우봉 능선", "area": "함덕·조천", "scenery": "해안도로", "distance_km": 5, "expected_min": 50, "level": "보통", "surface": "포장·흙길 섞임", "uphill": "능선 구간 오르막 1곳", "description": "에메랄드빛 해변에서 시작해 능선까지 오르는 코스."},
+  {"id": "c8", "name": "사려니숲길 편도", "area": "함덕·조천", "scenery": "숲길", "distance_km": 10, "expected_min": 80, "level": "보통", "surface": "흙길, 비 오면 질척", "uphill": "완만한 평지", "description": "삼나무 숲을 길게 달리는 코스. 중간에 화장실이 적어 미리 준비가 필요합니다."},
+  {"id": "c9", "name": "새연교~외돌개 산책로", "area": "서귀포", "scenery": "해안도로", "distance_km": 5, "expected_min": 50, "level": "보통", "surface": "포장·데크, 계단 일부", "uphill": "계단과 오르막 몇 곳", "description": "다리와 절벽 해안을 따라 달리는 서귀포의 대표 코스."},
+  {"id": "c10", "name": "치유의 숲 숲길", "area": "서귀포", "scenery": "숲길", "distance_km": 3, "expected_min": 40, "level": "보통", "surface": "흙길·데크", "uphill": "완만한 오르막", "description": "편백 숲 속을 달리는 조용한 코스."},
+  {"id": "c11", "name": "서귀포 칠십리 해안 달리기", "area": "서귀포", "scenery": "해안도로", "distance_km": 10, "expected_min": 90, "level": "조금 힘들어요", "surface": "포장·돌길·계단", "uphill": "오르내림이 많음", "description": "긴 해안 코스로, 체력과 물 준비가 필요합니다."}
+ ]
+}

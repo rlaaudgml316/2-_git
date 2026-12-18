@@ -64,6 +64,16 @@
     };
   }
 
+  // ③ 러닝 도우미(챗봇): 질문과 지난 대화만 보냄. 답에 쓸 정보(코스)는 앱이 아니라 서버에 저장된 것을 서버가 붙임
+  function buildChatRequest(ctx) {
+    return {
+      feature: 'chat', version: 1,
+      input: { question: String(ctx.question || '').slice(0, 200) },
+      history: (ctx.history || []).slice(-6).map(m => ({ role: m.role, text: String(m.text).slice(0, 200) })),
+      want: { max_chars: 200 }
+    };
+  }
+
   // ---------- 보내기 ----------
   async function send(req) {
     const c = cfg();
@@ -113,6 +123,12 @@
     return { summary, memo_drafts };
   }
 
+  function checkChat(res) {
+    if (!res || res.type !== 'chat' || typeof res.answer !== 'string') return null;
+    const a = res.answer.replace(/\s+/g, ' ').trim();
+    return a && a.length <= 300 ? { answer: a } : null;
+  }
+
   // ---------- 화면 확인용 가짜 답 (mode: 'mock') ----------
   // 실제 AI가 아니라 재료를 끼워 넣은 틀 문장입니다. 자리와 흐름을 확인하는 용도로만 씁니다.
   function mock(req) {
@@ -129,6 +145,7 @@
       return { type: 'recap', summary: sum,
                memo_drafts: req.input.memo ? [] : [m.course.area + ' 길을 ' + m.ran_text + ' 달렸다.', '다음엔 다른 코스도 달려 보고 싶다.'] };
     }
+    if (req.feature === 'chat') return { type: 'chat', answer: '화면 확인용 답이에요. 실제 답은 테스트 서버에 연결했을 때 나와요.' };
     return { type: 'none' };
   }
 
@@ -137,6 +154,7 @@
     isMock: () => cfg().mode === 'mock',
     cheer: async ctx => checkCheer(await send(buildCheerRequest(ctx))),
     recap: async ctx => checkRecap(await send(buildRecapRequest(ctx))),
-    buildCheerRequest, buildRecapRequest   // 요청 모양을 확인할 때 씀
+    chat: async ctx => checkChat(await send(buildChatRequest(ctx))),
+    buildCheerRequest, buildRecapRequest, buildChatRequest   // 요청 모양을 확인할 때 씀
   };
 })();

@@ -9,13 +9,14 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--deep);background:#dbe9e6;display:flex;align-items:center;justify-content:center}
-#app{width:100%;height:100%;max-width:420px;max-height:880px;background:var(--foam);display:flex;flex-direction:column;overflow:hidden;position:relative}
-@media (min-width:480px) and (min-height:700px){#app{height:min(860px,96vh);border:8px solid var(--deep);border-radius:38px;box-shadow:0 18px 50px #123a3855}}
+#frame{width:100%;height:100%;max-width:420px;max-height:880px;background:var(--foam);position:relative;overflow:hidden}
+#app{width:100%;height:100%;background:var(--foam);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:480px) and (min-height:700px){#frame{height:min(860px,96vh);border:8px solid var(--deep);border-radius:38px;box-shadow:0 18px 50px #123a3855}}
 .top{background:var(--sea);color:#fff;padding:12px 16px 10px;flex:none;display:flex;align-items:center;gap:10px}
 .top h1{margin:0;font-size:17px;flex:1}.top small{display:block;font-weight:400;font-size:11.5px;opacity:.92}
 .back{background:#ffffff26;border:0;color:#fff;border-radius:12px;width:34px;height:34px;font-size:18px;cursor:pointer}
 main{flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:11px}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:5px 0 8px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:5px 0 8px}
 .tabs a{text-align:center;font-size:11.5px;color:var(--sub);padding:3px 0;cursor:pointer}
 .tabs a span{display:block;font-size:20px;line-height:1.2}.tabs a.on{color:var(--sea-d);font-weight:800}
 .ask{font-size:23px;font-weight:800;line-height:1.3;margin:4px 0 0}
@@ -109,10 +110,52 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .gear.on{border-color:var(--sea);background:#eaf6f3}.gear .gi{font-size:24px}.gear b{font-size:13.5px}.gear small{color:var(--sub);font-size:11px;line-height:1.3}.gear em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea-d);margin-top:2px}
 .gear.on::after{content:"✓";position:absolute;right:8px;top:6px;color:#fff;background:var(--sea);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px}
 .rec{position:absolute;left:8px;top:-8px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--tan);color:var(--deep);border-radius:999px;padding:1px 8px}
+/* ===== 메인 화면: 제주 전도(2D)와 코스 안내 ===== */
+.jmap{width:100%;display:block;border-radius:18px;border:1.5px solid var(--line);background:#d4ebf3;touch-action:manipulation}
+.jpin{cursor:pointer;outline:none}.jpin .em{font-size:11px;text-anchor:middle;pointer-events:none}
+.jpin .ring{display:none;fill:none;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.jpin.on .ring{display:block;animation:ringp 1.3s ease-out infinite}.jpin.on .dot{stroke:#fff;stroke-width:3}.jpin:focus-visible .dot{stroke:#123a38;stroke-width:3}
+@keyframes ringp{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.9)}}
+.jleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--sub);align-items:center}.jleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.guide{background:#fff;border:2px solid var(--sea);border-radius:18px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;animation:chatin .18s ease-out}
+.guide h2{margin:0;font-size:17px}.guide .where{font-size:12px;color:var(--sub)}
+.gst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gs{background:#eef8f6;border-radius:12px;padding:8px 4px;text-align:center}.gs b{display:block;font-size:15px;color:var(--sea-d)}.gs small{font-size:11px;color:var(--sub)}
+.guide p{margin:0;font-size:13.5px;line-height:1.5}
+/* ===== 러닝 도우미(챗봇): 모든 화면 위에 떠 있는 대화 버튼과 대화창 ===== */
+[hidden]{display:none!important}
+.chatfab{position:absolute;right:14px;bottom:80px;width:56px;height:56px;border-radius:50%;border:0;background:var(--tan);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:30;box-shadow:0 6px 16px #123a3866;display:grid;place-items:center;transition:transform .15s}
+.chatfab:hover{transform:scale(1.06)}.chatfab:focus-visible,.chatx:focus-visible,.chatsend:focus-visible{outline:3px solid #123a38;outline-offset:2px}
+.chatbox{position:absolute;right:12px;bottom:146px;width:min(340px,calc(100% - 24px));height:min(450px,calc(100% - 230px));background:#fff;border-radius:18px;box-shadow:0 12px 34px #123a3866;display:flex;flex-direction:column;overflow:hidden;z-index:29;animation:chatin .18s ease-out}
+@keyframes chatin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chathd{flex:none;background:var(--sea);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}
+.chathd b{flex:1;font-size:15px}.chathd small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.chatx{background:#ffffff26;border:0;color:#fff;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+.chatlog{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:9px;background:var(--foam)}
+.cm{display:flex;gap:7px;align-items:flex-end;max-width:100%}.cm.me{justify-content:flex-end}
+.cav{width:30px;height:30px;border-radius:50%;background:#fde9d2;border:2px solid var(--tan);object-fit:cover;flex:none}
+.cb{max-width:78%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.cm.bot .cb{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.cm.me .cb{background:var(--sea);color:#fff;border-bottom-right-radius:4px}
+.cm.think .cb{color:var(--sub);font-style:italic}.cm.think .cb::after{content:"";display:inline-block;width:10px;height:10px;margin-left:6px;border:2px solid var(--line);border-top-color:var(--sea);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px}
+.chatform{flex:none;display:flex;gap:7px;padding:9px;border-top:1px solid var(--line);background:#fff}
+.chatform input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:9px 13px;font:inherit;font-size:14px;color:var(--deep);background:#fff}
+.chatform input:focus{outline:none;border-color:var(--sea)}
+.chatsend{flex:none;border:0;border-radius:999px;background:var(--sea);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 15px;cursor:pointer}.chatsend:disabled{background:#9dbfba;cursor:default}
+@media (max-width:480px){.chatbox{left:8px;right:8px;top:8px;bottom:8px;width:auto;height:auto;z-index:40;border-radius:16px}#chat.open .chatfab{display:none}}
 </style>
 </head>
 <body>
+<div id="frame">
 <div id="app"></div>
+<div id="chat">
+ <section id="chatbox" class="chatbox" hidden aria-label="러닝 도우미 대화창">
+  <div class="chathd"><b>🏃 러닝 도우미<small>저장된 코스 정보로만 답해요</small></b><button type="button" id="chatx" class="chatx" aria-label="대화창 닫기">✕</button></div>
+  <div id="chatlog" class="chatlog" role="log" aria-live="polite"></div>
+  <form id="chatform" class="chatform"><input id="chatin" maxlength="200" placeholder="궁금한 것을 물어보세요" autocomplete="off" aria-label="질문 입력"><button type="submit" id="chatsend" class="chatsend">보내기</button></form>
+ </section>
+ <button type="button" id="chatfab" class="chatfab" aria-label="러닝 도우미 열기" aria-expanded="false">💬</button>
+</div>
+</div>
 <!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
 <script>(function(){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)})()</script>
 <script src="ai.js"></script>
@@ -386,8 +429,8 @@ const S={km:5,sc:'해안도로',where:'현재 위치',sel:'c1',rain:false,gear:n
 try{const l=JSON.parse(localStorage.getItem('runjeju_app_log')||'[]');if(Array.isArray(l))S.log=l}catch(e){}
 function saveLog(){try{localStorage.setItem('runjeju_app_log',JSON.stringify(S.log.map(r=>{const c=Object.assign({},r);delete c.photo;delete c.aiBusy;return c})))}catch(e){}}
 const $=s=>document.querySelector(s), app=$('#app');
-let CUR='#/',STACK=[],TI=0;
-window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
+let CUR='#/main',STACK=[],TI=0;
+window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/main';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
 
 /* ===== ① 조랑이 표정·인사말 ===== */
 const BADGE={hi:'👋',run:'💨',rain:'☔',rest:'💧',done:'🎉',sun:'🕶️'};
@@ -408,7 +451,7 @@ function pick(){const rain=S.rain||S.weather==='비';
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
  app.innerHTML=`<div class="top">${opt.back?`<button class="back" onclick="goBack()" aria-label="뒤로">←</button>`:''}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1></div><main>${body}</main>`+
- (opt.notab?'':`<nav class="tabs">${[['#/','🏃','코스'],['#/gear','👟','장비'],['#/map','🗺️','편의'],['#/done','🏅','완주']].map(([h,i,n])=>`<a role="button" tabindex="0" onclick="tabGo('${h}')" class="${tab===h?'on':''}"><span>${i}</span>${n}</a>`).join('')}</nav>`);
+ (opt.notab?'':`<nav class="tabs">${[['#/main','🏝️','제주'],['#/','🏃','코스'],['#/gear','👟','장비'],['#/map','🗺️','편의'],['#/done','🏅','완주']].map(([h,i,n])=>`<a role="button" tabindex="0" onclick="tabGo('${h}')" class="${tab===h?'on':''}"><span>${i}</span>${n}</a>`).join('')}</nav>`);
  app.querySelector('main').scrollTop=0}
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setWhere=v=>{S.where=v;route()};
@@ -475,7 +518,27 @@ function kitSay(plan){const k=S.kit,need=plan.filter(o=>o.lvl!=='opt');
  if(k.have.includes('shoes'))return '러닝화는 챙겨 오셨네요. 나머지는 제가 준비할게요!';
  return HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(', ')+' 챙겨 오셨네요. 빠진 것만 채울게요!'}
 
+/* 제주 전도(2D) 윤곽과 코스 위치: 시제품용 도식이라 실제 지도와 다릅니다 */
+const JMAP_PTS=[[26,106],[44,84],[80,66],[125,52],[172,46],[222,49],[268,47],[312,56],[336,82],[340,108],[322,136],[282,154],[236,167],[190,171],[142,169],[96,159],[56,141],[32,122]];
+const JMAP_PATH=(p=>{const n=p.length;let d='M'+p[0][0]+' '+p[0][1];for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1]}return d+'Z'})(JMAP_PTS);
+const JMAP_POS={c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
+window.mainPick=id=>keep(()=>{S.mp=S.mp===id?'':id;route()});
 const R={
+ main(){const sel=S.mp?C(S.mp):null,col=c=>c.lv===0?'#0f8b7d':c.lv===1?'#f28c28':'#b5412f',ico={'해안도로':'🌊','오름':'⛰️','숲길':'🌲'};
+  const pins=COURSES.map(c=>{const p=JMAP_POS[c.id],on=c.id===S.mp;
+   return `<g class="jpin ${on?'on':''}" role="button" tabindex="0" aria-label="${c.name}, ${c.km}킬로미터" onclick="mainPick('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mainPick('${c.id}')}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="12" stroke="${col(c)}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${on?13:11}" fill="${col(c)}"/><text class="em" x="${p[0]}" y="${p[1]+4}">${ico[c.sc]||'🏃'}</text><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="transparent"/></g>`}).join('');
+  const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 코스 표시를 누르면 안내가 나와요"><rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>${pins}</svg>`;
+  const lv=['쉬움','보통','조금 힘들어요'].map((n,i)=>`<span><i style="background:${['#0f8b7d','#f28c28','#b5412f'][i]}"></i>${n}</span>`).join('');
+  const card=sel?`<div class="guide" id="guide"><div><h2>${sel.name}</h2><div class="where">${sel.area} · ${sel.sc} · ${sel.surface}</div></div>
+    <div class="gst"><div class="gs"><b>${sel.km}km</b><small>거리</small></div><div class="gs"><b>약 ${sel.min}분</b><small>걸리는 시간</small></div><div class="gs"><b>${sel.lvn}</b><small>난이도</small></div></div>
+    <p>${sel.desc}</p><p class="hint" style="margin:0">오르막 · ${sel.up}</p>
+    <button class="btn" onclick="selCourse('${sel.id}')">이 코스 자세히 보기</button>
+    <div class="row"><button class="btn a" onclick="S.sel='${sel.id}';S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button><button class="btn o" onclick="S.sel='${sel.id}';S.from='detail';go('#/map')">근처 쉴 곳</button></div></div>`
+   :say('제주 지도에서 달리고 싶은 길을 눌러 보세요. 코스 안내를 알려 드릴게요!');
+  shell('RUN JEJU','제주 전도에서 달릴 길을 골라 보세요',
+  `${svg}<div class="jleg">${lv}<span>🌊 해안도로</span><span>⛰️ 오름</span><span>🌲 숲길</span></div>${card}
+   <div class="spacer"></div><button class="btn o" onclick="go('#/')">조건으로 코스 골라 볼래요</button>
+   <div class="note">지도의 코스 위치는 시제품용 예시예요. 실제 위치·길과 달라요.</div>`,{tab:'#/main'})},
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
@@ -633,8 +696,39 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/main')R.main();else R.home()}
 route();
+</script>
+<script>
+/* 러닝 도우미(챗봇): 질문하면 답만 한다. 답에 쓰는 정보는 서버에 저장된 코스 정보뿐(docs/러닝도우미.md) */
+(function(){
+ const $c=id=>document.getElementById(id);
+ const CH={open:false,msgs:[],busy:false};
+ const HELLO='안녕하세요, 러닝 도우미예요. 러닝코스나 러닝에 관해 궁금한 것을 물어보세요.';
+ const NOAI='지금은 러닝 도우미가 연결되어 있지 않아요. 테스트 서버에서 열면 답해 드려요.';
+ const FAIL='답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.';
+ function draw(){
+  const m=CH.msgs.map(x=>`<div class="cm ${x.r==='me'?'me':'bot'}">${x.r==='me'?'':'<img class="cav" src="../images/cutout/main-head.png" alt="">'}<div class="cb">${esc(x.t)}</div></div>`).join('');
+  const th=CH.busy?'<div class="cm bot think" role="status"><img class="cav" src="../images/cutout/main-head.png" alt=""><div class="cb">생각하는 중…</div></div>':'';
+  const log=$c('chatlog');log.innerHTML=m+th;log.scrollTop=log.scrollHeight;
+  $c('chatsend').disabled=CH.busy}
+ function setOpen(v){
+  CH.open=v;$c('chatbox').hidden=!v;$c('chat').classList.toggle('open',v);
+  const b=$c('chatfab');b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'러닝 도우미 닫기':'러닝 도우미 열기');b.textContent=v?'✕':'💬';
+  if(v){if(!CH.msgs.length)CH.msgs.push({r:'bot',t:HELLO,g:1});draw();if(matchMedia('(min-width:481px)').matches)$c('chatin').focus()}}
+ $c('chatfab').onclick=()=>setOpen(!CH.open);
+ $c('chatx').onclick=()=>setOpen(false);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CH.open)setOpen(false)});
+ $c('chatform').onsubmit=async e=>{
+  e.preventDefault();const inp=$c('chatin'),q=inp.value.trim();if(!q||CH.busy)return;
+  const hist=CH.msgs.filter(x=>!x.g).map(x=>({role:x.r==='me'?'user':'bot',text:x.t}));
+  CH.msgs.push({r:'me',t:q});inp.value='';CH.busy=true;draw();
+  let a=null;
+  if(window.AI&&AI.enabled())a=await AI.chat({question:q,history:hist});
+  CH.busy=false;
+  CH.msgs.push({r:'bot',t:a?a.answer:(window.AI&&AI.enabled()?FAIL:NOAI)});draw();
+  if(CH.open&&matchMedia('(min-width:481px)').matches)inp.focus()}
+})();
 </script>
 </body>
 </html>

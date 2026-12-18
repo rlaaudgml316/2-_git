@@ -1,13 +1,13 @@
 # 내 컴퓨터에서 AI 테스트하기
 
 > 실제 AI 서버 없이, **Claude Code의 하위 에이전트가 AI 역할**을 맡아 앱의 AI 자리(응원 문구, 기록 회고)를 시험하는 방법입니다.
-> 테스트 주소: **http://localhost:8765/app/index.html** (이 컴퓨터에서만 열림)
+> 테스트 주소: **http://localhost:8770/app/index.html** (이 컴퓨터에서만 열림)
 
 ## 그림
 
 ```
- 브라우저 (localhost:8765/app/index.html)
-   │  config.js: 주소가 localhost:8765 이면 자동으로 mode 'server', endpoint '/api/ai'
+ 브라우저 (localhost:8770/app/index.html)
+   │  config.js: 주소가 localhost:8770 이면 자동으로 mode 'server', endpoint '/api/ai'
    │
    │ ① POST /api/ai  (요청 JSON: feature + input + materials)
    ▼
@@ -32,7 +32,7 @@
 |---|---|
 | `test-server/server.ps1` | 테스트 서버. 앱 파일을 보여 주고, AI 요청을 `queue` 폴더에 넣고, 답 파일이 생기면 돌려줌. `localhost`에서만 열림 |
 | `test-server/queue/` | 요청(`req-…json`)과 답(`res-…json`) 파일. 처리된 것은 `done/`으로 옮김. **GitHub에 올라가지 않음** (`.gitignore`) |
-| `app/config.js` | 주소가 `localhost:8765`일 때만 테스트 연결을 켬. 기다리는 시간 2분 |
+| `app/config.js` | 주소가 `localhost:8770`일 때만 테스트 연결을 켬. 기다리는 시간 2분 |
 | `app/ai.js` | `pending` 답을 받으면 답이 나올 때까지 다시 물어봄 |
 | `app/index.html` | 로딩 표시("…쓰는 중이에요", 메모 초안 자리) |
 | `prompts/system-prompt.md` | 하위 에이전트가 따르는 지시 |
