@@ -152,7 +152,7 @@
   .fab:focus-visible, .chatclose:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
   .fab svg { width: 32px; height: 32px; }
   .phone.notabs .fab { bottom: 16px; } .phone.notabs .chatpanel { bottom: 88px; }
-  .chatpanel { position: absolute; right: 12px; left: 12px; bottom: 144px; z-index: 21; height: min(460px, calc(100% - 230px)); background: #fff; border: 2px solid var(--teal); border-radius: 20px;
+  .chatpanel { position: absolute; right: 12px; left: 12px; bottom: 144px; z-index: 21; height: min(600px, calc(100% - 170px)); background: #fff; border: 2px solid var(--teal); border-radius: 20px;
     box-shadow: 0 10px 30px rgba(10,61,74,.35); display: flex; flex-direction: column; overflow: hidden; }
   .chatpanel[hidden] { display: none; }
   .chathead { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--deep); color: #fff; padding: 8px 8px 8px 16px; flex: none; }
@@ -165,6 +165,16 @@
   .row.bot .bub { background: var(--foam); color: var(--deep); border-top-left-radius: 4px; }
   .row.me .bub { background: var(--teal); color: #fff; border-top-right-radius: 4px; }
   .bub.err { background: #fff; border: 2px solid var(--warn); color: var(--warn); }
+  .bub.course { max-width: 100%; width: 100%; white-space: normal; }
+  .cline { font-size: 15px; font-weight: 700; color: var(--teal); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
+  .csay { margin: 0 0 8px; }
+  .ccard { display: flex; gap: 10px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 8px; color: var(--ink); }
+  .cnum { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .cbody { min-width: 0; } .cbody b { font-size: 18px; color: var(--deep); }
+  .cfacts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; color: var(--mute); }
+  .cbody p { margin: 4px 0 0; font-size: 16px; }
+  .cbtns { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; } .cbtns .btn { width: 100%; margin: 0; min-height: 48px; }
+  .cdone { font-weight: 700; color: var(--teal); }
   .chatform { display: flex; gap: 8px; padding-top: 10px; border-top: 2px solid var(--line); }
   .chatform input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 14px; min-height: 52px; border: 2px solid var(--teal); border-radius: 14px; background: #fff; color: var(--ink); }
   .chatform input:disabled { background: #eef3f4; border-color: var(--line); }
@@ -1018,22 +1028,32 @@
   S.chat = { msgs: [{ r: 'bot', t: GREET }], busy: false };     // 대화는 이 화면을 닫으면 사라지지 않지만, 새로 고치면 처음부터 시작한다.
   const chatReady = () => aiReady();
   const chatUrl = c => c.chatEndpoint || String(c.endpoint || '').replace(/recommend$/, 'chat');
+  // 코스 제안: 조건 한 줄 요약 → 짧은 말 → 오름마다 카드(순서·이름·오르는 시간·난이도·이유 한 줄) → 버튼 두 개
+  function courseHtml(m, live) {
+    const c = m.course, cond = c.conditions || {}, line = [['이동수단', cond.mobility], ['시간', cond.time], ['동행', cond.who]].filter(x => x[1]).map(x => `${x[0]} ${esc(x[1])}`).join(' · ');
+    const cards = c.stops.map((s, i) => { const o = byId(s.id); return `<div class="ccard"><span class="cnum" aria-label="${i + 1}번째">${i + 1}</span><div class="cbody"><b>${esc(o.name)}</b>
+      <div class="cfacts"><span>오르는 시간 ${esc(walk(o))}</span><span>난이도 ${esc(o.difficulty)}</span></div><p>${esc(s.reason)}</p></div></div>`; }).join('');
+    const btns = m.done ? '<div class="cdone">이 코스로 정했어요.</div>' : live ? '<div class="cbtns"><button type="button" class="btn main" data-cpick>이 코스로 정하기</button><button type="button" class="btn ghost" data-cchange>조건 바꾸기</button></div>' : '';
+    return `<div class="row bot"><div class="bub course">${line ? `<div class="cline">${line}</div>` : ''}${m.t ? `<p class="csay">${esc(m.t)}</p>` : ''}${cards}${btns}</div></div>`;
+  }
   function chatRender() {
     const box = document.getElementById('msgs'); if (!box) return;
-    box.innerHTML = S.chat.msgs.map(m => `<div class="row ${m.r}"><div class="bub${m.err ? ' err' : ''}">${m.loading ? '<span class="spin" aria-hidden="true"></span>생각하는 중…' : esc(m.t)}</div></div>`).join('')
+    const lastCourse = S.chat.msgs.map(m => !!m.course).lastIndexOf(true);
+    box.innerHTML = S.chat.msgs.map((m, mi) => m.course ? courseHtml(m, mi === lastCourse && !S.chat.busy) : `<div class="row ${m.r}"><div class="bub${m.err ? ' err' : ''}">${m.loading ? '<span class="spin" aria-hidden="true"></span>생각하는 중…' : esc(m.t)}</div></div>`).join('')
       + (chatReady() ? '' : '<div class="row bot"><div class="bub err">지금은 \'연결 안 함\'이에요. 연결되면 물어볼 수 있어요.</div></div>');
-    box.scrollTop = box.scrollHeight;
-    const b = document.querySelector('#chatform button'); if (b) b.disabled = S.chat.busy || !chatReady();
+    const lastEl = box.lastElementChild, lm = S.chat.msgs[S.chat.msgs.length - 1];
+    box.scrollTop = lm && lm.course && lastEl ? lastEl.offsetTop - box.offsetTop - 4 : box.scrollHeight;   // 코스 카드는 맨 위(조건 요약)부터 보이게
+    const b =document.querySelector('#chatform button'); if (b) b.disabled = S.chat.busy || !chatReady();
     const i = document.getElementById('chatin'); if (i) { i.disabled = !chatReady(); i.placeholder = chatReady() ? '궁금한 오름을 물어보세요' : '지금은 연결 안 함이에요'; }
   }
   async function chatSend(q) {
     if (S.chat.busy || !chatReady()) return;
     const c = aiCfg(), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), c.timeoutMs || 15000);
-    const history = S.chat.msgs.filter(m => !m.loading && !m.err && m.t !== GREET).slice(-6).map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', text: m.t }));
+    const history = S.chat.msgs.filter(m => !m.loading && !m.err && m.t !== GREET).slice(-6).map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', text: m.t + (m.course ? ' [제안한 코스: ' + m.course.stops.map(s => byId(s.id).name).join(' → ') + ']' : '') }));
     S.chat.msgs.push({ r: 'me', t: q }, { r: 'bot', t: '', loading: true }); S.chat.busy = true; chatRender();
     let reply;
     try {
-      const txt = await fetch(c.chatPromptPath || 'prompts/chat-prompt.md', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('고정 지시 파일을 읽지 못했어요'); return r.text(); });
+      const txt = await fetch(c.chatPromptPath || 'prompts/system-prompt.md', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('고정 지시 파일을 읽지 못했어요'); return r.text(); });
       const system = txt.indexOf('\n---') >= 0 ? txt.slice(txt.indexOf('\n---') + 4).trim() : txt.trim();   // 첫 --- 아래만 보낸다
       const res = await fetch(chatUrl(c), { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, c.headers || {}), body: JSON.stringify({ system, message: q, history }), signal: ctl.signal });
       if (!res.ok) throw new Error('서버가 ' + res.status + ' 오류로 답했어요');
@@ -1041,6 +1061,11 @@
       const a = d && typeof d.answer === 'string' ? d.answer.trim() : '';
       if (!a) throw new Error('빈 답이 왔어요');
       reply = { r: 'bot', t: a.slice(0, 400) };
+      // 코스 제안이면 카드로 보여 준다. 목록에 없는 오름이나 중복은 버리고, 하나도 안 남으면 글로만 보여 준다.
+      if (d.type === 'course' && Array.isArray(d.stops)) {
+        const seen = {}, stops = d.stops.filter(s => s && byId(+s.id) && !seen[+s.id] && (seen[+s.id] = 1)).slice(0, 4).map(s => ({ id: +s.id, reason: String(s.reason || '').trim().slice(0, 80) }));
+        if (stops.length) { reply.course = { conditions: d.conditions || {}, stops }; reply.t = reply.t.slice(0, 200); }
+      }
     } catch (e) { reply = { r: 'bot', err: true, t: (e.name === 'AbortError' ? '시간이 너무 오래 걸렸어요' : e.name === 'TypeError' ? '서버에 연결하지 못했어요' : (e.message || '연결하지 못했어요')) + '. 잠시 뒤에 다시 보내 주세요.' }; }
     clearTimeout(timer);
     S.chat.msgs = S.chat.msgs.filter(m => !m.loading); S.chat.msgs.push(reply); S.chat.busy = false;
@@ -1055,6 +1080,17 @@
   document.getElementById('chatfab').addEventListener('click', () => chatToggle(!S.chat.open));
   document.getElementById('chatclose').addEventListener('click', () => chatToggle(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.chat.open) chatToggle(false); });
+  document.getElementById('msgs').addEventListener('click', e => {
+    const m = S.chat.msgs.filter(x => x.course).pop(); if (!m || S.chat.busy) return;
+    if (e.target.closest('[data-cpick]')) {
+      m.done = true; S.today = m.course.stops[0].id; save();
+      S.chat.msgs.push({ r: 'bot', t: '코스를 정했어요. ' + m.course.stops.map((s, i) => `${i + 1}. ${byId(s.id).name}`).join(', ') + '. 첫 곳은 \'오늘 갈 곳\'으로 저장했어요.' });
+      chatRender(); if (/^#\/(home|me)?$/.test(location.hash)) route(true);
+    } else if (e.target.closest('[data-cchange]')) {
+      S.chat.msgs.push({ r: 'bot', t: '어떤 조건을 바꿀까요? 이동수단, 시간, 함께 가는 사람 중에 말해 주세요.' });
+      chatRender(); const i = document.getElementById('chatin'); if (i) i.focus();
+    }
+  });
   document.addEventListener('submit', e => {
     if (e.target.id !== 'chatform') return; e.preventDefault();
     const i = document.getElementById('chatin'), q = i.value.trim(); if (!q || S.chat.busy) return;
