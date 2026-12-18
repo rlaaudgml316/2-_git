@@ -145,10 +145,20 @@
   .empty { background: #fff; border: 2px dashed var(--line); border-radius: 18px; overflow: hidden; margin: 8px 0 12px; }
   .empty svg { display: block; width: 100%; height: auto; }
   .empty p { margin: 0; padding: 10px 14px 0; color: var(--mute); font-size: 17px; } .empty p b { color: var(--deep); } .empty p:last-child { padding-bottom: 14px; }
-  @media (prefers-reduced-motion: reduce) { .loadscene .sun, .dots i, .skel i { animation: none; } }  #view.chatmode { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 12px; }
-  .chathead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .chathead b { font-size: 20px; color: var(--deep); }
-  .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  @media (prefers-reduced-motion: reduce) { .loadscene .sun, .dots i, .skel i { animation: none; } }
+  /* 오른쪽 아래에 떠 있는 오름 도우미 아이콘과 대화 창 */
+  .fab { position: absolute; right: 14px; bottom: 74px; z-index: 20; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--orange); color: #fff; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(10,61,74,.4); display: grid; place-items: center; padding: 0; }
+  .fab:focus-visible, .chatclose:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+  .fab svg { width: 32px; height: 32px; }
+  .phone.notabs .fab { bottom: 16px; } .phone.notabs .chatpanel { bottom: 88px; }
+  .chatpanel { position: absolute; right: 12px; left: 12px; bottom: 144px; z-index: 21; height: min(460px, calc(100% - 230px)); background: #fff; border: 2px solid var(--teal); border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(10,61,74,.35); display: flex; flex-direction: column; overflow: hidden; }
+  .chatpanel[hidden] { display: none; }
+  .chathead { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--deep); color: #fff; padding: 8px 8px 8px 16px; flex: none; }
+  .chathead b { font-size: 18px; }
+  .chatclose { border: 0; background: transparent; color: #fff; font-size: 26px; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer; }
+  .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 12px 12px; background: #f6fafb; }
   .msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 2px; }
   .msgs .row { display: flex; } .msgs .row.me { justify-content: flex-end; }
   .bub { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 17px; line-height: 1.5; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
@@ -170,6 +180,12 @@
     <button type="button" data-go="#/list" data-tab="list">장소</button>
     <button type="button" data-go="#/me" data-tab="me">내 여행</button>
   </nav>
+  <button type="button" class="fab" id="chatfab" aria-label="오름 도우미 열기" aria-expanded="false" aria-controls="chatpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button>
+  <section class="chatpanel" id="chatpanel" role="dialog" aria-label="오름 도우미" hidden>
+    <div class="chathead"><b>오름 도우미</b><button type="button" class="chatclose" id="chatclose" aria-label="대화 창 닫기">×</button></div>
+    <div class="chat"><div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="오름 도우미와의 대화"></div>
+      <form class="chatform" id="chatform" autocomplete="off"><input id="chatin" type="text" maxlength="200" aria-label="오름 도우미에게 보낼 질문"><button type="submit" class="btn main">보내기</button></form></div>
+  </section>
 </div>
 
 <!-- AI 연결 설정(없어도 앱은 규칙 추천으로 동작) -->
@@ -690,7 +706,7 @@
   const view = document.getElementById('view'), tabs = document.getElementById('tabs');
   // today: 오늘 갈 곳으로 정한 오름 id, place: 마지막으로 열어 본 오름 id, sel: 유형 고르기에서 눌러 둔 유형
   const S = { type: null, sel: null, weather: 'rain', family: false, sort: null, place: null, today: null, notice: '', listScroll: 0 };
-  const KEY = 'jejugilzabi-v1', PAGES = ['type', 'home', 'list', 'place', 'park', 'me', 'quiz', 'pick', 'chat'];
+  const KEY = 'jejugilzabi-v1', PAGES = ['type', 'home', 'list', 'place', 'park', 'me', 'quiz', 'pick'];
   S.ans = {};   // 취향 입력 답: {1: '혼자', 2: 'light', 3: 'h1', 4: 'sea'}
   // 취향 질문 4개. 값(v)은 추천 계산에 쓴다.
   const Q = [
@@ -772,7 +788,6 @@
       else hero = noResult();
       return `${S.notice ? `<div class="banner soft">${esc(S.notice)}</div>` : ''}${guide(say, sub)}${hero}
         <button type="button" class="btn ghost" data-go="#/quiz/1">내 취향으로 추천 받기</button>
-        <button type="button" class="btn ghost" data-go="#/chat">오름 도우미에게 물어보기</button>
         ${sw()}
         ${rest.length ? `<h2>다른 후보</h2>${rest.map(o => placeCard(o)).join('')}` : ''}
         <button type="button" class="btn ghost" data-go="#/list">오늘 갈 곳 모두 보기</button>
@@ -928,11 +943,6 @@
         <button type="button" class="btn ghost" data-copy="1">결과 복사하기</button>
         ${copyBox}
         <button type="button" class="btn ghost" data-go="#/quiz/1">취향 바꾸기</button>`;
-    },    // 오름 도우미(챗봇): 질문하면 답만 한다. 오름 정보는 서버에 저장된 oreums.json 에서만 쓰고, 이 화면은 질문과 지시만 보낸다.
-    chat() {
-      return `<div class="chathead"><button type="button" class="link" data-go="#/home">← 홈으로</button><b>오름 도우미</b></div>
-        <div class="chat"><div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="오름 도우미와의 대화"></div>
-          <form class="chatform" id="chatform" autocomplete="off"><input id="chatin" type="text" maxlength="200" placeholder="${chatReady() ? '궁금한 오름을 물어보세요' : '지금은 연결 안 함이에요'}" aria-label="오름 도우미에게 보낼 질문" ${chatReady() ? '' : 'disabled'}><button type="submit" class="btn main" ${chatReady() ? '' : 'disabled'}>보내기</button></form></div>`;
     },
     me() {
       const t = S.today ? byId(S.today) : null;
@@ -1014,6 +1024,7 @@
       + (chatReady() ? '' : '<div class="row bot"><div class="bub err">지금은 \'연결 안 함\'이에요. 연결되면 물어볼 수 있어요.</div></div>');
     box.scrollTop = box.scrollHeight;
     const b = document.querySelector('#chatform button'); if (b) b.disabled = S.chat.busy || !chatReady();
+    const i = document.getElementById('chatin'); if (i) { i.disabled = !chatReady(); i.placeholder = chatReady() ? '궁금한 오름을 물어보세요' : '지금은 연결 안 함이에요'; }
   }
   async function chatSend(q) {
     if (S.chat.busy || !chatReady()) return;
@@ -1033,8 +1044,17 @@
     } catch (e) { reply = { r: 'bot', err: true, t: (e.name === 'AbortError' ? '시간이 너무 오래 걸렸어요' : e.name === 'TypeError' ? '서버에 연결하지 못했어요' : (e.message || '연결하지 못했어요')) + '. 잠시 뒤에 다시 보내 주세요.' }; }
     clearTimeout(timer);
     S.chat.msgs = S.chat.msgs.filter(m => !m.loading); S.chat.msgs.push(reply); S.chat.busy = false;
-    if (location.hash === '#/chat') { chatRender(); const i = document.getElementById('chatin'); if (i) i.focus(); }
+    chatRender(); if (S.chat.open) { const i = document.getElementById('chatin'); if (i) i.focus(); }
   }
+  // 오른쪽 아래 아이콘: 누르면 대화 창이 열리고, 다시 누르거나 × 를 누르면 닫힌다.
+  function chatToggle(open) {
+    S.chat.open = open; const p = document.getElementById('chatpanel'), f = document.getElementById('chatfab');
+    p.hidden = !open; f.setAttribute('aria-expanded', String(open)); f.setAttribute('aria-label', open ? '오름 도우미 닫기' : '오름 도우미 열기');
+    if (open) { chatRender(); const i = document.getElementById('chatin'); if (i && !i.disabled) i.focus(); } else f.focus();
+  }
+  document.getElementById('chatfab').addEventListener('click', () => chatToggle(!S.chat.open));
+  document.getElementById('chatclose').addEventListener('click', () => chatToggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.chat.open) chatToggle(false); });
   document.addEventListener('submit', e => {
     if (e.target.id !== 'chatform') return; e.preventDefault();
     const i = document.getElementById('chatin'), q = i.value.trim(); if (!q || S.chat.busy) return;
@@ -1047,8 +1067,8 @@
     if (PAGES.indexOf(page) < 0) view.innerHTML = lost('없는 화면이에요.', '처음 화면으로 돌아갈게요.', '처음으로', S.type ? '#/home' : '#/type');
     else view.innerHTML = screens[page](arg);
     tabs.hidden = page === 'type';
-    view.classList.toggle('chatmode', page === 'chat'); if (page === 'chat') chatRender();
-    const tabOf = { home: 'home', quiz: 'home', pick: 'home', chat: 'home', list: 'list', place: 'list', park: 'park', me: 'me' }[page];
+    document.getElementById('phone').classList.toggle('notabs', page === 'type');
+    const tabOf = { home: 'home', quiz: 'home', pick: 'home', list: 'list', place: 'list', park: 'park', me: 'me' }[page];
     tabs.querySelectorAll('button').forEach(b => { if (b.dataset.tab === tabOf) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (keep && prevPage === page) view.scrollTop = top;
     else if (page === 'list' && (prevPage === 'place' || prevPage === 'park')) view.scrollTop = S.listScroll || 0;
