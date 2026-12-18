@@ -152,6 +152,65 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .chatform input:focus{outline:none;border-color:var(--sea)}
 .chatsend{flex:none;border:0;border-radius:999px;background:var(--sea);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 15px;cursor:pointer}.chatsend:disabled{background:#9dbfba;cursor:default}
 @media (max-width:480px){.chatbox{left:8px;right:8px;top:8px;bottom:8px;width:auto;height:auto;z-index:40;border-radius:16px}#chat.open .chatfab{display:none}}
+/* ===== 새 디자인 테마: 따뜻한 크림 바탕 + 앰버·라임 포인트 + 둥글고 부드러운 카드 (기능·구조는 그대로, 겉모습만) ===== */
+:root{--sea:#f6a82c;--sea-d:#9a5b00;--tan:#cfe35a;--deep:#2b2a26;--foam:#fff6e8;--line:#f1e3c9;--sub:#8b8171;--card:#fffdf8;--sh:0 6px 18px #c9a46a26;--lime:#e4f08a;--amb:#fde3b0}
+body{background:linear-gradient(160deg,#fbe9cc,#f6dcc0 60%,#f3e6c4);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+#frame,#app{background:linear-gradient(180deg,#fff4e2 0%,#fdecd2 45%,#faf0d6 100%)}
+@media (min-width:480px) and (min-height:700px){#frame{border:8px solid #2b2a26;border-radius:42px;box-shadow:0 24px 60px #8a5a1e40}}
+.top{background:transparent;color:var(--deep);padding:16px 18px 8px}
+.top h1{font-size:20px;font-weight:800;letter-spacing:-.3px}.top small{color:var(--sub);opacity:1}
+.back{background:var(--card);color:var(--deep);box-shadow:var(--sh);border-radius:50%;width:38px;height:38px}
+main{padding:10px 16px 20px;gap:13px}
+.tabs{background:var(--card);border:0;margin:0 14px 12px;border-radius:26px;padding:7px 4px 7px;box-shadow:0 8px 24px #b8873a30}
+.tabs a{color:#a89d89;font-size:11px;padding:2px 0;transition:.15s}.tabs a span{width:38px;height:38px;line-height:38px;margin:0 auto 1px;border-radius:50%;font-size:19px}
+.tabs a.on{color:var(--deep);font-weight:800}.tabs a.on span{background:linear-gradient(135deg,#ffd36a,#f6a82c);box-shadow:0 4px 10px #f6a82c66}
+.ask{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.28}
+.bub{background:var(--card);border:0;box-shadow:var(--sh);border-radius:6px 20px 20px 20px;padding:11px 15px}
+.av{background:var(--amb);border:3px solid #fff;box-shadow:var(--sh)}
+.wx,.card,.kit,.gear,.stamp,.acct,.thinking,.guide,.kopt{background:var(--card);border:0;box-shadow:var(--sh);border-radius:22px}
+.wx{border-left:0;padding:12px 14px}.wx.rain{background:linear-gradient(135deg,#fff1d6,#fde3b0)}
+.card{padding:15px}.card.sel,.kopt.on,.kit.on,.gear.on{background:linear-gradient(135deg,#fff3cf,#f4f6b8);box-shadow:0 0 0 2px var(--sea),var(--sh);color:var(--deep)}
+.gear.on,.kit.on{color:var(--deep)}.kopt.on{color:var(--deep)}
+.guide{border:0;box-shadow:0 10px 26px #c9a46a33}
+.gs{background:#fff3da;border-radius:16px}.gs b{color:var(--deep)}
+.chip{background:var(--card);border:0;box-shadow:var(--sh);border-radius:999px;padding:8px 15px;color:var(--deep)}
+.chip.on{background:linear-gradient(135deg,#ffc95c,#f6a82c);color:var(--deep);box-shadow:0 4px 12px #f6a82c66}
+.lab,.kitgrp{color:var(--sub);letter-spacing:.2px}
+.tag{background:#f4f6b8;color:#5b6400}
+.rk{background:var(--deep);color:#fff}
+.btn{background:var(--deep);color:#fff;border-radius:999px;padding:15px;box-shadow:0 8px 18px #2b2a2633}
+.btn.a{background:linear-gradient(135deg,#ffd36a,#f6a82c);color:var(--deep);box-shadow:0 8px 18px #f6a82c55}
+.btn.o{background:var(--card);color:var(--deep);border:0;box-shadow:var(--sh)}.btn.g{background:#f3e7cf;color:var(--deep);box-shadow:none}
+.btn.danger{background:var(--card);border:0;box-shadow:var(--sh)}
+.big3 .btn{border-radius:28px}
+.seg{background:#f3e7cf;border-radius:999px}.seg button{border-radius:999px}.seg button.on{background:var(--card);color:var(--deep);box-shadow:var(--sh)}
+.timer{color:var(--deep);font-size:50px;letter-spacing:-1px}
+.track{background:linear-gradient(#fff0cf 0 72%,#e4f08a 72%);border-radius:22px}
+.mapbox,.jmap,.map3d{border:0;box-shadow:var(--sh);border-radius:24px}
+.sheet{background:var(--card);border-top:0;border-radius:30px 30px 0 0}
+.dim{background:#2b2a2655}
+.note{background:#fff0cf;border:0;color:#7a5400;border-radius:14px}
+.inp,textarea{background:var(--card);border:2px solid var(--line);border-radius:18px}.inp:focus{outline:0;border-color:var(--sea);box-shadow:0 0 0 4px #f6a82c33}
+.err{color:#c2452f}
+.kbar i{background:#f1e3c9}.kbar i.on{background:linear-gradient(90deg,#ffd36a,#f6a82c)}.kprog span{color:var(--deep)}
+.kopt.on::after,.gear.on::after,.kit.on .ck{background:var(--deep);border-color:var(--deep);color:#fff}
+.kit .ck{border-radius:50%}
+.kit em,.gear em,.kittot b,.kit .ktags{color:var(--sea-d)}.kit .kchk{background:#fde3b0;color:#7a4a00}
+.rec{background:var(--deep);color:#fff}
+.kitcta{border:2px dashed var(--sea);background:#fff8e8;box-shadow:none}
+.stamp{border:2px dashed #ecd9b3;box-shadow:none}.stamp.on{border:0;background:linear-gradient(135deg,#fff3cf,#f4f6b8);box-shadow:0 0 0 2px var(--sea),var(--sh)}
+.src.busy{color:var(--sea-d)}.spin{border-top-color:var(--sea)}
+.chatfab{background:linear-gradient(135deg,#ffd36a,#f6a82c);box-shadow:0 8px 20px #f6a82c80}
+.chatbox{background:var(--card);border-radius:28px;box-shadow:0 16px 40px #8a5a1e55}
+.chathd{background:linear-gradient(135deg,#ffd36a,#f6a82c);color:var(--deep)}.chatx{background:#ffffff80;color:var(--deep)}
+.chatlog{background:#fff6e8}.cm.bot .cb{background:var(--card);border:0;box-shadow:var(--sh)}
+.cm.me .cb{background:var(--deep);color:#fff}.cav{background:var(--amb);border-color:#fff}
+.chatform{background:var(--card);border-top:0}.chatform input{border:2px solid var(--line);background:#fff}.chatform input:focus{border-color:var(--sea)}
+.chatsend{background:var(--deep);color:#fff}.chatsend:disabled{background:#cfc4ae}
+.chatfab:focus-visible,.chatx:focus-visible,.chatsend:focus-visible{outline-color:var(--deep)}
+.scene{position:relative;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);flex:none}.scene svg{width:100%;height:100%;display:block}
+.scap{position:absolute;left:12px;top:12px;background:#fffdf8d9;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.snote{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:#0006;border-radius:8px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -451,6 +510,16 @@ window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()|
 const BADGE={hi:'👋',run:'💨',rain:'☔',rest:'💧',done:'🎉',sun:'🕶️'};
 const CHEERS=['오늘도 한 걸음부터예요!','러닝화 끈만 묶으면 준비 끝이에요.','바다 보면서 천천히 가요.','빈손이어도 괜찮아요!','물 한 모금 마시고 갈까요?'];
 const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"><img src="images/main-head.png" alt="조랑이"></div>${m?`<i class="bdg">${BADGE[m]}</i>`:''}</div>`;
+/* 코스 풍경 그림 (시제품용 일러스트: 실제 사진이 아님) */
+const scene=c=>{const n=parseInt(String(c.id).replace(/\D/g,''),10)||1,sx=60+(n*47)%240,tw=n%2;
+ const sky={해안도로:['#bfe6f5','#fff1d6'],오름:['#ffd9a8','#fff4d8'],숲길:['#d9efc9','#f7f3d0']}[c.sc]||['#cfe9f2','#fff4d8'];
+ const sun=`<circle cx="${sx}" cy="46" r="22" fill="#ffe08a" opacity=".95"/><circle cx="${sx}" cy="46" r="34" fill="#ffe08a" opacity=".3"/>`;
+ const cl=`<g fill="#fff" opacity=".9"><ellipse cx="${(sx+150)%330+20}" cy="38" rx="30" ry="9"/><ellipse cx="${(sx+170)%330+40}" cy="32" rx="20" ry="7"/><ellipse cx="${(sx+60)%300+30}" cy="62" rx="24" ry="7"/></g>`;
+ let g='';
+ if(c.sc==='해안도로')g=`<path d="M0 118 Q90 104 180 116 T360 110 V200 H0Z" fill="#6cc3d5"/><path d="M0 132 Q90 120 180 130 T360 126" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M0 146 Q90 136 180 144 T360 140" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M0 168 Q100 150 200 160 T360 150 V200 H0Z" fill="#e8d3a3"/><path d="M-10 200 Q120 150 370 176 V200Z" fill="#c9c6bd"/><path d="M-10 190 Q130 150 370 168" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" fill="none"/><g fill="#3b3b36"><rect x="${tw?270:60}" y="84" width="8" height="34"/></g><path d="M${tw?266:56} 84 h16 l-4-10 h-8z" fill="#e5533d"/><g fill="#4d4a42" opacity=".8"><ellipse cx="300" cy="118" rx="22" ry="8"/><ellipse cx="38" cy="114" rx="16" ry="6"/></g>`;
+ else if(c.sc==='오름')g=`<path d="M-10 150 Q60 70 150 96 Q215 60 290 100 Q330 112 370 140 V200 H-10Z" fill="#a9cf86"/><path d="M-10 168 Q110 108 220 140 T370 150 V200 H-10Z" fill="#8fbd6a"/><path d="M-10 186 Q140 140 370 170 V200H-10Z" fill="#cfe3a4"/><path d="M110 200 Q150 160 190 140 T262 108" stroke="#f3e6c4" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M110 200 Q150 160 190 140 T262 108" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" fill="none"/><g fill="#7aa85a"><circle cx="40" cy="146" r="9"/><circle cx="318" cy="152" r="8"/></g>`;
+ else g=`<rect y="120" width="360" height="80" fill="#9cc77a"/><g fill="#5f9a56">${[20,70,125,190,245,300,345].map((x,i)=>`<path d="M${x} ${128-i%3*8} l-20 52 h40z"/><path d="M${x} ${106-i%3*8} l-15 40 h30z"/>`).join('')}</g><g fill="#7a5a3a">${[20,70,125,190,245,300,345].map(x=>`<rect x="${x-3}" y="176" width="6" height="12"/>`).join('')}</g><path d="M130 200 Q175 170 190 150 T230 126" stroke="#ead8b0" stroke-width="26" stroke-linecap="round" fill="none" opacity=".0"/><path d="M-10 200 Q150 160 370 190 V200Z" fill="#e8d9b4"/><path d="M-10 196 Q150 158 370 184" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" fill="none"/><g fill="#ffe9a0" opacity=".35"><path d="M${sx} 0 l30 0 l-70 130 l-30 0z"/></g>`;
+ return `<div class="scene" role="img" aria-label="${c.name} 풍경 그림 (시제품 일러스트)"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#sk)"/>${sun}${cl}${g}</svg><span class="scap">${c.area} · ${c.sc}</span><span class="snote">풍경 그림은 시제품용 예시예요</span></div>`};
 const say=(t,m,id)=>`<div class="say">${pony(m)}<div class="bub"${id?` id="${id}"`:''}>${t}</div></div>`;
 window.cheer=el=>{const b=el.parentNode.querySelector('.bub');if(!b)return;const pool=CUR==='#/run'&&S.aiCheers&&S.aiCheers.length?S.aiCheers:CHEERS;b.textContent=pool[Math.floor(Math.random()*pool.length)]};
 function greet(){const h=new Date().getHours();return h<5?'늦은 시간이에요. 가볍게 걸어도 좋아요.':h<11?'좋은 아침이에요!':h<17?'안녕하세요!':h<21?'저녁 노을 보러 가요!':'오늘 하루 수고했어요.'}
@@ -675,12 +744,12 @@ const R={
    const show=()=>{const c=C(S.sel);$('#selcard').innerHTML=`<div class="card sel" onclick="selCourse('${c.id}')"><b>${rank[c.id]?`<span class="rk">${rank[c.id]}</span>`:''}${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}${rank[c.id]?'':' (조건 밖)'}</span><span class="meta" style="color:var(--sea-d);font-weight:700">눌러서 자세히 보기 →</span></div>`};
    mountMap($('#m3'),{h:300,rank,selected:S.sel,onSelect:id=>{S.sel=id;show()}});show()}},
  course(id){const c=C(id);S.sel=c.id;shell(c.name,c.km+'km · '+c.lvn+' · 약 '+c.min+'분',
-  `<div class="map3d" id="m3" style="height:170px"></div>
+  `${scene(c)}
    ${say(c.desc)}<span class="tag">난이도 · ${c.lvn}</span><div class="hint">${c.surface} · ${c.up}</div>
    <div class="spacer"></div>
    <button class="btn" onclick="S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button>
    <div class="row"><button class="btn o" onclick="go('#/gear')">러닝화부터 챙길래요</button><button class="btn o" onclick="S.from='detail';go('#/map')">근처 쉴 곳 보기</button></div>`,{back:1,tab:'#/'});
-  mountMap($('#m3'),{h:170,mini:true,highlight:c.id,selected:c.id})},
+  },
 
  gear(){const sent=S.gear,c=C(S.sel);
   const rec=id=>({rain:S.weather==='비',cap:S.weather==='맑음',knee:c.lv>=1,belt:c.km>=8,vest:c.km>=8})[id];
