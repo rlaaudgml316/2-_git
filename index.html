@@ -145,7 +145,20 @@
   .empty { background: #fff; border: 2px dashed var(--line); border-radius: 18px; overflow: hidden; margin: 8px 0 12px; }
   .empty svg { display: block; width: 100%; height: auto; }
   .empty p { margin: 0; padding: 10px 14px 0; color: var(--mute); font-size: 17px; } .empty p b { color: var(--deep); } .empty p:last-child { padding-bottom: 14px; }
-  @media (prefers-reduced-motion: reduce) { .loadscene .sun, .dots i, .skel i { animation: none; } }</style>
+  @media (prefers-reduced-motion: reduce) { .loadscene .sun, .dots i, .skel i { animation: none; } }  #view.chatmode { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 12px; }
+  .chathead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chathead b { font-size: 20px; color: var(--deep); }
+  .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 2px; }
+  .msgs .row { display: flex; } .msgs .row.me { justify-content: flex-end; }
+  .bub { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 17px; line-height: 1.5; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+  .row.bot .bub { background: var(--foam); color: var(--deep); border-top-left-radius: 4px; }
+  .row.me .bub { background: var(--teal); color: #fff; border-top-right-radius: 4px; }
+  .bub.err { background: #fff; border: 2px solid var(--warn); color: var(--warn); }
+  .chatform { display: flex; gap: 8px; padding-top: 10px; border-top: 2px solid var(--line); }
+  .chatform input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 14px; min-height: 52px; border: 2px solid var(--teal); border-radius: 14px; background: #fff; color: var(--ink); }
+  .chatform input:disabled { background: #eef3f4; border-color: var(--line); }
+  .chatform .btn { width: auto; margin: 0; padding: 0 20px; min-height: 52px; }</style>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -677,7 +690,7 @@
   const view = document.getElementById('view'), tabs = document.getElementById('tabs');
   // today: 오늘 갈 곳으로 정한 오름 id, place: 마지막으로 열어 본 오름 id, sel: 유형 고르기에서 눌러 둔 유형
   const S = { type: null, sel: null, weather: 'rain', family: false, sort: null, place: null, today: null, notice: '', listScroll: 0 };
-  const KEY = 'jejugilzabi-v1', PAGES = ['type', 'home', 'list', 'place', 'park', 'me', 'quiz', 'pick'];
+  const KEY = 'jejugilzabi-v1', PAGES = ['type', 'home', 'list', 'place', 'park', 'me', 'quiz', 'pick', 'chat'];
   S.ans = {};   // 취향 입력 답: {1: '혼자', 2: 'light', 3: 'h1', 4: 'sea'}
   // 취향 질문 4개. 값(v)은 추천 계산에 쓴다.
   const Q = [
@@ -759,6 +772,7 @@
       else hero = noResult();
       return `${S.notice ? `<div class="banner soft">${esc(S.notice)}</div>` : ''}${guide(say, sub)}${hero}
         <button type="button" class="btn ghost" data-go="#/quiz/1">내 취향으로 추천 받기</button>
+        <button type="button" class="btn ghost" data-go="#/chat">오름 도우미에게 물어보기</button>
         ${sw()}
         ${rest.length ? `<h2>다른 후보</h2>${rest.map(o => placeCard(o)).join('')}` : ''}
         <button type="button" class="btn ghost" data-go="#/list">오늘 갈 곳 모두 보기</button>
@@ -914,7 +928,13 @@
         <button type="button" class="btn ghost" data-copy="1">결과 복사하기</button>
         ${copyBox}
         <button type="button" class="btn ghost" data-go="#/quiz/1">취향 바꾸기</button>`;
-    },    me() {
+    },    // 오름 도우미(챗봇): 질문하면 답만 한다. 오름 정보는 서버에 저장된 oreums.json 에서만 쓰고, 이 화면은 질문과 지시만 보낸다.
+    chat() {
+      return `<div class="chathead"><button type="button" class="link" data-go="#/home">← 홈으로</button><b>오름 도우미</b></div>
+        <div class="chat"><div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="오름 도우미와의 대화"></div>
+          <form class="chatform" id="chatform" autocomplete="off"><input id="chatin" type="text" maxlength="200" placeholder="${chatReady() ? '궁금한 오름을 물어보세요' : '지금은 연결 안 함이에요'}" aria-label="오름 도우미에게 보낼 질문" ${chatReady() ? '' : 'disabled'}><button type="submit" class="btn main" ${chatReady() ? '' : 'disabled'}>보내기</button></form></div>`;
+    },
+    me() {
       const t = S.today ? byId(S.today) : null;
       return `<h1>내 여행</h1><dl class="info"><dt>여행 유형</dt><dd>${S.type ? esc(S.type) : '아직 고르지 않았어요'}</dd><dt>가족 동반</dt><dd>${S.family ? '켜짐' : '꺼짐'}</dd><dt>오늘 갈 곳</dt><dd>${t ? esc(t.name) : '아직 정하지 않았어요'}</dd></dl>
         <button type="button" class="btn sub" data-go="#/type">여행 유형 바꾸기</button>
@@ -983,6 +1003,43 @@
     if (S.ai && S.ai.key === key) S.ai = result;
     if (location.hash === '#/pick') route(true);
   }
+  // ---- 오름 도우미(챗봇) ----
+  const GREET = '안녕하세요, 오름 도우미예요. 궁금한 오름을 물어보세요.';
+  S.chat = { msgs: [{ r: 'bot', t: GREET }], busy: false };     // 대화는 이 화면을 닫으면 사라지지 않지만, 새로 고치면 처음부터 시작한다.
+  const chatReady = () => aiReady();
+  const chatUrl = c => c.chatEndpoint || String(c.endpoint || '').replace(/recommend$/, 'chat');
+  function chatRender() {
+    const box = document.getElementById('msgs'); if (!box) return;
+    box.innerHTML = S.chat.msgs.map(m => `<div class="row ${m.r}"><div class="bub${m.err ? ' err' : ''}">${m.loading ? '<span class="spin" aria-hidden="true"></span>생각하는 중…' : esc(m.t)}</div></div>`).join('')
+      + (chatReady() ? '' : '<div class="row bot"><div class="bub err">지금은 \'연결 안 함\'이에요. 연결되면 물어볼 수 있어요.</div></div>');
+    box.scrollTop = box.scrollHeight;
+    const b = document.querySelector('#chatform button'); if (b) b.disabled = S.chat.busy || !chatReady();
+  }
+  async function chatSend(q) {
+    if (S.chat.busy || !chatReady()) return;
+    const c = aiCfg(), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), c.timeoutMs || 15000);
+    const history = S.chat.msgs.filter(m => !m.loading && !m.err && m.t !== GREET).slice(-6).map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', text: m.t }));
+    S.chat.msgs.push({ r: 'me', t: q }, { r: 'bot', t: '', loading: true }); S.chat.busy = true; chatRender();
+    let reply;
+    try {
+      const txt = await fetch(c.chatPromptPath || 'prompts/chat-prompt.md', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('고정 지시 파일을 읽지 못했어요'); return r.text(); });
+      const system = txt.indexOf('\n---') >= 0 ? txt.slice(txt.indexOf('\n---') + 4).trim() : txt.trim();   // 첫 --- 아래만 보낸다
+      const res = await fetch(chatUrl(c), { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, c.headers || {}), body: JSON.stringify({ system, message: q, history }), signal: ctl.signal });
+      if (!res.ok) throw new Error('서버가 ' + res.status + ' 오류로 답했어요');
+      const d = await res.json().catch(() => { throw new Error('답을 읽지 못했어요'); });
+      const a = d && typeof d.answer === 'string' ? d.answer.trim() : '';
+      if (!a) throw new Error('빈 답이 왔어요');
+      reply = { r: 'bot', t: a.slice(0, 400) };
+    } catch (e) { reply = { r: 'bot', err: true, t: (e.name === 'AbortError' ? '시간이 너무 오래 걸렸어요' : e.name === 'TypeError' ? '서버에 연결하지 못했어요' : (e.message || '연결하지 못했어요')) + '. 잠시 뒤에 다시 보내 주세요.' }; }
+    clearTimeout(timer);
+    S.chat.msgs = S.chat.msgs.filter(m => !m.loading); S.chat.msgs.push(reply); S.chat.busy = false;
+    if (location.hash === '#/chat') { chatRender(); const i = document.getElementById('chatin'); if (i) i.focus(); }
+  }
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'chatform') return; e.preventDefault();
+    const i = document.getElementById('chatin'), q = i.value.trim(); if (!q || S.chat.busy) return;
+    i.value = ''; chatSend(q);
+  });
   function route(keep) {
     const h = location.hash || (S.type ? '#/home' : '#/type'), parts = h.split('/'), page = parts[1] || 'type', arg = parts[2];
     const top = view.scrollTop;
@@ -990,7 +1047,8 @@
     if (PAGES.indexOf(page) < 0) view.innerHTML = lost('없는 화면이에요.', '처음 화면으로 돌아갈게요.', '처음으로', S.type ? '#/home' : '#/type');
     else view.innerHTML = screens[page](arg);
     tabs.hidden = page === 'type';
-    const tabOf = { home: 'home', quiz: 'home', pick: 'home', list: 'list', place: 'list', park: 'park', me: 'me' }[page];
+    view.classList.toggle('chatmode', page === 'chat'); if (page === 'chat') chatRender();
+    const tabOf = { home: 'home', quiz: 'home', pick: 'home', chat: 'home', list: 'list', place: 'list', park: 'park', me: 'me' }[page];
     tabs.querySelectorAll('button').forEach(b => { if (b.dataset.tab === tabOf) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (keep && prevPage === page) view.scrollTop = top;
     else if (page === 'list' && (prevPage === 'place' || prevPage === 'park')) view.scrollTop = S.listScroll || 0;

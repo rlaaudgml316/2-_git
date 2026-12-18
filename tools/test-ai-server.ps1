@@ -40,6 +40,23 @@ $handler = {
       else { Rename-Item $reqFile "req-$id.expired" -ErrorAction SilentlyContinue; SendText 504 '{"error":"timeout"}' 'application/json' }
       return
     }
+    # 오름 도우미(챗봇) 질문: 앱이 보낸 질문과 지시 옆에, 서버에 저장된 oreums.json 의 오름 정보를 붙여서 보관한다.
+    # 하위 에이전트가 chat-res-<번호>.json 으로 답을 넣어 주면 앱에 돌려준다. (앱은 오름 정보를 보내지 않는다.)
+    if ($path -eq '/api/chat') {
+      if ($req.HttpMethod -ne 'POST') { SendText 405 '{"error":"POST only"}' 'application/json'; return }
+      $sr = New-Object IO.StreamReader($req.InputStream, [Text.Encoding]::UTF8); $body = $sr.ReadToEnd()
+      $obj = $body | ConvertFrom-Json
+      $store = [IO.File]::ReadAllText((Join-Path $Root 'oreums.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+      $obj | Add-Member -NotePropertyName oreums -NotePropertyValue $store.oreums -Force
+      $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
+      $reqFile = Join-Path $Queue "chat-req-$id.json"; $resFile = Join-Path $Queue "chat-res-$id.json"
+      [IO.File]::WriteAllText($reqFile, ($obj | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding($false)))
+      $deadline = (Get-Date).AddSeconds($WaitSeconds)
+      while ((Get-Date) -lt $deadline -and -not (Test-Path $resFile)) { Start-Sleep -Milliseconds 400 }
+      if (Test-Path $resFile) { Send 200 ([IO.File]::ReadAllBytes($resFile)) 'application/json; charset=utf-8' }
+      else { Rename-Item $reqFile "chat-req-$id.expired" -ErrorAction SilentlyContinue; SendText 504 '{"error":"timeout"}' 'application/json' }
+      return
+    }
     if ($path -eq '/') { $path = '/index.html' }
     $rel = $path.TrimStart('/').Replace('/', '\')
     $full = [IO.Path]::GetFullPath((Join-Path $Root $rel))

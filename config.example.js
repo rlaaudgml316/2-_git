@@ -17,6 +17,11 @@ window.JEJU_CONFIG = {
     // 매번 똑같이 보낼 고정 지시(시스템 프롬프트) 파일. 요청의 system 항목으로 함께 보냅니다.
     systemPromptPath: 'prompts/system-prompt.md',
 
+    // '오름 도우미' 대화창이 질문을 보낼 주소. 비워 두면 endpoint 끝의 recommend 를 chat 으로 바꾼 주소를 씁니다.
+    // chatEndpoint: '',
+    // 대화창에 매번 똑같이 보낼 고정 지시 파일.
+    chatPromptPath: 'prompts/chat-prompt.md',
+
     // 서버가 요구하는 추가 머리글이 있으면 여기에 적습니다. 비밀 값은 넣지 마세요.
     headers: {}
   }
