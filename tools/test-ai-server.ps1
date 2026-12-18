@@ -40,6 +40,14 @@ $handler = {
       else { Rename-Item $reqFile "req-$id.expired" -ErrorAction SilentlyContinue; SendText 504 '{"error":"timeout"}' 'application/json' }
       return
     }
+    # 가입·로그인·기록: 코드는 tools\auth-lib.ps1, 저장은 .data 폴더(웹으로 보이지 않고 GitHub 에도 올라가지 않는다).
+    if ($path -in '/api/signup', '/api/login', '/api/logout', '/api/records') {
+      if ($req.ContentLength64 -gt 20000) { SendText 413 '{"error":"too large"}' 'application/json; charset=utf-8'; return }
+      $body = ''; if ($req.HasEntityBody) { $sr = New-Object IO.StreamReader($req.InputStream, [Text.Encoding]::UTF8); $body = $sr.ReadToEnd() }
+      . (Join-Path $Root 'tools\auth-lib.ps1')
+      $a = Invoke-Auth $Root $path $req.HttpMethod $body $req.Headers['Authorization']
+      SendText $a.Code $a.Json 'application/json; charset=utf-8'; return
+    }
     # 오름 도우미(챗봇) 질문: 앱이 보낸 질문과 지시 옆에, 서버에 저장된 oreums.json 의 오름 정보를 붙여서 보관한다.
     # 하위 에이전트가 chat-res-<번호>.json 으로 답을 넣어 주면 앱에 돌려준다. (앱은 오름 정보를 보내지 않는다.)
     if ($path -eq '/api/chat') {
@@ -71,8 +79,12 @@ $handler = {
 
 $pool = [runspacefactory]::CreateRunspacePool(1, 8); $pool.Open()
 while ($listener.IsListening) {
-  $ctx = $listener.GetContext()
-  $ps = [powershell]::Create(); $ps.RunspacePool = $pool
-  [void]$ps.AddScript($handler).AddArgument($ctx).AddArgument($Root).AddArgument($Queue).AddArgument($WaitSeconds)
-  [void]$ps.BeginInvoke()
+  # 접속이 도중에 끊겨도 서버가 꺼지지 않게, 오류는 기록만 하고 계속한다.
+  try {
+    $ctx = $listener.GetContext()
+    $ps = [powershell]::Create(); $ps.RunspacePool = $pool
+    [void]$ps.AddScript($handler).AddArgument($ctx).AddArgument($Root).AddArgument($Queue).AddArgument($WaitSeconds)
+    [void]$ps.BeginInvoke()
+  } catch { Write-Host ('요청 처리 오류(계속 실행): ' + $_.Exception.Message) }
 }
+Write-Host ('서버 반복이 끝났어요. IsListening=' + $listener.IsListening)
