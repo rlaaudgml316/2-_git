@@ -450,7 +450,7 @@ window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()|
 /* ===== ① 조랑이 표정·인사말 ===== */
 const BADGE={hi:'👋',run:'💨',rain:'☔',rest:'💧',done:'🎉',sun:'🕶️'};
 const CHEERS=['오늘도 한 걸음부터예요!','러닝화 끈만 묶으면 준비 끝이에요.','바다 보면서 천천히 가요.','빈손이어도 괜찮아요!','물 한 모금 마시고 갈까요?'];
-const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"><img src="../images/cutout/main-head.png" alt="조랑이"></div>${m?`<i class="bdg">${BADGE[m]}</i>`:''}</div>`;
+const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"><img src="images/main-head.png" alt="조랑이"></div>${m?`<i class="bdg">${BADGE[m]}</i>`:''}</div>`;
 const say=(t,m,id)=>`<div class="say">${pony(m)}<div class="bub"${id?` id="${id}"`:''}>${t}</div></div>`;
 window.cheer=el=>{const b=el.parentNode.querySelector('.bub');if(!b)return;const pool=CUR==='#/run'&&S.aiCheers&&S.aiCheers.length?S.aiCheers:CHEERS;b.textContent=pool[Math.floor(Math.random()*pool.length)]};
 function greet(){const h=new Date().getHours();return h<5?'늦은 시간이에요. 가볍게 걸어도 좋아요.':h<11?'좋은 아침이에요!':h<17?'안녕하세요!':h<21?'저녁 노을 보러 가요!':'오늘 하루 수고했어요.'}
@@ -653,7 +653,7 @@ const R={
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
-   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="../images/cutout/main.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
+   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="images/main.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
    ${say(greet()+' 오늘은 '+(rain?'숲길로 달려 볼까요?':'바다 쪽으로 달려 볼까요?'),rain?'rain':'')}
    <div class="ask" style="font-size:21px">지금 어디시나요?</div>
    ${chips(['현재 위치','숙소'],S.where,'setWhere')}
@@ -733,7 +733,7 @@ const R={
  run(){const c=C(S.sel);if(!S.runStart){S.runStart=Date.now();S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
   `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간 (거리·속도 숫자는 보여 드리지 않아요)</div>
-   <div class="track"><img class="runner" src="../images/cutout/main.png" alt="달리는 조랑이"></div>
+   <div class="track"><img class="runner" src="images/main.png" alt="달리는 조랑이"></div>
    ${say('천천히, 숨 고르면서 가요.','run','runsay')}<div class="src" id="cheerSrc"></div>
    <div class="big3"><button class="btn a" onclick="S.rain=true;S.from='run';go('#/map')">☂️ 쉴 곳 찾기</button>
    <button class="btn" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
@@ -758,7 +758,7 @@ const R={
    <div class="note">장소 이름·운영 시간·요금·거리는 모두 시제품용 가상 정보예요. 실제 가게가 아니에요.</div>`,{back:1,tab:'#/map'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
-  const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="../images/cutout/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
+  const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
   if(!last){shell('오늘의 기록','내 완주',
    `${acct()}${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:`<button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`}`,{tab:'#/done'});return}
   shell('오늘의 기록','내 완주',
@@ -818,11 +818,11 @@ if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route(
  const $c=id=>document.getElementById(id);
  const CH={open:false,msgs:[],busy:false};
  const HELLO='안녕하세요, 러닝 도우미예요. 러닝코스나 러닝에 관해 궁금한 것을 물어보세요.';
- const NOAI='지금은 러닝 도우미가 연결되어 있지 않아요. 테스트 서버에서 열면 답해 드려요.';
+ const NOAI='러닝 도우미는 아직 준비 중이에요. 그동안은 코스 탭에서 코스를 직접 살펴봐 주세요.';
  const FAIL='답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.';
  function draw(){
-  const m=CH.msgs.map(x=>`<div class="cm ${x.r==='me'?'me':'bot'}">${x.r==='me'?'':'<img class="cav" src="../images/cutout/main-head.png" alt="">'}<div class="cb">${esc(x.t)}</div></div>`).join('');
-  const th=CH.busy?'<div class="cm bot think" role="status"><img class="cav" src="../images/cutout/main-head.png" alt=""><div class="cb">생각하는 중…</div></div>':'';
+  const m=CH.msgs.map(x=>`<div class="cm ${x.r==='me'?'me':'bot'}">${x.r==='me'?'':'<img class="cav" src="images/main-head.png" alt="">'}<div class="cb">${esc(x.t)}</div></div>`).join('');
+  const th=CH.busy?'<div class="cm bot think" role="status"><img class="cav" src="images/main-head.png" alt=""><div class="cb">생각하는 중…</div></div>':'';
   const log=$c('chatlog');log.innerHTML=m+th;log.scrollTop=log.scrollHeight;
   $c('chatsend').disabled=CH.busy}
  function setOpen(v){
