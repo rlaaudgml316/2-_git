@@ -4,6 +4,7 @@
 # - GET  /api/ai/result   : returns test-server/queue/res-<id>.json when the sub-agent has written it
 # - GET  /api/ai/status   : is the sub-agent waiting? how many requests are queued?
 # - feature "chat" (러닝 도우미): the server attaches test-server/data/courses.json as materials before queueing
+# - Accounts and run records are NOT handled here any more: the app talks to Supabase directly (see docs/계정과기록.md)
 # Run:  powershell -NoProfile -ExecutionPolicy Bypass -File test-server\server.ps1
 # See docs/AI테스트서버.md
 param([string]$Root = '', [int]$Port = 8770)

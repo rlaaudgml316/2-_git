@@ -34,3 +34,6 @@ desktop.ini
 
 # --- 내 컴퓨터 AI 테스트 서버의 요청·답 파일 (사용자 메모가 들어갈 수 있음) ---
 test-server/queue/
+
+# --- 가입자(아이디·비밀번호 해시)와 달린 기록 파일: 개인 정보라 올리지 않음 ---
+test-server/private/

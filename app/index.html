@@ -110,6 +110,16 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .gear.on{border-color:var(--sea);background:#eaf6f3}.gear .gi{font-size:24px}.gear b{font-size:13.5px}.gear small{color:var(--sub);font-size:11px;line-height:1.3}.gear em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea-d);margin-top:2px}
 .gear.on::after{content:"✓";position:absolute;right:8px;top:6px;color:#fff;background:var(--sea);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px}
 .rec{position:absolute;left:8px;top:-8px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--tan);color:var(--deep);border-radius:999px;padding:1px 8px}
+/* ===== 시작 선택·로그인·내 기록 ===== */
+.btn:disabled{opacity:.5;cursor:default}
+.two{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.25}.two small{font-size:12.5px;font-weight:500;opacity:.85}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.acct .link{font-size:12px;white-space:nowrap}.gst{flex:none}
+.authf{display:flex;flex-direction:column;gap:8px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff}
+.inp:focus{outline:2px solid var(--sea);border-color:var(--sea)}
+.err{min-height:18px;font-size:13px;color:#b5412f;font-weight:700}
+.btn.danger{background:#fff;color:#b5412f;border:2px solid #e9b8ae}
 /* ===== 메인 화면: 제주 전도(2D)와 코스 안내 ===== */
 .jmap{width:100%;display:block;border-radius:18px;border:1.5px solid var(--line);background:#d4ebf3;touch-action:manipulation}
 .jpin{cursor:pointer;outline:none}.jpin .em{font-size:11px;text-anchor:middle;pointer-events:none}
@@ -157,6 +167,7 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 </div>
 </div>
 <!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
+<script src="supabase-config.js"></script>
 <script>(function(){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)})()</script>
 <script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
@@ -425,11 +436,15 @@ const PLACES=[
  ['locker','돌담 게스트하우스 보관',12,78,44,'09:00~20:00','숙박하지 않아도 짐을 맡길 수 있어요 (가상).'],
  ['locker','공항 앞 짐 보관',18,90,56,'05:00~23:00','공항에서 가까워 도착 직후에 편해요.']
 ];
-const S={km:5,sc:'해안도로',where:'현재 위치',sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],who:'성인 여성',shoe:'240',cl:'M',items:['shoes','cloth'],kit:{have:[],days:1,time:'낮',off:[],add:[]}};
-try{const l=JSON.parse(localStorage.getItem('runjeju_app_log')||'[]');if(Array.isArray(l))S.log=l}catch(e){}
-function saveLog(){try{localStorage.setItem('runjeju_app_log',JSON.stringify(S.log.map(r=>{const c=Object.assign({},r);delete c.photo;delete c.aiBusy;return c})))}catch(e){}}
+const S={mode:'',km:5,sc:'해안도로',where:'현재 위치',sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],who:'성인 여성',shoe:'240',cl:'M',items:['shoes','cloth'],kit:{have:[],days:1,time:'낮',off:[],add:[]}};
+// 기록은 브라우저에 저장하지 않는다. 로그인한 사람은 Supabase DB(records 표)에, 로그인 없이 쓰면 화면이 열려 있는 동안만 메모리에 둔다.
+// (예전 버전이 localStorage에 남긴 기록은 지우지도 읽지도 않고 그대로 둔다. 브라우저에는 로그인 상태표만 저장한다.)
+const AUTHK='runjeju_auth',SBOK=!!(window.RUNJEJU_SB&&window.RUNJEJU_SB.url&&window.RUNJEJU_SB.key);let AUTH=null;
+try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null');if(!AUTH||!AUTH.access_token||!AUTH.refresh_token||!AUTH.username){if(AUTH)localStorage.removeItem(AUTHK);AUTH=null}}catch(e){AUTH=null}
+if(AUTH)S.mode='user';
+function saveLog(){}
 const $=s=>document.querySelector(s), app=$('#app');
-let CUR='#/main',STACK=[],TI=0;
+let CUR=AUTH?'#/main':'#/start',STACK=[],TI=0;
 window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/main';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
 
 /* ===== ① 조랑이 표정·인사말 ===== */
@@ -518,12 +533,108 @@ function kitSay(plan){const k=S.kit,need=plan.filter(o=>o.lvl!=='opt');
  if(k.have.includes('shoes'))return '러닝화는 챙겨 오셨네요. 나머지는 제가 준비할게요!';
  return HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(', ')+' 챙겨 오셨네요. 빠진 것만 채울게요!'}
 
+/* ===== 가입·로그인·내 기록 (Supabase: 공개용 키만 사용, 접근 규칙(RLS)이 본인 기록만 허용) ===== */
+const SB=window.RUNJEJU_SB||{};
+const sbEmail=u=>u+'@users.run-jeju.test';
+let RF=null;
+function freshAuth(){if(!AUTH||AUTH.expires_at-Date.now()/1000>60)return Promise.resolve();
+ if(!RF)RF=fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.refresh_token})})
+  .then(r=>r.ok?r.json():Promise.reject({status:401,msg:'로그인이 풀렸어요. 다시 로그인해 주세요.'}),()=>Promise.reject({msg:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'}))
+  .then(j=>{setAuth(Object.assign({},AUTH,{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+j.expires_in}))}).finally(()=>{RF=null});
+ return RF}
+function sbMsg(st,j,kind){const c=j&&(j.error_code||j.code),m=String((j&&(j.msg||j.message||j.error_description))||'');
+ if(c==='weak_password')return'비밀번호는 8자 이상으로 만들어 주세요.';
+ if(c==='invalid_credentials')return'아이디 또는 비밀번호가 맞지 않아요.';
+ if(st===429||c==='over_request_rate_limit')return'잠시 뒤에 다시 해 주세요. 너무 많이 시도했어요.';
+ if(kind==='signup'&&st===422)return'이미 있는 아이디예요. 다른 아이디를 써 주세요.';
+ if(kind==='signup'&&st>=500)return'가입하지 못했어요. 아이디는 영문 소문자·숫자·_ 4~16자로 만들어 주세요.';
+ if(/records_limit/.test(m))return'기록은 500개까지 저장해요. 오래된 기록을 지워 주세요.';
+ if(c==='23514')return'값이 맞지 않아요.';
+ return'지금은 처리하지 못했어요.'}
+async function sb(path,o){o=o||{};if(!SB.url||!SB.key)throw{msg:'로그인 서버 설정이 없어요.'};
+ const h={apikey:SB.key};if(o.auth!==false&&AUTH){await freshAuth();h.Authorization='Bearer '+AUTH.access_token}
+ if(o.body)h['Content-Type']='application/json';if(o.prefer)h.Prefer=o.prefer;
+ let r;try{r=await fetch(SB.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw{msg:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'}}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok)throw{status:r.status,msg:sbMsg(r.status,j,o.kind)};return j}
+const RSEL='select=id,course_id,sec,full,memo,created_at';
+const mapRec=r=>{const c=COURSES.find(x=>x.id===r.course_id);return{rid:r.id,id:r.course_id,name:c?c.name:'알 수 없는 코스',area:c?c.area:'',sec:r.sec,full:r.full,memo:r.memo||'',date:Date.parse(r.created_at)}};
+const durTxt=s=>(s>=60?Math.floor(s/60)+'분 ':'')+(s%60)+'초';
+const dsTxt=ms=>new Date(ms).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
+const dtTxt=ms=>new Date(ms).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+function setAuth(a){AUTH=a;try{a?localStorage.setItem(AUTHK,JSON.stringify(a)):localStorage.removeItem(AUTHK)}catch(e){}}
+async function loadRecs(){const j=await sb('/rest/v1/records?'+RSEL+'&order=created_at.desc');const old=new Map(S.log.filter(r=>r.rid).map(r=>[r.rid,r]));
+ S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);return o?Object.assign(o,n):n});return S.log}
+function forceLogout(msg){setAuth(null);S.mode='';S.log=[];S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
+window.useGuest=()=>{S.mode='guest';S.log=[];STACK=[];CUR='#/main';route()};
+window.logout=async()=>{try{if(AUTH)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}setAuth(null);S.mode='';S.log=[];S.authMsg='';STACK=[];CUR='#/start';route()};
+window.authGo=async()=>{const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value,er=$('#autherr'),b=$('#authbtn'),sg=S.authTab==='signup';
+ er.textContent='';if(!u||!p){er.textContent='아이디와 비밀번호를 입력해 주세요.';return}
+ if(sg&&!/^[a-z0-9_]{4,16}$/.test(u)){er.textContent='아이디는 영문 소문자·숫자·밑줄(_) 4~16자로 만들어 주세요.';return}
+ if(sg&&(p.length<8||p.length>64)){er.textContent='비밀번호는 8~64자로 만들어 주세요.';return}
+ b.disabled=true;b.textContent='잠시만요…';
+ try{const body={email:sbEmail(u),password:p};if(sg)body.data={username:u};
+  const j=await sb(sg?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',auth:false,kind:sg?'signup':'login',body});
+  if(!j||!j.access_token)throw{msg:'가입은 됐지만 바로 로그인되지 않았어요. 로그인해 주세요.'};
+  setAuth({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+j.expires_in,username:u,uid:j.user&&j.user.id});
+  S.mode='user';S.log=[];S.authMsg='';
+  try{await loadRecs()}catch(e){}
+  STACK=[];CUR='#/main';route()}
+ catch(e){er.textContent=e.msg||'지금은 처리하지 못했어요.';b.disabled=false;b.textContent=sg?'가입하고 시작하기':'로그인'}};
+function acct(){return S.mode==='user'?`<div class="acct"><span>👤 ${esc(AUTH.username)} 님</span><span><button class="link" onclick="go('#/records')">내 기록</button> · <button class="link" onclick="logout()">로그아웃</button></span></div>`
+ :S.mode==='guest'?`<div class="acct"><span>로그인 없이 쓰는 중 · 기록이 남지 않아요</span>${SBOK?`<button class="link" onclick="S.authTab='login';S.authMsg='';go('#/login')">로그인하기</button>`:''}</div>`:''}
+function saveNote(r){return S.mode!=='user'?'로그인 없이 쓰는 중이라 이 기록은 저장되지 않아요. 이 화면을 닫으면 사라져요.':
+ r.saveErr?esc(r.saveErr)+' <button class="link" onclick="saveRemote(S.log[0])">다시 저장</button>':r.rid?'내 기록에 저장했어요. 사진은 저장되지 않아요.':'내 기록에 저장하는 중이에요…'}
+function setSaveNote(){const el=$('#savest');if(el&&S.log[0])el.innerHTML=saveNote(S.log[0])}
+async function saveRemote(rec){rec.saveErr='';setSaveNote();
+ try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
+ catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}rec.saveErr=(e.msg||'저장하지 못했어요.')}
+ setSaveNote()}
+let MT=0;function memoPush(r){clearTimeout(MT);MT=setTimeout(async()=>{if(!r.rid)return;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{memo:r.memo||''}})}catch(e){}},700)}
+window.memoSaveRid=(rid,v)=>{const r=S.log.find(x=>x.rid===rid);if(r){r.memo=v.slice(0,200);memoPush(r)}};
+function drawRecs(){if(CUR!=='#/records')return;const b=$('#reclist');if(!b)return;const l=S.log.filter(r=>r.rid);
+ b.innerHTML=l.length?`<div class="lab">지금까지 ${l.length}번 달렸어요 · 눌러서 자세히 보기</div>`+l.map(r=>`<div class="card" onclick="go('#/rec/${r.rid}')"><b>${r.full?'🏅':'🌿'} ${esc(r.name)}</b><span class="meta">${dsTxt(r.date)} · ${durTxt(r.sec)} · ${r.full?'끝까지':'여기까지'}</span>${r.memo?`<span class="meta">“${esc(r.memo.slice(0,40))}”</span>`:''}</div>`).join(''):say('아직 저장된 기록이 없어요. 달리고 나면 여기에 쌓여요.','hi')}
+function drawRec(r){const b=$('#recbox');if(!b)return;
+ b.innerHTML=`<div class="bigno">${r.full?'🏅':'🌿'}</div><div class="card sel"><b>${esc(r.name)}</b><span class="meta">${esc(r.area)} · ${r.full?'끝까지 달렸어요':'여기까지 달렸어요'}</span></div>
+  <div class="gst"><div class="gs"><b>${durTxt(r.sec)}</b><small>걸린 시간</small></div><div class="gs"><b>${r.full?'완주':'중간'}</b><small>결과</small></div><div class="gs"><b>${dsTxt(r.date)}</b><small>날짜</small></div></div>
+  <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" oninput="memoSaveRid('${r.rid}',this.value)">${esc(r.memo||'')}</textarea>
+  <div class="note">${dtTxt(r.date)}에 저장된 기록이에요.</div>
+  <button class="btn o" onclick="goBack()">목록으로</button><button class="btn danger" onclick="delAsk('${r.rid}')">이 기록 지우기</button>`}
+window.delAsk=rid=>{const d=document.createElement('div');d.id='sh';
+ d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet">${say('이 기록을 지울까요? 지운 기록은 되돌릴 수 없어요.','rest')}<button class="btn danger" onclick="delRec('${rid}')">지울래요</button><button class="btn g" onclick="closeSh()">그만둘래요</button></div>`;app.appendChild(d)};
+window.delRec=async rid=>{try{await sb('/rest/v1/records?id=eq.'+rid,{method:'DELETE',prefer:'return=representation'})}catch(e){closeSh();if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}
+  const bx=$('#recbox'),n=document.createElement('div');n.className='note';n.textContent=e.msg||'지우지 못했어요.';if(bx)bx.prepend(n);return}
+ S.log=S.log.filter(r=>r.rid!==rid);closeSh();STACK.pop();CUR='#/records';route()};
 /* 제주 전도(2D) 윤곽과 코스 위치: 시제품용 도식이라 실제 지도와 다릅니다 */
 const JMAP_PTS=[[26,106],[44,84],[80,66],[125,52],[172,46],[222,49],[268,47],[312,56],[336,82],[340,108],[322,136],[282,154],[236,167],[190,171],[142,169],[96,159],[56,141],[32,122]];
 const JMAP_PATH=(p=>{const n=p.length;let d='M'+p[0][0]+' '+p[0][1];for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1]}return d+'Z'})(JMAP_PTS);
 const JMAP_POS={c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
 window.mainPick=id=>keep(()=>{S.mp=S.mp===id?'':id;route()});
 const R={
+ start(){shell('RUN JEJU','달리는 여행자',
+  `${say('어떻게 쓸래요?','hi')}
+   <div class="big3"><button class="btn" onclick="useGuest()"><span class="two">로그인 없이 쓰기<small>기록은 남기지 않아요</small></span></button>
+   <button class="btn a" ${SBOK?'':'disabled'} onclick="S.authTab='login';S.authMsg='';go('#/login')"><span class="two">로그인하고 쓰기<small>달린 기록을 저장하고 다시 볼 수 있어요</small></span></button></div>
+   ${SBOK?'':'<div class="note">로그인 서버 설정이 없어서 로그인하고 쓰기는 쓸 수 없어요.</div>'}
+   <div class="note">로그인하면 아이디와 달린 기록(코스, 시간, 메모)만 서버에 저장해요. 위치는 저장하지 않아요.</div>`,{notab:1})},
+ login(){const sg=S.authTab==='signup';
+  shell(sg?'가입하기':'로그인','아이디와 비밀번호만 있으면 돼요',
+  `<div class="seg"><button class="${sg?'':'on'}" onclick="S.authTab='login';S.authMsg='';route()">로그인</button><button class="${sg?'on':''}" onclick="S.authTab='signup';S.authMsg='';route()">처음이에요 (가입)</button></div>
+   <form class="authf" onsubmit="authGo();return false">
+    <label class="lab" for="au">아이디</label><input class="inp" id="au" type="text" autocomplete="username" maxlength="16" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자·_ 4~16자">
+    <label class="lab" for="ap">비밀번호</label><input class="inp" id="ap" type="password" autocomplete="${sg?'new-password':'current-password'}" maxlength="64" placeholder="8자 이상">
+    <div class="err" id="autherr" role="alert">${esc(S.authMsg||'')}</div>
+    <button class="btn" id="authbtn" type="submit">${sg?'가입하고 시작하기':'로그인'}</button></form>
+   <div class="spacer"></div><div class="note">비밀번호는 그대로 저장하지 않고, 되돌릴 수 없는 값(해시)으로만 저장해요. 잊어버리면 찾을 수 없어요.</div>`,{back:1,notab:1})},
+ records(){
+  if(S.mode!=='user'){shell('내 기록','로그인하면 남아요',`${acct()}${say('로그인 없이 쓰는 중이라 기록이 남지 않아요. 로그인하면 달린 기록을 저장하고 다시 볼 수 있어요.','hi')}<div class="spacer"></div>${SBOK?`<button class="btn" onclick="S.authTab='login';S.authMsg='';go('#/login')">로그인하고 쓰기</button>`:''}`,{back:1,tab:'#/done'});return}
+  shell('내 기록',AUTH.username+' 님',`<div id="reclist">${say('기록을 불러오는 중이에요…','run')}</div><div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>`,{back:1,tab:'#/done'});
+  loadRecs().then(drawRecs,e=>{if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}const b=$('#reclist');if(b)b.innerHTML=say(e.msg||'기록을 불러오지 못했어요.','rest')+'<button class="btn o" onclick="route()">다시 불러오기</button>'})},
+ rec(rid){
+  if(S.mode!=='user'||!/^[0-9a-f-]{36}$/.test(rid)){CUR='#/records';route();return}
+  shell('기록 자세히',AUTH.username+' 님',`<div id="recbox">${say('기록을 불러오는 중이에요…','run')}</div>`,{back:1,tab:'#/done'});
+  sb('/rest/v1/records?id=eq.'+rid+'&'+RSEL).then(j=>{if(CUR!=='#/rec/'+rid)return;if(j.length)drawRec(mapRec(j[0]));else{const b=$('#recbox');if(b)b.innerHTML=say('이 기록을 찾을 수 없어요. 이미 지워졌을 수 있어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'}},e=>{if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}
+   const b=$('#recbox');if(b)b.innerHTML=say(e.msg||'기록을 불러오지 못했어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'})},
  main(){const sel=S.mp?C(S.mp):null,col=c=>c.lv===0?'#0f8b7d':c.lv===1?'#f28c28':'#b5412f',ico={'해안도로':'🌊','오름':'⛰️','숲길':'🌲'};
   const pins=COURSES.map(c=>{const p=JMAP_POS[c.id],on=c.id===S.mp;
    return `<g class="jpin ${on?'on':''}" role="button" tabindex="0" aria-label="${c.name}, ${c.km}킬로미터" onclick="mainPick('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mainPick('${c.id}')}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="12" stroke="${col(c)}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${on?13:11}" fill="${col(c)}"/><text class="em" x="${p[0]}" y="${p[1]+4}">${ico[c.sc]||'🏃'}</text><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="transparent"/></g>`}).join('');
@@ -536,7 +647,7 @@ const R={
     <div class="row"><button class="btn a" onclick="S.sel='${sel.id}';S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button><button class="btn o" onclick="S.sel='${sel.id}';S.from='detail';go('#/map')">근처 쉴 곳</button></div></div>`
    :say('제주 지도에서 달리고 싶은 길을 눌러 보세요. 코스 안내를 알려 드릴게요!');
   shell('RUN JEJU','제주 전도에서 달릴 길을 골라 보세요',
-  `${svg}<div class="jleg">${lv}<span>🌊 해안도로</span><span>⛰️ 오름</span><span>🌲 숲길</span></div>${card}
+  `${acct()}${svg}<div class="jleg">${lv}<span>🌊 해안도로</span><span>⛰️ 오름</span><span>🌲 숲길</span></div>${card}
    <div class="spacer"></div><button class="btn o" onclick="go('#/')">조건으로 코스 골라 볼래요</button>
    <div class="note">지도의 코스 위치는 시제품용 예시예요. 실제 위치·길과 달라요.</div>`,{tab:'#/main'})},
  home(){const w=WX[S.weather],rain=S.weather==='비';
@@ -649,16 +760,17 @@ const R={
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="../images/cutout/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
   if(!last){shell('오늘의 기록','내 완주',
-   `${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button><button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`,{tab:'#/done'});return}
+   `${acct()}${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:`<button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`}`,{tab:'#/done'});return}
   shell('오늘의 기록','내 완주',
-  `<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
+  `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
    ${stamps}
-   <div class="lab">한 줄 메모</div><textarea id="memo" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
+   <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
    ${last.photo?`<img class="photo" src="${last.photo}" alt="오늘의 사진">`:''}
    <label class="btn a" style="cursor:pointer">📷 사진과 함께 남길래요<input type="file" accept="image/*" hidden onchange="photoPick(this)"></label>
    <button class="btn" onclick="tabGo('#/')">내일 코스 볼래요</button>
-   <div class="note">사진은 이 화면을 닫기 전까지만 보이고 저장되지 않아요. 메모와 스탬프는 이 기기에 저장돼요.</div>`,{tab:'#/done'});askRecap(last)}
+   ${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:''}
+   <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});askRecap(last)}
 };
 /* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -685,19 +797,20 @@ function askRecap(rec){showRecap(rec);if(rec.aiBusy){busyLabel('recapSrc','조�
  AI.recap({record:rec,course:C(rec.id),weather:S.weather,memo:rec.memo||'',
   firstStampInArea:S.log.filter(r=>r.area===rec.area).length===1,stampsTotal:new Set(S.log.map(r=>r.area)).size,
   longerThanBeforeSec:prev!==null&&rec.sec>prev?rec.sec-prev:null,examples:[DONE_FULL,DONE_PART]})
-  .then(r=>{rec.aiBusy=false;if(r&&S.log[0]===rec){rec.aiRecap=r;saveLog()}if(CUR==='#/done'&&S.log[0]===rec){showRecap(rec);if(!r){const d=$('#drafts');if(d)d.innerHTML=''}}},()=>{rec.aiBusy=false})}window.memoSave=v=>{if(S.log[0]){S.log[0].memo=v;saveLog()}};
+  .then(r=>{rec.aiBusy=false;if(r&&S.log[0]===rec){rec.aiRecap=r;saveLog()}if(CUR==='#/done'&&S.log[0]===rec){showRecap(rec);if(!r){const d=$('#drafts');if(d)d.innerHTML=''}}},()=>{rec.aiBusy=false})}window.memoSave=v=>{const r=S.log[0];if(!r)return;r.memo=v.slice(0,200);if(S.mode==='user')memoPush(r)};
 window.photoPick=inp=>{const f=inp.files&&inp.files[0];if(!f||!S.log[0])return;const r=new FileReader();r.onload=()=>{S.log[0].photo=r.result;route()};r.readAsDataURL(f)};
 window.demoLog=()=>{const c=C(S.sel);S.log.unshift({id:c.id,name:c.name,area:c.area,sec:754,full:true,demo:true,date:Date.now()});saveLog();route()};
 window.stopSheet=()=>{const d=document.createElement('div');d.id='sh';
  d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet">${say('여기까지 달렸네요. 어떻게 할까요?')}<button class="btn" onclick="finish(true)">끝까지 달렸어요</button><button class="btn a" onclick="finish(false)">여기까지만 할래요</button><button class="btn g" onclick="closeSh()">계속 달릴래요</button></div>`;app.appendChild(d)};
 window.closeSh=()=>{const d=$('#sh');if(d)d.remove()};
 window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/1000);
- S.log.unshift({id:c.id,name:c.name,area:c.area,sec,full,date:Date.now()});saveLog();S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
-function route(){const h=CUR;if(h!=='#/run')clearInterval(TI);
+ const rec={id:c.id,name:c.name,area:c.area,sec,full,date:Date.now(),memo:''};S.log.unshift(rec);if(S.mode==='user')saveRemote(rec);S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
+function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/main')R.main();else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
+if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
 <script>
 /* 러닝 도우미(챗봇): 질문하면 답만 한다. 답에 쓰는 정보는 서버에 저장된 코스 정보뿐(docs/러닝도우미.md) */
