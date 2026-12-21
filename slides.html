@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행 도우미 발표 슬라이드</title>
+<style>
+  :root{--deep:#0a3d4a;--foam:#e3f4f6;--orange:#f28c1b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  /* 가로 16 : 세로 9 무대(1920x1080)를 화면에 맞춰 줄임 */
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:100px 140px}
+  .slide.on{display:flex}
+  .dark{background:var(--deep);color:#fff}
+  .light{background:var(--foam);color:var(--deep)}
+  h1{font-size:150px;line-height:1.15;font-weight:800}
+  h2{font-size:104px;line-height:1.2;font-weight:800;margin-bottom:64px}
+  p,li{font-size:60px;line-height:1.45}
+  .sub{font-size:68px;margin-top:40px}
+  .acc{color:var(--orange)}
+  .tag{position:absolute;top:70px;left:140px;font-size:36px;font-weight:700;letter-spacing:2px}
+  .dark .tag{color:var(--orange)} .light .tag{color:var(--deep);opacity:.6}
+  .row{display:flex;gap:56px;align-items:center}
+  .photo{flex:0 0 700px;height:620px;border-radius:36px;background:center/cover no-repeat;border:8px solid var(--orange)}
+  .txt{flex:1}
+  .steps{list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;align-items:center;gap:36px;margin-bottom:34px;font-size:68px;font-weight:700}
+  .steps li::before{content:counter(s);flex:0 0 100px;height:100px;border-radius:50%;background:var(--orange);color:#fff;font-size:60px;display:flex;align-items:center;justify-content:center}
+  .cards{display:flex;gap:48px}
+  .card{flex:1;background:#fff;border-radius:36px;padding:56px 44px;text-align:center;box-shadow:0 8px 0 rgba(10,61,74,.15)}
+  .card b{display:block;font-size:84px;color:var(--orange);margin-bottom:12px}
+  .card span{font-size:56px;font-weight:700;line-height:1.35;display:block}
+  .two{display:flex;gap:64px}
+  .box{flex:1;background:#fff;border-radius:36px;padding:56px}
+  .box h3{font-size:64px;color:var(--orange);margin-bottom:24px}
+  .box p{font-size:56px}
+  #pg{position:absolute;right:140px;bottom:56px;font-size:34px;opacity:.6;z-index:2}
+  #hint{position:absolute;left:140px;bottom:56px;font-size:30px;opacity:.45;z-index:2}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 -->
+  <section class="slide dark">
+    <div class="row">
+      <div class="txt">
+        <h1>오름,<br>어디부터<br><span class="acc">가야 할까?</span></h1>
+        <p class="sub">고를 곳은 많은데, 정보는 흩어져 있어요</p>
+      </div>
+      <div class="photo" style="background-image:url('images/seongsan-ilchulbong.png')"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide light">
+    <div class="tag">서비스 소개</div>
+    <h1>제주 여행<br>도우미</h1>
+    <p class="sub">조건을 말하면 <span class="acc"><b>오름 코스</b></span>를 짜 줘요</p>
+    <p class="sub" style="margin-top:20px">제주를 처음 오는 여행객을 위해</p>
+  </section>
+
+  <!-- 3 시연 -->
+  <section class="slide dark">
+    <div class="tag">시연</div>
+    <h2>직접 <span class="acc">써 볼게요</span></h2>
+    <ol class="steps">
+      <li>“내일 가족이랑 갈 코스 짜 줘”</li>
+      <li>모르는 조건은 되물어요</li>
+      <li>순서와 이유가 담긴 코스 카드</li>
+      <li>“이 코스로 정하기”</li>
+    </ol>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide light">
+    <div class="tag">이렇게 다릅니다</div>
+    <h2>믿고 쓸 수 있게</h2>
+    <div class="cards">
+      <div class="card"><b>1</b><span>모르면<br>되물어요</span></div>
+      <div class="card"><b>2</b><span>저장된 정보<br>안에서만 추천</span></div>
+      <div class="card"><b>3</b><span>없으면<br>없다고 말해요</span></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide dark">
+    <div class="tag">지금과 다음</div>
+    <h2>여기까지, <span class="acc">그리고</span></h2>
+    <div class="two">
+      <div class="box" style="color:var(--deep)"><h3>지금</h3><p>로그인<br>기록 저장<br>오름 도우미 챗봇</p></div>
+      <div class="box" style="color:var(--deep)"><h3>다음</h3><p>실제 AI 연결<br>인터넷 배포</p></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide light" style="align-items:center;text-align:center">
+    <h1>오름 코스,<br><span class="acc">말만 하세요</span></h1>
+    <p class="sub">감사합니다</p>
+  </section>
+
+  <div id="hint">← → 키로 넘기기</div>
+  <div id="pg"></div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage'), pg=document.getElementById('pg');
+  var i=0;
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    pg.textContent=(i+1)+' / '+slides.length;
+    location.hash='#'+(i+1);
+  }
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+  });
+  addEventListener('resize',fit);
+  fit();
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
