@@ -274,6 +274,7 @@ main>*{flex-shrink:0}
 /* 러닝 여권 */
 .pcover{border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,#2f9fbf,#1f6f8a);color:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh);position:relative;overflow:hidden}.pcover small{letter-spacing:.14em;font-weight:800;opacity:.85;font-size:11px}.pcover b{font-size:26px}.pcover span{font-size:13px;opacity:.9}.pcover::after{content:"🛂";position:absolute;right:16px;bottom:6px;font-size:64px;opacity:.25}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bi{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer}.bi small{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--sub)}.bi.on small{color:#2b2a26}.bdg{width:64px;flex:none}.bi .bdg{width:78px}.bdg svg{width:100%;display:block}
+.tix{display:flex;gap:14px;align-items:center;border:2px dashed #f2b25a;background:#fff8e8}.tix.off{opacity:.55;border-color:#d9cfb8;background:#f6f1e6}.tix.on .tixi{background:#ffe0a6}.tixi{width:52px;height:52px;border-radius:16px;background:#e7e0d0;display:grid;place-items:center;font-size:26px;flex:none}.tix>div{min-width:0}
 </style>
 </head>
 <body>
@@ -291,6 +292,7 @@ main>*{flex-shrink:0}
 <!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
 <script src="supabase-config.js"></script>
 <script src="stations-data.js"></script>
+<script src="coupons-data.js"></script>
 <script>/* config.js(AI 연결값)는 내 컴퓨터에서만 읽음: 공개 주소에는 없는 파일이라 불러오면 404가 남 */(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h===""||location.protocol==="file:"){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)}})()</script>
 <script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
@@ -651,6 +653,10 @@ let BDG=0;
 const badgeSvg=(c,on)=>{const i=++BDG,k=BCOL[c.sc]||['#bbb','#888'];return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(c.name)} 배지 ${on?'획득':'미획득'}"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${on?k[0]:'#e3dccd'}"/><stop offset="1" stop-color="${on?k[1]:'#b9b09d'}"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="url(#bg${i})"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/><text x="50" y="56" font-size="30" text-anchor="middle" ${on?'':'opacity=".45"'}>${on?(BICO[c.sc]||'🏅'):'🔒'}</text><text x="50" y="78" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">${c.km}km</text></svg>`};
 const passRow=c=>{const d=doneMap()[c.id];return d?`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c,1)}</div><div><b>${esc(c.name)}</b><span class="meta">${c.km}km · 완주 ${d.n}번 · 마지막 ${new Date(d.last).toLocaleDateString('ko-KR')}</span><span class="meta">최단 ${durTxt(d.best)}</span></div></div>`:''};
 const doneTag=c=>doneMap()[c.id]?'<span style="background:#d6f0e8;color:#0b6a5f">✓ 완주</span>':'';
+/* ===== 관광지 할인권: 코스를 완주하면 받음(완주 기록에서 계산, 서버 변경 없음) ===== */
+const TOURS=(window.TOUR_COUPONS||[]).filter(t=>t&&t.id&&t.course&&COURSES.some(c=>c.id===t.course)&&(t.fake||t.ck));
+const tourOf=c=>TOURS.find(t=>t.course===c.id);
+const tourCard=(t,on)=>{const c=C(t.course),d=doneMap()[t.course];return `<div class="card tix ${on?'on':'off'}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><span class="tixi">${on?'🎟️':'🔒'}</span><div><b>${esc(t.place)}${t.fake?' <span class="fk">가상 예시</span>':''}</b><span class="meta">${on?esc(t.perk):'완주하면 받아요 · '+esc(c.name)}</span>${on?`<span class="meta">${esc(c.name)} 완주 · ${new Date(d.last).toLocaleDateString('ko-KR')}${t.until?' · '+esc(t.until)+'까지':''}</span><span class="meta">${t.fake?'시제품이라 실제로는 쓸 수 없어요.':'가기 전에 사용 조건을 확인하세요.'}</span>`:''}</div></div>`};
 /* ===== SNS 공유 이미지 (브라우저에서 그림, 서버로 보내지 않음) ===== */
 function wrapTxt(g,t,x,y,mw,lh){let l='';for(const ch of t){const n=l+ch;if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=ch}else l=n}g.fillText(l,x,y);return y}
 function drawBadge(g,c,x,y,r,on){const k=BCOL[c.sc]||['#bbb','#888'],gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,on?k[0]:'#e3dccd');gr.addColorStop(1,on?k[1]:'#b9b09d');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=r*.04;g.setLineDash([r*.06,r*.06]);g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke();g.setLineDash([]);g.textAlign='center';g.font=Math.round(r*.7)+'px sans-serif';g.fillStyle='#000';g.fillText(on?(BICO[c.sc]||'🏅'):'🔒',x,y+r*.18);g.fillStyle='#fff';g.font='800 '+Math.round(r*.24)+'px "Noto Sans KR",sans-serif';g.fillText(c.km+'km',x,y+r*.68)}
@@ -994,6 +1000,7 @@ const R={
   `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진이에요 (코스 실제 모습이 아니에요)</span></div>
    ${say(c.desc)}
    ${(()=>{const d=doneMap()[c.id];return `<div class="gb" style="flex-direction:row;align-items:center;gap:12px"><div class="bdg" style="width:56px">${badgeSvg(c,!!d)}</div><div><b>${d?'✓ 완주했어요 · '+d.n+'번':'아직 완주 전이에요'}</b><span class="meta">${d?'이 코스 배지를 받았어요.':'달린 뒤 "끝까지 달렸어요"를 눌러 완주를 남겨요.'} <a href="#/passport" onclick="event.preventDefault();go('#/passport')">러닝 여권 보기</a></span></div></div>`})()}
+   ${(()=>{const t=tourOf(c);return t?`<div class="gh">관광지 할인권 ${t.fake?'<span class="fk">가상 예시</span>':''}</div>${tourCard(t,!!doneMap()[c.id])}`:''})()}
    <div class="gh">한눈에 보기</div>
    <div class="gb"><dl>
     <div><dt>총 거리</dt><dd>${c.km}km</dd></div><div><dt>예상 소요 시간</dt><dd>약 ${c.min}분</dd></div>
@@ -1098,11 +1105,12 @@ const R={
   const item=r=>{const d=RWD[rwGet(r)];return `<div class="card rwitem" ${r.rid?`onclick="go('#/rec/${r.rid}')"`:''}><span class="rwi">${d[0]}</span><div><b>${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">${esc(r.name)} · ${TIERS[rwTier(r)].n.replace(' 보상','')} · ${dsTxt(r.date)}</span></div></div>`};
   const pend=r=>`<div class="card" onclick="go('${r.rid?'#/rec/'+r.rid:'#/done'}')"><b>🎁 ${esc(r.name)}</b><span class="meta">${TIERS[rwTier(r)].n} · 아직 고르지 않았어요 · 눌러서 고르기</span></div>`;
   const isC=r=>/^(cafe|meal)/.test(rwGet(r)),tab=S.rwTab==='virtual'?'virtual':'coupon',list=got.filter(r=>tab==='coupon'?isC(r):!isC(r));
-  const nC=got.filter(isC).length,nV=got.length-nC;
+  const nT=TOURS.filter(t=>doneMap()[t.course]).length,nC=got.filter(isC).length+nT,nV=got.length-got.filter(isC).length;
   const seg=`<div class="seg"><button class="${tab==='coupon'?'on':''}" onclick="S.rwTab='coupon';route()">🎟️ 할인권 ${nC}</button><button class="${tab==='virtual'?'on':''}" onclick="S.rwTab='virtual';route()">🏅 배지·꾸미기 ${nV}</button></div>`;
-  const hint=tab==='coupon'?'가게에서 쓰는 할인권이에요. 지금은 시제품이라 실제 가게에서는 쓸 수 없어요.':'앱 안에서만 쓰는 가상 보상이에요. 꾸미기 아이템은 내 조랑이에게 입힐 수 있어요.';
+  const hint=tab==='coupon'?'관광지·가게에서 쓰는 할인권이에요. 지금은 시제품이라 실제로는 쓸 수 없어요.':'앱 안에서만 쓰는 가상 보상이에요. 꾸미기 아이템은 내 조랑이에게 입힐 수 있어요.';
   shell('보상함','내가 받은 보상',
   `${acct()}${seg}${say(hint,'hi')}
+   ${tab==='coupon'&&TOURS.length?`<div class="lab">🏞️ 관광지 할인권 ${nT}/${TOURS.length} · 코스를 완주하면 받아요</div>${[...TOURS].sort((a,b)=>(doneMap()[b.course]?1:0)-(doneMap()[a.course]?1:0)).map(t=>tourCard(t,!!doneMap()[t.course])).join("")}<div class="lab">☕ 카페·식당 할인권</div>`:''}
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
    ${list.length?`<div class="lab">${tab==='coupon'?'받은 할인권':'받은 배지·아이템'}</div>${list.map(item).join('')}`:`<div class="note" style="text-align:center">${S.mode==='user'?(tab==='coupon'?'아직 받은 할인권이 없어요.':'아직 받은 배지·아이템이 없어요.'):'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.'}</div>`}
    <div class="spacer"></div>${S.mode==='user'&&tab==='virtual'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/main')">코스 보러 갈래요</button>
@@ -1128,7 +1136,8 @@ const R={
   shell('오늘의 기록','내 완주',
   `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
-   ${isDone(last)?`<div class="lab">🏅 코스 배지</div><div class="card sel cc"><div class="bdg">${badgeSvg(C(last.id),1)}</div><div><b>${esc(last.name)} 배지를 받았어요</b><span class="meta">제주 러닝 여권에 모였어요</span></div></div><div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 완주 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
+   ${isDone(last)?`<div class="lab">🏅 코스 배지</div><div class="card sel cc"><div class="bdg">${badgeSvg(C(last.id),1)}</div><div><b>${esc(last.name)} 배지를 받았어요</b><span class="meta">제주 러닝 여권에 모였어요</span></div></div>${tourOf(C(last.id))?`<div class="lab">🏞️ 관광지 할인권</div>${tourCard(tourOf(C(last.id)),true)}`:''}
+<div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 완주 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
    ${rwBox(last,last.rid||'last')}
    ${stamps}
    <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
