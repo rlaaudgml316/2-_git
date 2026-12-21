@@ -161,7 +161,7 @@
     // 이전 장의 나타난 상태를 지워 다음에 올 때 처음부터 보이게 함
     slides.forEach(function(el,k){ if(k!==i)[].forEach.call(el.querySelectorAll('[data-s]'),function(e){e.classList.remove('vis')}) });
     paint();
-    history.replaceState(null,'','#'+(i+1));
+    try{history.replaceState(null,'','#'+(i+1))}catch(err){}
   }
   function next(){
     if(step<maxOf[i]){step++;paint()}
@@ -177,6 +177,8 @@
     else if(e.key==='Home')show(0,false);
     else if(e.key==='End')show(slides.length-1,true);
   });
+  // 키보드가 안 먹는 환경 대비: 화면을 클릭/터치하면 → 와 같음
+  document.addEventListener('click',function(){next()});
   addEventListener('resize',fit);
   fit();
   show((parseInt(location.hash.slice(1),10)||1)-1,false);
