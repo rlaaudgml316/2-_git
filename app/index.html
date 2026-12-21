@@ -218,6 +218,12 @@ main>*{flex-shrink:0}
 #reclist,#recbox{display:flex;flex-direction:column;gap:11px}
 .guide .row .btn{font-size:14.5px;padding:13px 6px;white-space:nowrap}
 .big3 .btn.stop{background:var(--card);color:#b5412f;border:2px solid #efc9bd;box-shadow:none}
+/* 조랑이 꾸미기 */
+.pw{position:relative;display:inline-block}.pw img,.pw svg{display:block;width:100%;height:100%}.pw svg{position:absolute;left:0;top:0;pointer-events:none}
+.hero .pw{width:168px;height:168px;animation:float 3s ease-in-out infinite;cursor:pointer}
+.pw.runner{position:absolute;left:50%;bottom:8px;width:112px;height:112px;margin-left:-56px;animation:gallop .45s ease-in-out infinite}
+.dressbox{display:grid;place-items:center;height:230px;border-radius:28px;background:radial-gradient(circle at 50% 40%,#fff7e3,#fde3b0);box-shadow:var(--sh);flex:none}.dresspony{width:210px;height:210px}
+.kopt.lock{opacity:.55}
 .scap{position:absolute;left:12px;top:12px;background:#fffdf8d9;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 .snote{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:#0006;border-radius:8px;padding:2px 8px}
 </style>
@@ -642,10 +648,10 @@ const dsTxt=ms=>new Date(ms).toLocaleDateString('ko-KR',{month:'long',day:'numer
 const dtTxt=ms=>new Date(ms).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
 function setAuth(a){AUTH=a;try{a?localStorage.setItem(AUTHK,JSON.stringify(a)):localStorage.removeItem(AUTHK)}catch(e){}}
 async function loadRecs(){const j=await sb('/rest/v1/records?'+RSEL+'&order=created_at.desc');const old=new Map(S.log.filter(r=>r.rid).map(r=>[r.rid,r]));
- S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);if(!o)return n;const kp=o.reward;Object.assign(o,n);if(!o.reward)o.reward=kp||'';return o});S.log.forEach(r=>{if(!r.reward&&RW[r.rid]){r.reward=RW[r.rid];rwPush(r,true)}});return S.log}
-function forceLogout(msg){setAuth(null);S.mode='';S.log=[];S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
+ S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);if(!o)return n;const kp=o.reward;Object.assign(o,n);if(!o.reward)o.reward=kp||'';return o});S.log.forEach(r=>{if(!r.reward&&RW[r.rid]){r.reward=RW[r.rid];rwPush(r,true)}});await loadOutfit();return S.log}
+function forceLogout(msg){setAuth(null);S.mode='';S.log=[];S.outfit={};S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
 window.useGuest=()=>{S.mode='guest';S.log=[];STACK=[];CUR='#/main';route()};
-window.logout=async()=>{try{if(AUTH)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}setAuth(null);S.mode='';S.log=[];S.authMsg='';STACK=[];CUR='#/start';route()};
+window.logout=async()=>{try{if(AUTH)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}setAuth(null);S.mode='';S.log=[];S.outfit={};S.authMsg='';STACK=[];CUR='#/start';route()};
 window.authGo=async()=>{const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value,er=$('#autherr'),b=$('#authbtn'),sg=S.authTab==='signup';
  er.textContent='';if(!u||!p){er.textContent='아이디와 비밀번호를 입력해 주세요.';return}
  if(sg&&!/^[a-z0-9_]{4,16}$/.test(u)){er.textContent='아이디는 영문 소문자·숫자·밑줄(_) 4~16자로 만들어 주세요.';return}
@@ -732,7 +738,7 @@ const R={
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
-   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="images/${rain?'main':'run'}.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
+   <div class="hero avw hi" onclick="cheer(this)">${rain?'<img class="heroimg" src="images/main.png" alt="조랑이">':ponyPw('heroimg')}<i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
    ${say(greet()+' 오늘은 '+(rain?'숲길로 달려 볼까요?':'바다 쪽으로 달려 볼까요?'),rain?'rain':'')}
    <div class="ask" style="font-size:21px">지금 어디시나요?</div>
    ${chips(['현재 위치','숙소'],S.where,'setWhere')}
@@ -809,7 +815,7 @@ const R={
  run(){const c=C(S.sel);if(!S.runStart){S.runStart=Date.now();S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
   `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간 (거리·속도 숫자는 보여 드리지 않아요)</div>
-   <div class="track"><img class="runner" src="images/${(S.rain||S.weather==='비')?'main':'run'}.png" alt="달리는 조랑이"></div>
+   <div class="track">${(S.rain||S.weather==='비')?'<img class="runner" src="images/main.png" alt="달리는 조랑이">':ponyPw('runner')}</div>
    ${say('천천히, 숨 고르면서 가요.','run','runsay')}<div class="src" id="cheerSrc"></div>
    <div class="big3"><button class="btn a" onclick="S.rain=true;S.from='run';go('#/map')">☂️ 쉴 곳 찾기</button>
    <button class="btn o" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
@@ -834,14 +840,14 @@ const R={
    <div class="note">장소 이름·운영 시간·요금·거리는 모두 시제품용 가상 정보예요. 실제 가게가 아니에요.</div>`,{back:1,tab:'#/map'})},
  /* ===== 보상함: 받은 보상 모아 보기 ===== */
  rewards(){const got=S.log.filter(r=>rwGet(r)&&RWD[rwGet(r)]),wait=S.mode==='user'?S.log.filter(r=>!rwGet(r)&&r.rid):[];
-  const cnt=k=>got.filter(r=>rwGet(r)===k).length,coupons=got.filter(r=>rwGet(r)!=='badge').length,badges=cnt('badge');
+  const cnt=k=>got.filter(r=>rwGet(r)===k).length,coupons=got.filter(r=>/^(cafe|meal)/.test(rwGet(r))).length,badges=got.filter(r=>/^it_/.test(rwGet(r))).length;
   const item=r=>{const d=RWD[rwGet(r)];return `<div class="card rwitem" ${r.rid?`onclick="go('#/rec/${r.rid}')"`:''}><span class="rwi">${d[0]}</span><div><b>${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">${esc(r.name)} · ${TIERS[rwTier(r)].n.replace(' 보상','')} · ${dsTxt(r.date)}</span></div></div>`};
   const pend=r=>`<div class="card" onclick="go('${r.rid?'#/rec/'+r.rid:'#/done'}')"><b>🎁 ${esc(r.name)}</b><span class="meta">${TIERS[rwTier(r)].n} · 아직 고르지 않았어요 · 눌러서 고르기</span></div>`;
   shell('보상함','내가 받은 보상',
-  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>기념 배지</small></div></div>`:say(S.mode==='user'?'아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!':'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.','hi')}
+  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>꾸미기 아이템</small></div></div>`:say(S.mode==='user'?'아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!':'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.','hi')}
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
    ${got.length?`<div class="lab">받은 보상</div>${got.map(item).join('')}`:''}
-   <div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
+   <div class="spacer"></div>${S.mode==='user'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
    <div class="note">보상은 시제품용 가상 쿠폰이에요. 실제 가게에서 쓸 수 없고, 고른 보상은 내 계정에 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
@@ -862,7 +868,7 @@ const R={
 };
 /* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 서버 records.reward에 저장) ===== */
 const RWD={badge:['🏅','기념 배지','조랑이 기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 가상'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 가상'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 가상'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 가상'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 가상']};
-const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge']}];
+const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5','it_band','it_scarf']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5','it_cap','it_glass','it_scarf2']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge','it_flower','it_crown','it_heart']}];
 // 보상 등급: 예상 시간의 30% 미만이면 완주로 치지 않음(도전), 60%~100%면 우수, 그 사이는 완주
 const rwTier=r=>{if(!r.full)return 0;const c=C(r.id),e=c&&c.min?c.min*60:0;if(!e)return 1;if(r.sec<e*0.3)return 0;return r.sec>=e*0.6&&r.sec<=e?2:1};
 let RW={};try{RW=JSON.parse(localStorage.getItem('runjeju_rw')||'{}')}catch(e){}
@@ -875,6 +881,38 @@ window.pickRw=(key,id)=>{if(S.mode!=='user')return;const r=key==='last'?S.log[0]
  route()};
 /* 고른 보상을 내 기록(서버)에 저장. 한 번 정해지면 서버가 바꾸지 못하게 막음 */
 async function rwPush(r,quiet){if(!r.rid||!r.reward)return;const id=r.reward;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{reward:id}});if(RW[r.rid]){delete RW[r.rid];try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}}catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}if(!quiet){r.reward='';r.rwErr=e.msg||'보상을 저장하지 못했어요. 다시 골라 주세요.';if(/done|rec|rewards/.test(CUR))route()}}}
+/* ===== 조랑이 꾸미기 (시제품) =====
+   아이템은 얼굴 쪽 3칸(머리·눈·목)만. 그림은 run.png(479x479, 우비 없는 조랑이) 위에 SVG로 겹쳐 그림.
+   아이템은 보상으로만 얻고(records.reward의 it_*), 지금 입은 모습은 profiles.outfit에 저장. */
+const SLOTS=[['head','머리'],['eyes','눈'],['neck','목']];
+const ITEMS={
+ it_cap:{slot:'head',icon:'🧢',name:'러닝 캡',d:'햇빛을 막아 주는 주황 캡',svg:'<path d="M292 122Q330 58 384 112L386 124Q338 108 292 132Z" fill="#f28c28" stroke="#b9650d" stroke-width="3"/><path d="M376 112Q414 112 430 128Q398 130 378 124Z" fill="#c46a10"/><circle cx="338" cy="84" r="5" fill="#fff3cf"/>'},
+ it_band:{slot:'head',icon:'🎽',name:'청록 머리띠',d:'땀을 막아 주는 머리띠',svg:'<path d="M292 128Q336 98 384 122" fill="none" stroke="#0f8b7d" stroke-width="11" stroke-linecap="round"/><path d="M300 126Q336 106 378 124" fill="none" stroke="#f28c28" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'},
+ it_flower:{slot:'head',icon:'🌺',name:'동백꽃 핀',d:'제주 동백꽃 모양 머리핀',svg:'<g transform="translate(304 126)"><g fill="#e5533d" stroke="#a82c1c" stroke-width="2"><circle cx="0" cy="-12" r="10"/><circle cx="12" cy="-4" r="10"/><circle cx="7" cy="10" r="10"/><circle cx="-7" cy="10" r="10"/><circle cx="-12" cy="-4" r="10"/></g><circle r="6" fill="#ffd36a" stroke="#d9961a" stroke-width="2"/></g>'},
+ it_crown:{slot:'head',icon:'👑',name:'귤 왕관',d:'우수 완주 기념 귤 왕관',svg:'<path d="M298 124L306 88L324 108L340 80L356 108L374 88L384 122Z" fill="#ffc93c" stroke="#d9961a" stroke-width="3" stroke-linejoin="round"/><circle cx="341" cy="70" r="10" fill="#f28c28" stroke="#b9650d" stroke-width="2"/><path d="M341 60Q350 52 356 58Q348 64 341 60Z" fill="#4c9a50"/>'},
+ it_glass:{slot:'eyes',icon:'🕶️',name:'스포츠 선글라스',d:'눈부심 없이 달려요',svg:'<path d="M308 180L282 168" stroke="#1f2a2e" stroke-width="6" stroke-linecap="round"/><ellipse cx="327" cy="184" rx="22" ry="16" fill="#1f2a2e" stroke="#0e1517" stroke-width="3"/><path d="M314 178Q322 172 332 174" stroke="#8fd3e6" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ it_heart:{slot:'eyes',icon:'💖',name:'하트 안경',d:'우수 완주 기념 안경',svg:'<path d="M308 180L282 168" stroke="#d6336c" stroke-width="5" stroke-linecap="round"/><path d="M327 204C300 188 304 166 316 166C322 166 327 170 327 175C327 170 332 166 338 166C350 166 354 188 327 204Z" fill="#ff7aa8" stroke="#d6336c" stroke-width="3" stroke-linejoin="round"/>'},
+ it_scarf:{slot:'neck',icon:'🧣',name:'청록 스카프',d:'시원한 청록 스카프',svg:'<path d="M222 218Q262 246 304 226L310 248Q262 276 214 244Z" fill="#2bb5a5" stroke="#1b7f73" stroke-width="3" stroke-linejoin="round"/><path d="M226 240L208 282L234 272Z" fill="#1f8f82" stroke="#1b7f73" stroke-width="3" stroke-linejoin="round"/>'},
+ it_scarf2:{slot:'neck',icon:'🧣',name:'귤빛 스카프',d:'제주 귤빛 스카프',svg:'<path d="M222 218Q262 246 304 226L310 248Q262 276 214 244Z" fill="#ffb347" stroke="#c46a10" stroke-width="3" stroke-linejoin="round"/><path d="M226 240L208 282L234 272Z" fill="#f28c28" stroke="#c46a10" stroke-width="3" stroke-linejoin="round"/>'}
+};
+Object.keys(ITEMS).forEach(k=>{const i=ITEMS[k];RWD[k]=[i.icon,i.name,'꾸미기 아이템 · '+SLOTS.find(s=>s[0]===i.slot)[1]]});
+S.outfit=S.outfit||{};
+const owned=()=>new Set(S.log.map(rwGet).filter(id=>ITEMS[id]));
+// 지금 입은 모습 → 겹쳐 그릴 SVG 조각(목·머리·눈 순서). 가지고 있지 않은 아이템은 그리지 않음
+function outfitSvg(o){const own=owned();return ['neck','head','eyes'].map(s=>{const id=o&&o[s];return id&&own.has(id)&&ITEMS[id].slot===s?ITEMS[id].svg:''}).join('')}
+function ponyPw(cls,o){return `<span class="pw ${cls||''}"><img src="images/run.png" alt="조랑이"><svg viewBox="0 0 479 479" aria-hidden="true">${outfitSvg(o||S.outfit)}</svg></span>`}
+const outStr=o=>SLOTS.map(s=>o[s[0]]||'').filter(Boolean).join(',');
+let OT=0;function outPush(){clearTimeout(OT);OT=setTimeout(async()=>{if(S.mode!=='user'||!AUTH)return;try{await sb('/rest/v1/profiles?id=eq.'+AUTH.uid,{method:'PATCH',body:{outfit:outStr(S.outfit)}})}catch(e){if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')}},500)}
+async function loadOutfit(){if(S.mode!=='user'||!AUTH)return;try{const j=await sb('/rest/v1/profiles?select=outfit&id=eq.'+AUTH.uid);const t=(j[0]&&j[0].outfit)||'',o={};t.split(',').forEach(id=>{if(ITEMS[id])o[ITEMS[id].slot]=id});S.outfit=o}catch(e){}}
+window.wear=(slot,id)=>{if(S.mode!=='user')return;if(id&&!(owned().has(id)&&ITEMS[id]&&ITEMS[id].slot===slot))return;if(id)S.outfit[slot]=id;else delete S.outfit[slot];outPush();route()};
+R.dress=function(){const own=owned(),n=own.size;
+ const slotBox=([k,nm])=>{const list=Object.keys(ITEMS).filter(i=>ITEMS[i].slot===k);
+  return `<div class="lab">${nm}</div><div class="kopts">${`<button class="kopt ${S.outfit[k]?'':'on'}" onclick="wear('${k}','')"><span class="e">🚫</span>벗기</button>`}${list.map(id=>{const it=ITEMS[id],has=own.has(id);return `<button class="kopt ${S.outfit[k]===id?'on':''} ${has?'':'lock'}" ${has?`onclick="wear('${k}','${id}')"`:'disabled'}><span class="e">${has?it.icon:'🔒'}</span>${it.name}<small>${has?it.d:'보상으로 얻을 수 있어요'}</small></button>`}).join('')}</div>`};
+ shell('내 조랑이 꾸미기',`아이템 ${n}/${Object.keys(ITEMS).length}개`,
+ `<div class="dressbox">${ponyPw('dresspony')}</div>${say(n?'마음에 드는 아이템을 골라 입혀 보세요!':'아직 아이템이 없어요. 달리고 나서 보상으로 아이템을 골라 보세요!',n?'hi':'')}
+  ${SLOTS.map(slotBox).join('')}
+  <div class="note">비 오는 날 화면에서는 조랑이가 우비를 입어서 꾸민 모습이 보이지 않아요. 아이템은 시제품용 그림이에요.</div>
+  <button class="btn o" onclick="goBack()">보상함으로</button>`,{back:1,tab:'#/rewards'})};
 /* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const DONE_FULL='오늘도 제주를 달렸어요. 수고했어요!',DONE_PART='오늘은 여기까지! 달린 만큼이 멋진 기록이에요.';
@@ -911,7 +949,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
 if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
