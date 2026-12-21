@@ -39,6 +39,10 @@
   #pg{position:absolute;right:140px;bottom:56px;font-size:34px;opacity:.6;z-index:2}
   #hint{position:absolute;left:140px;bottom:56px;font-size:30px;opacity:.45;z-index:2}
 
+  /* 영상용 그림 저장 모드(?cap=): 움직임을 끄고 안내 글자를 숨김 */
+  .capmode *{transition:none!important;animation:none!important}
+  .capmode #hint,.capmode #pg{display:none}
+
   /* ---- 3장 시연: 글(왼쪽) + 화면 사진(오른쪽) ---- */
   .demo{display:flex;align-items:center;gap:80px;height:100%}
   .dtext{flex:1;position:relative;height:100%}
@@ -215,6 +219,16 @@
   addEventListener('resize',fit);
   fit();
   show((parseInt(location.hash.slice(1),10)||1)-1,false);
+
+  // 영상용 그림 저장 보조: ?cap=장-순서 (예: ?cap=3-2, 장 시작은 ?cap=3-0)
+  // 움직임·안내 글자 없이 그 단계의 완성된 모습만 보여 준다.
+  var cp=location.search.match(/[?&]cap=(\d+)-(\d+)/);
+  if(cp){
+    document.body.classList.add('capmode');
+    show(+cp[1]-1,false);
+    step=Math.min(+cp[2],maxOf[i]);
+    paint();
+  }
 })();
 </script>
 </body>
