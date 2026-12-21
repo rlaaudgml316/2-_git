@@ -635,14 +635,14 @@ async function sb(path,o){o=o||{};if(!SB.url||!SB.key)throw{msg:'로그인 서�
  let r;try{r=await fetch(SB.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw{msg:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'}}
  let j=null;try{j=await r.json()}catch(e){}
  if(!r.ok)throw{status:r.status,msg:sbMsg(r.status,j,o.kind)};return j}
-const RSEL='select=id,course_id,sec,full,memo,created_at';
-const mapRec=r=>{const c=COURSES.find(x=>x.id===r.course_id);return{rid:r.id,id:r.course_id,name:c?c.name:'알 수 없는 코스',area:c?c.area:'',sec:r.sec,full:r.full,memo:r.memo||'',date:Date.parse(r.created_at)}};
+const RSEL='select=id,course_id,sec,full,memo,created_at,reward';
+const mapRec=r=>{const c=COURSES.find(x=>x.id===r.course_id);return{rid:r.id,id:r.course_id,name:c?c.name:'알 수 없는 코스',area:c?c.area:'',sec:r.sec,full:r.full,memo:r.memo||'',date:Date.parse(r.created_at),reward:r.reward||''}};
 const durTxt=s=>(s>=60?Math.floor(s/60)+'분 ':'')+(s%60)+'초';
 const dsTxt=ms=>new Date(ms).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
 const dtTxt=ms=>new Date(ms).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
 function setAuth(a){AUTH=a;try{a?localStorage.setItem(AUTHK,JSON.stringify(a)):localStorage.removeItem(AUTHK)}catch(e){}}
 async function loadRecs(){const j=await sb('/rest/v1/records?'+RSEL+'&order=created_at.desc');const old=new Map(S.log.filter(r=>r.rid).map(r=>[r.rid,r]));
- S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);return o?Object.assign(o,n):n});return S.log}
+ S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);if(!o)return n;const kp=o.reward;Object.assign(o,n);if(!o.reward)o.reward=kp||'';return o});S.log.forEach(r=>{if(!r.reward&&RW[r.rid]){r.reward=RW[r.rid];rwPush(r,true)}});return S.log}
 function forceLogout(msg){setAuth(null);S.mode='';S.log=[];S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
 window.useGuest=()=>{S.mode='guest';S.log=[];STACK=[];CUR='#/main';route()};
 window.logout=async()=>{try{if(AUTH)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}setAuth(null);S.mode='';S.log=[];S.authMsg='';STACK=[];CUR='#/start';route()};
@@ -665,7 +665,7 @@ function saveNote(r){return S.mode!=='user'?'로그인 없이 쓰는 중이라 �
  r.saveErr?esc(r.saveErr)+' <button class="link" onclick="saveRemote(S.log[0])">다시 저장</button>':r.rid?'내 기록에 저장했어요. 사진은 저장되지 않아요.':'내 기록에 저장하는 중이에요…'}
 function setSaveNote(){const el=$('#savest');if(el&&S.log[0])el.innerHTML=saveNote(S.log[0])}
 async function saveRemote(rec){rec.saveErr='';setSaveNote();
- try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;if(rec.reward){RW[rec.rid]=rec.reward;try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
+ try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;if(rec.reward)rwPush(rec);rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
  catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}rec.saveErr=(e.msg||'저장하지 못했어요.')}
  setSaveNote()}
 let MT=0;function memoPush(r){clearTimeout(MT);MT=setTimeout(async()=>{if(!r.rid)return;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{memo:r.memo||''}})}catch(e){}},700)}
@@ -842,7 +842,7 @@ const R={
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
    ${got.length?`<div class="lab">받은 보상</div>${got.map(item).join('')}`:''}
    <div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
-   <div class="note">보상은 시제품용 가상 쿠폰이에요. 실제 가게에서 쓸 수 없고, 고른 보상은 이 기기에만 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
+   <div class="note">보상은 시제품용 가상 쿠폰이에요. 실제 가게에서 쓸 수 없고, 고른 보상은 내 계정에 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
@@ -860,7 +860,7 @@ const R={
    ${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:''}
    <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});askRecap(last)}
 };
-/* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 이 기기에만 저장) ===== */
+/* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 서버 records.reward에 저장) ===== */
 const RWD={badge:['🏅','기념 배지','조랑이 기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 가상'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 가상'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 가상'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 가상'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 가상']};
 const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge']}];
 // 보상 등급: 예상 시간의 30% 미만이면 완주로 치지 않음(도전), 60%~100%면 우수, 그 사이는 완주
@@ -870,9 +870,11 @@ const rwGet=r=>r.reward||(r.rid&&RW[r.rid])||'';
 function rwBox(r,key){const t=TIERS[rwTier(r)],got=rwGet(r);
  if(got&&RWD[got]){const d=RWD[got];return `<div class="lab">🎁 ${t.n}</div><div class="card sel rwdone"><b>${d[0]} ${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">받았어요 · 시제품이라 실제로 쓸 수 있는 쿠폰은 아니에요</span></div>`}
  if(S.mode!=='user')return `<div class="lab">🎁 ${t.n}</div><div class="card rwlock"><b>🔒 로그인하면 보상을 받을 수 있어요</b><span class="meta">로그인 없이 쓰면 기록이 남지 않아서 보상도 드릴 수 없어요. 이 기록은 ${t.n.replace(' 보상','')} 등급이에요.</span><button class="btn a" style="margin-top:8px" onclick="S.authTab='login';S.authMsg='';go('#/login')">로그인하고 보상 받기</button></div>`;
- return `<div class="lab">🎁 ${t.n} · 하나를 골라 주세요</div><div class="meta" style="margin:-2px 0 2px;color:var(--sub);font-size:12.5px">${t.d}</div><div class="kopts one">${t.o.map(id=>{const d=RWD[id];return `<button class="kopt" onclick="pickRw('${key}','${id}')"><span class="e">${d[0]}</span><span>${d[1]}<small>${d[2]}</small></span></button>`}).join('')}</div><div class="note">보상은 시제품용 가상 쿠폰이에요. 고르면 바꿀 수 없어요.</div>`}
-window.pickRw=(key,id)=>{if(S.mode!=='user')return;const r=key==='last'?S.log[0]:S.log.find(x=>x.rid===key);if(!r||rwGet(r)||!TIERS[rwTier(r)].o.includes(id))return;r.reward=id;
- if(r.rid){RW[r.rid]=id;try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}route()};
+ return `${r.rwErr?`<div class="err">${esc(r.rwErr)}</div>`:''}<div class="lab">🎁 ${t.n} · 하나를 골라 주세요</div><div class="meta" style="margin:-2px 0 2px;color:var(--sub);font-size:12.5px">${t.d}</div><div class="kopts one">${t.o.map(id=>{const d=RWD[id];return `<button class="kopt" onclick="pickRw('${key}','${id}')"><span class="e">${d[0]}</span><span>${d[1]}<small>${d[2]}</small></span></button>`}).join('')}</div><div class="note">보상은 시제품용 가상 쿠폰이에요. 고르면 바꿀 수 없어요.</div>`}
+window.pickRw=(key,id)=>{if(S.mode!=='user')return;const r=key==='last'?S.log[0]:S.log.find(x=>x.rid===key);if(!r||rwGet(r)||!TIERS[rwTier(r)].o.includes(id))return;r.reward=id;r.rwErr='';if(r.rid)rwPush(r);
+ route()};
+/* 고른 보상을 내 기록(서버)에 저장. 한 번 정해지면 서버가 바꾸지 못하게 막음 */
+async function rwPush(r,quiet){if(!r.rid||!r.reward)return;const id=r.reward;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{reward:id}});if(RW[r.rid]){delete RW[r.rid];try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}}catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}if(!quiet){r.reward='';r.rwErr=e.msg||'보상을 저장하지 못했어요. 다시 골라 주세요.';if(/done|rec|rewards/.test(CUR))route()}}}
 /* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const DONE_FULL='오늘도 제주를 달렸어요. 수고했어요!',DONE_PART='오늘은 여기까지! 달린 만큼이 멋진 기록이에요.';
