@@ -40,4 +40,5 @@ desktop.ini
 .data/
 
 # 발표 영상 결과물(용량이 커서 올리지 않음)
-video/
+video/*
+!video/jeju-oreum-presentation.mp4
