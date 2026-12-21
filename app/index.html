@@ -257,6 +257,18 @@ main>*{flex-shrink:0}
 .plan li{position:relative;padding-left:34px;counter-increment:p}.plan li::before{content:counter(p);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#f6a82c;color:#2b2a26;font-size:13px;font-weight:800;display:grid;place-items:center}
 .plan li b{display:block;font-size:15px}.plan li span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
 .scene.ph{height:auto;aspect-ratio:16/10;overflow:hidden}.scene.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* 코스 상세: 가이드북 */
+.gh{font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;color:#7a4a00;margin:14px 2px -4px;display:flex;align-items:center;gap:8px}.gh::after{content:"";flex:1;height:1px;background:#e9d3a5}
+.gb{background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;border:1px dashed #ecd9ae}
+.gb dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.gb dl>div{min-width:0}.gb dl .wide{grid-column:1/-1}
+.gb dt{font-size:11.5px;color:var(--sub);font-weight:700}.gb dd{margin:2px 0 0;font-size:15px;font-weight:800;line-height:1.4}
+.na{display:inline-block;font-size:12.5px;font-weight:700;color:#8a6a1f;background:#fff1d6;border-radius:999px;padding:2px 10px}
+.gmap{border-radius:16px;overflow:hidden;border:1px solid #d4ebf3}.gmap .jmap{display:block;width:100%;height:auto}
+.cau{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55}
+.gb a{color:#9a5b00;font-weight:700}
+.gb>.card{box-shadow:none;background:#fffaf0}
+.fk{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:#8a6a1f;border-radius:999px;padding:1px 8px;letter-spacing:0;vertical-align:middle}
+.gb>div>b,.gb>div>.meta{display:block}.gb>div+div{border-top:1px dashed #ecd9ae;padding-top:8px}
 </style>
 </head>
 <body>
@@ -359,17 +371,54 @@ const COURSES = [
  {id:'c8',name:'사려니숲길 편도',area:'함덕·조천',sc:'숲길',km:10,lv:1,min:80,surface:'흙길, 비 오면 질척',up:'완만한 평지',desc:'삼나무 숲을 길게 달리는 코스. 중간에 화장실이 적어 미리 준비가 필요합니다.'},
  {id:'c9',name:'새연교~외돌개 산책로',area:'서귀포',sc:'해안길',km:5,lv:1,min:50,surface:'포장·데크, 계단 일부',up:'계단과 오르막 몇 곳',desc:'다리와 절벽 해안을 따라 달리는 서귀포의 대표 코스.'},
  {id:'c10',name:'치유의 숲 숲길',area:'서귀포',sc:'숲길',km:3,lv:1,min:40,surface:'흙길·데크',up:'완만한 오르막',desc:'편백 숲 속을 달리는 조용한 코스.'},
- {id:'c11',name:'서귀포 칠십리 해안 달리기',area:'서귀포',sc:'해안길',km:10,lv:2,min:90,surface:'포장·돌길·계단',up:'오르내림이 많음',desc:'긴 해안 코스로, 체력과 물 준비가 필요합니다.'}
+ {id:'c11',name:'서귀포 칠십리 해안 달리기',area:'서귀포',sc:'해안길',km:10,lv:2,min:90,surface:'포장·돌길·계단',up:'오르내림이 많음',desc:'긴 해안 코스로, 체력과 물 준비가 필요합니다.'},
+ {id:'c12',name:'돌담마을 한 바퀴',area:'함덕·조천',sc:'마을길',km:3,lv:0,min:30,surface:'포장 평지, 좁은 마을길',up:'오르막 거의 없음',desc:'돌담 사이 골목을 느리게 도는 마을 산책 코스. 달리기보다 걷다 달리다 하기 좋아요.',vx:1},
+ {id:'c13',name:'밭담 따라 마을 순환',area:'서귀포',sc:'마을길',km:6,lv:1,min:55,surface:'포장 평지, 일부 흙길',up:'완만한 오르내림',desc:'밭담과 골목이 이어지는 마을 길. 차량이 드물지만 농기계가 지나다닐 수 있어요.',vx:1},
+ {id:'c14',name:'바람언덕 오름 순환',area:'애월',sc:'오름',km:7,lv:1,min:70,surface:'흙길·잔디, 일부 계단',up:'완만한 긴 오르막',desc:'억새 능선을 따라 한 바퀴 도는 중간 길이 코스. 바람이 센 날엔 모자를 꼭 챙기세요.',vx:1},
 ];
 const LV=['쉬움','보통','어려움'];
 COURSES.forEach(c=>{c.lvn=LV[c.lv]});
 // 코스 이름에 나오는 장소(이름을 풀어 쓴 것일 뿐, 위치·볼거리·영업 정보는 확인되지 않음)
-const PL={c1:['이호테우','용두암'],c2:['용담'],c3:['도두봉'],c4:['절물'],c5:['한담'],c6:['새별오름'],c7:['함덕 해변','서우봉'],c8:['사려니숲길'],c9:['새연교','외돌개'],c10:['치유의 숲'],c11:['칠십리']};
+const PL={c12:['돌담골목'],c13:['밭담길'],c14:['억새 능선'],c1:['이호테우','용두암'],c2:['용담'],c3:['도두봉'],c4:['절물'],c5:['한담'],c6:['새별오름'],c7:['함덕 해변','서우봉'],c8:['사려니숲길'],c9:['새연교','외돌개'],c10:['치유의 숲'],c11:['칠십리']};
 COURSES.forEach(c=>{c.pl=PL[c.id]||[]});
+// ── 가상 시제품 데이터 (실제 시설·업체·경로가 아님. 화면에 "가상 예시"로 표시) ──
+const VX={
+c1:{a:'이호테우 쪽 출발 지점',b:'용두암 쪽 도착 지점',t:'출발 지점 근처 공중화장실 1곳',p:'출발 지점 옆 소형 주차장',best:['노을']},
+c2:{a:'용담 해안 산책로 입구',b:'같은 곳으로 돌아오는 왕복',t:'산책로 입구 화장실 1곳',p:'입구 앞 무료 주차 공간',best:['노을']},
+c3:{a:'도두봉 입구',b:'도두봉 입구(한 바퀴)',t:'입구 쪽 화장실 1곳',p:'입구 앞 주차장',best:['일출','노을']},
+c4:{a:'숲길 탐방안내소 앞',b:'탐방안내소 앞(순환)',t:'탐방안내소 화장실',p:'탐방안내소 주차장',best:[]},
+c5:{a:'한담 해안길 시작점',b:'한담 해안길 끝 전망 쉼터',t:'시작점 근처 화장실 1곳',p:'시작점 가까운 주차장',best:['노을']},
+c6:{a:'오름 입구 주차장',b:'오름 정상 후 같은 곳',t:'입구 화장실 1곳',p:'입구 주차장(넓음)',best:['노을']},
+c7:{a:'해변 공원 앞',b:'능선 전망대',t:'해변 공원 화장실',p:'해변 공영 주차장',best:['일출']},
+c8:{a:'숲길 입구',b:'숲길 반환 지점',t:'입구 화장실',p:'입구 주차장(작음)',best:[]},
+c9:{a:'다리 앞 광장',b:'바다 절벽 전망대',t:'광장 화장실',p:'광장 옆 주차장',best:['노을']},
+c10:{a:'치유 숲 안내소',b:'안내소(순환)',t:'안내소 화장실',p:'안내소 주차장',best:[]},
+c11:{a:'해안 산책로 동쪽 시작점',b:'해안 산책로 서쪽 끝',t:'구간 중간 2곳',p:'시작점·끝점 주차장',best:['일출']},
+c12:{a:'마을 입구 정자',b:'마을 입구 정자(순환)',t:'마을회관 화장실',p:'마을 입구 공터',best:[]},
+c13:{a:'마을 안내판 앞',b:'마을 안내판 앞(순환)',t:'마을 쉼터 화장실',p:'마을 입구 공터',best:[]},
+c14:{a:'언덕 입구 주차장',b:'언덕 입구(순환)',t:'입구 화장실 1곳',p:'입구 주차장',best:['노을']}
+};
+COURSES.forEach(c=>{const v=VX[c.id];if(v){c.from=v.a;c.to=v.b;c.toilet=v.t;c.park=v.p;c.best=v.best;c.vx=1}});
 /* 확인된 관광지·카페·식당 (지금은 비어 있음 — 확인한 것만 추가)
    형식: {id:'s1',type:'sight'|'cafe'|'food',name:'확인한 이름',course:['c1'],note:'확인한 설명',hours:'확인한 영업시간(없으면 생략)',url:'https://공식 안내(없으면 생략)',ck:'YYYY-MM-DD 확인일(필수)'}
    ck가 없는 항목은 화면에 나오지 않음. 자세한 작성법: docs/관광콘텐츠데이터.md */
-const SPOTS=[];
+// 가상 시제품 장소(fake:true) — 실제 업체·장소가 아님. 실제로 확인한 것은 fake 없이 ck(확인일)와 함께 추가
+const SPOTS=(()=>{const T={s:'sight',c:'cafe',f:'food'};return [
+['c1','c','바당쉼 카페','바다를 보며 쉬어 가는 가상 카페'],['c1','f','돌담국수','러닝 후 든든한 국수집(가상)'],['c1','s','말등대 전망 쉼터','바다 사진을 찍기 좋은 곳(가상)'],
+['c2','c','용담 책방카페','조용히 앉아 쉬는 가상 카페'],['c2','s','바위 전망 쉼터','파도 소리를 듣는 곳(가상)'],
+['c3','c','봉우리 아래 카페','한 바퀴 뒤 시원한 음료(가상)'],['c3','s','도두 전망대','일출·노을을 보기 좋은 곳(가상)'],
+['c4','c','숲속 찻집','나무 향이 나는 가상 찻집'],['c4','s','숲 쉼터 정자','땀을 식히는 쉼터(가상)'],
+['c5','c','한담 오션카페','해안 절벽 옆 가상 카페'],['c5','f','어촌 해물집','신선한 해산물 식당(가상)'],['c5','s','절벽 포토 스폿','바다가 한눈에 보이는 곳(가상)'],
+['c6','c','억새 카페','오름 아래 가상 카페'],['c6','s','오름 정상 전망대','사방이 트이는 곳(가상)'],
+['c7','c','함덕 모래 카페','해변 바로 앞 가상 카페'],['c7','f','바다뷰 브런치','러닝 후 브런치(가상)'],['c7','s','능선 전망대','해변이 내려다보이는 곳(가상)'],
+['c8','c','삼나무 찻집','숲길 입구 가상 찻집'],['c8','s','숲길 쉼터','나무 그늘 쉼터(가상)'],
+['c9','c','다리 앞 카페','바다 절벽이 보이는 가상 카페'],['c9','f','절벽 아래 식당','생선구이 식당(가상)'],['c9','s','바다 절벽 전망대','포토 스폿(가상)'],
+['c10','c','치유 숲 찻집','허브차를 파는 가상 찻집'],['c10','s','숲 명상 데크','쉬어 가는 데크(가상)'],
+['c11','c','칠십리 카페','해안 산책로 옆 가상 카페'],['c11','f','포구 식당','포구 앞 식당(가상)'],['c11','s','해안 전망 쉼터','일출 보기 좋은 곳(가상)'],
+['c12','c','골목 다방','돌담 골목의 가상 카페'],['c12','s','돌담 포토 골목','돌담 사진 명소(가상)'],
+['c13','c','밭담 카페','밭 풍경이 보이는 가상 카페'],['c13','f','마을 밥집','마을 한 상 식당(가상)'],
+['c14','c','바람언덕 카페','억새가 보이는 가상 카페'],['c14','s','억새 전망 쉼터','능선 쉼터(가상)']
+].map((r,i)=>({id:'v'+i,type:T[r[1]],name:r[2],note:r[3],course:[r[0]],fake:1}))})();
 const POS={c1:[126.45,33.50],c2:[126.51,33.52],c3:[126.47,33.51],c4:[126.60,33.43],c5:[126.31,33.46],c6:[126.36,33.36],c7:[126.66,33.535],c8:[126.65,33.41],c9:[126.56,33.245],c10:[126.58,33.30],c11:[126.62,33.255]};
 const KX=92.7,KY=111,LON0=126.55,LAT0=33.34,CX=2,CY=3.5,ZK=7;
 const toXY=p=>[(p[0]-LON0)*KX,(p[1]-LAT0)*KY];
@@ -572,7 +621,7 @@ const PHP={'해안길':['coast','coast-2','jeju3-1','jeju3-6','jeju3-7'],'숲길
 const cphoto=c=>{const p=PHP[c.sc];if(!p)return '';const i=COURSES.filter(x=>x.sc===c.sc).findIndex(x=>x.id===c.id);return 'images/'+p[Math.max(i,0)%p.length]+'.jpg'};
 /* ===== 여행 콘텐츠 큐레이션 (코스의 거리·난이도·테마·오르막 정보만으로 고른 추천. 관광지·계절 볼거리는 다루지 않음) ===== */
 const SPOT_IC={sight:'🏞️',cafe:'☕',food:'🍽️'};
-const spotsOf=c=>SPOTS.filter(s=>s.ck&&s.course&&s.course.includes(c.id));
+const spotsOf=c=>SPOTS.filter(s=>(s.ck||s.fake)&&s.course&&s.course.includes(c.id));
 const SEASONS={
  '봄':{ico:'🌸',line:'몸을 깨우는 가벼운 러닝',why:'3~5km의 쉬움·보통 코스로 가볍게 시작해요.',f:c=>c.km>3&&c.km<=5&&c.lv<=1},
  '여름':{ico:'☀️',line:'나무가 많은 길에서, 이른 아침이나 해 질 무렵에',why:'숲길 코스를 모았어요. 더운 낮은 피하고 물을 챙기세요.',f:c=>c.sc==='숲길'},
@@ -583,11 +632,11 @@ const MOODS={
  '힐링 러닝':{ico:'🌿',line:'숨 고르며 천천히, 풍경에 집중하는 러닝',why:'5km 이하이고 오르막이 거의 없거나 완만한 코스예요.',f:c=>c.lv<=1&&c.km<=5&&/없|완만/.test(c.up)},
  '첫 러닝':{ico:'🐣',line:'처음 달려도 부담 없는 짧은 길',why:'3km 이하의 쉬운 코스예요.',f:c=>c.lv===0&&c.km<=3},
  '도전 러닝':{ico:'🔥',line:'오늘은 조금 더 멀리, 조금 더 높이',why:'어려움 난이도이거나 10km 이상인 코스예요.',f:c=>c.lv===2||c.km>=10},
- '일출·노을 러닝':{ico:'🌅',line:'하루의 처음과 끝을 달리는 시간',why:'',f:c=>(c.best||[]).length>0,soon:'코스별 방향과 일출·일몰 정보가 확인되면 열어 드릴게요.'}
+ '일출·노을 러닝':{ico:'🌅',line:'하루의 처음과 끝을 달리는 시간',why:'코스별 일출·노을 추천은 가상 예시 정보예요. 실제 시각과 방향은 확인이 필요해요.',f:c=>(c.best||[]).length>0}
 };
 const courseCard=c=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span></div><span class="meta">${c.km}km · 약 ${c.min}분 · ${c.lvn}</span><span class="cq">${TG[c.sc]||''}</span></div></div>`;
 const halfPlan=c=>{const sp=spotsOf(c);return `<ol class="plan"><li><b>장비 챙기기</b><span>장비 탭에서 빌릴 것을 골라요</span></li><li><b>${c.name}</b><span>${c.km}km · 약 ${c.min}분 · ${c.lvn}</span></li>${c.pl.length?`<li><b>${c.pl.join(' · ')} 둘러보기</b><span>천천히 걸으며 쉬어 가요 (볼거리는 확인 전)</span></li>`:''}<li><b>러닝 후 쉬어가기</b><span>${sp.length?sp.map(s=>SPOT_IC[s.type]+' '+esc(s.name)).join(', '):'확인된 카페·식당이 생기면 소개할게요'}</span></li></ol>`};
-const spotBlock=c=>{const sp=spotsOf(c);return sp.length?`<div class="lab">러닝 전후 가볼 만한 곳</div>${sp.map(s=>`<div class="card"><b>${SPOT_IC[s.type]||'📍'} ${esc(s.name)}</b>${s.note?`<span class="meta">${esc(s.note)}</span>`:''}${s.hours?`<span class="meta">영업시간 · ${esc(s.hours)}</span>`:''}<span class="meta">확인 ${esc(s.ck)}${/^https:\/\//.test(s.url||'')?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">공식 안내</a>`:''}</span></div>`).join('')}`:`<div class="card"><b>☕ 러닝 후 쉬어가기</b><span class="meta">아직 확인된 카페·식당 정보가 없어요. 확인한 곳만 소개할게요. 지도의 "근처 쉴 곳"은 시제품용 예시 장소예요.</span></div>`};
+const spotBlock=c=>{const sp=spotsOf(c);return `<div class="gh">주변 카페 · 관광지 ${sp.some(s=>s.fake)?'<span class="fk">가상 예시</span>':''}</div><div class="gb">${sp.length?sp.map(s=>`<div><b>${SPOT_IC[s.type]||'📍'} ${esc(s.name)}</b>${s.note?`<span class="meta">${esc(s.note)}</span>`:''}${s.hours?`<span class="meta">영업시간 · ${esc(s.hours)}</span>`:''}<span class="meta">${s.fake?"<span class=\"fk\">가상 예시</span> 실제 장소가 아니에요":"확인 "+esc(s.ck)}${/^https:\/\//.test(s.url||'')?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">공식 안내</a>`:''}</span></div>`).join(''):`<dl><div><dt>☕ 카페</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div><div><dt>🏞️ 관광지</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div></dl><span class="meta">확인된 곳만 소개할게요. 지도의 "근처 쉴 곳"은 시제품용 예시 장소예요.</span>`}</div>`};
 let SCN=0;const scene=c=>{const SN=++SCN,n=parseInt(String(c.id).replace(/\D/g,''),10)||1,sx=60+(n*47)%240,tw=n%2;
  const sky={해안길:['#bfe6f5','#fff1d6'],오름:['#ffd9a8','#fff4d8'],숲길:['#d9efc9','#f7f3d0']}[c.sc]||['#cfe9f2','#fff4d8'];
  const sun=`<circle cx="${sx}" cy="46" r="22" fill="#ffe08a" opacity=".95"/><circle cx="${sx}" cy="46" r="34" fill="#ffe08a" opacity=".3"/>`;
@@ -760,7 +809,10 @@ window.delRec=async rid=>{try{await sb('/rest/v1/records?id=eq.'+rid,{method:'DE
 /* 제주 전도(2D) 윤곽과 코스 위치: 시제품용 도식이라 실제 지도와 다릅니다 */
 const JMAP_PTS=[[26,106],[44,84],[80,66],[125,52],[172,46],[222,49],[268,47],[312,56],[336,82],[340,108],[322,136],[282,154],[236,167],[190,171],[142,169],[96,159],[56,141],[32,122]];
 const JMAP_PATH=(p=>{const n=p.length;let d='M'+p[0][0]+' '+p[0][1];for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1]}return d+'Z'})(JMAP_PTS);
-const JMAP_POS={c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
+const JMAP_POS={c12:[288,82],c13:[170,152],c14:[56,100],c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
+const JBASE=`<rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>`;
+// 가상 경로: 코스 위치 점 둘레를 도는 모양만 예시로 그림(거리에 비례). 실제 경로가 아님
+const vroute=c=>{const p=JMAP_POS[c.id],n=parseInt(String(c.id).replace(/\D/g,''),10)||1,R=7+c.km*0.9,pts=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI*2+n,r=R*(1+0.28*Math.sin(a*2+n)),x=Math.min(352,Math.max(8,p[0]+Math.cos(a)*r*1.25)),y=Math.min(192,Math.max(8,p[1]+Math.sin(a)*r*0.8));pts.push([x.toFixed(1),y.toFixed(1)])}return `<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#b5412f" stroke-width="2.2" stroke-dasharray="4 3" stroke-linejoin="round" opacity=".85"/><text x="${pts[0][0]}" y="${pts[0][1]}" font-size="12" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none">🚩</text>`};
 window.mainPick=id=>selCourse(id);
 const R={
  start(){shell('RUN JEJU','달리는 여행자',
@@ -788,7 +840,7 @@ const R={
   sb('/rest/v1/records?id=eq.'+rid+'&'+RSEL).then(j=>{if(CUR!=='#/rec/'+rid)return;if(j.length)drawRec(mapRec(j[0]));else{const b=$('#recbox');if(b)b.innerHTML=say('이 기록을 찾을 수 없어요. 이미 지워졌을 수 있어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'}},e=>{if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}
    const b=$('#recbox');if(b)b.innerHTML=say(e.msg||'기록을 불러오지 못했어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'})},
  /* ===== 첫 화면: 제주 러닝 여행 소개 + 코스 탐색 진입 ===== */
- main(){const th=['해안길','오름','숲길'];
+ main(){const th=['해안길','오름','숲길','마을길'];
   const tiles=th.map(t=>{const l=COURSES.filter(c=>c.sc===t);return `<div class="tt" role="button" tabindex="0" onclick="go('#/theme/${t}')"><img class="ti" src="images/${PH[t][0]}.jpg" alt="${PH[t][1]}"><div class="ttx"><b>${t}</b><span>${TG[t]}</span></div><em>코스 ${l.length}곳 →</em></div>`}).join('');
   shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">RUN JEJU · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
@@ -800,10 +852,10 @@ const R={
  theme(){const t=S.th||'해안길',l=COURSES.filter(c=>c.sc===t);if(!l.length){tabGo('#/main');return}
   shell(t,'코스 '+l.length+'곳',`<div class="scene"><img class="ti" src="images/${PH[t][0]}.jpg" alt="${PH[t][1]}"></div>${l.map(c=>`<div class="card" role="button" tabindex="0" onclick="mainPick('${c.id}')"><b>${c.name}</b><span class="meta">${c.area} · ${c.km}km · ${c.lvn} · 약 ${c.min}분</span></div>`).join('')}
    <div class="note">코스 정보는 시제품용 가상 예시예요.</div>`,{back:1,tab:'#/main'})},
- jmap(){const sel=S.mp?C(S.mp):null,col=c=>c.lv===0?'#0f8b7d':c.lv===1?'#f28c28':'#b5412f',ico={'해안길':'🌊','오름':'⛰️','숲길':'🌲'};
+ jmap(){const sel=S.mp?C(S.mp):null,col=c=>c.lv===0?'#0f8b7d':c.lv===1?'#f28c28':'#b5412f',ico={'해안길':'🌊','오름':'⛰️','숲길':'🌲','마을길':'🏘️'};
   const pins=COURSES.map(c=>{const p=JMAP_POS[c.id],on=c.id===S.mp;
    return `<g class="jpin ${on?'on':''}" role="button" tabindex="0" aria-label="${c.name}, ${c.km}킬로미터" onclick="mainPick('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mainPick('${c.id}')}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="12" stroke="${col(c)}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${on?13:11}" fill="${col(c)}"/><text class="em" x="${p[0]}" y="${p[1]+4}">${ico[c.sc]||'🏃'}</text><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="transparent"/></g>`}).join('');
-  const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 코스 표시를 누르면 안내가 나와요"><rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>${pins}</svg>`;
+  const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 코스 표시를 누르면 안내가 나와요">${JBASE}${pins}</svg>`;
   const lv=['쉬움','보통','어려움'].map((n,i)=>`<span><i style="background:${['#0f8b7d','#f28c28','#b5412f'][i]}"></i>${n}</span>`).join('');
   shell('코스 지도','달리고 싶은 코스를 눌러 보세요',
   `<div class="mapwrap">${svg}</div><div class="jleg">${lv}</div>
@@ -854,16 +906,41 @@ const R={
    ${S.view==='map'&&l.length?(()=>{const c=C(S.sel);return `<div class="chips">${l.map((x,i)=>`<button class="chip ${x.id===S.sel?'on':''}" onclick="prevSel('${x.id}')">${i+1}. ${x.name.length>9?x.name.slice(0,9)+'…':x.name}</button>`).join('')}</div>${scene(c)}<div class="card sel" onclick="selCourse('${c.id}')"><b><span class="rk">${rank[c.id]||'-'}</span>${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}</span><span class="meta" style="color:var(--sea-d);font-weight:700">눌러서 자세히 보기 →</span></div>`})():list}
    <div class="spacer"></div><button class="btn o" onclick="goBack()">조건 바꾸기</button>`,{back:1,tab:'#/'})},
  course(id){const c=C(id);S.sel=c.id;
+  const NA='<span class="na">미등록 · 정보 확인 필요</span>',FK=c.vx?'<span class="fk">가상 예시</span>':'',V=k=>c[k]?esc(c[k]):NA;
   const rec=[['trail',/흙/.test(c.surface)],['knee',c.lv>=1||/계단/.test(c.surface+c.up)],['belt',c.km>=8],['cap',c.sc==='해안길']].filter(x=>x[1]).map(x=>GEAR.find(g=>g[0]===x[0])).filter(Boolean).map(g=>g[1]+' '+g[2]);
+  // 주의사항: 코스 데이터(노면·오르막·테마·거리·난이도)에서 이끌어 낸 일반 안내. 현장 상황·시설 정보가 아님
+  const cau=['출발 전 물과 몸 상태를 확인하고, 가볍게 몸을 풀어 주세요.'];
+  if(/계단/.test(c.surface+c.up))cau.push('계단·오르막 구간은 발밑을 보며 천천히 오르내려요.');
+  if(/흙/.test(c.surface))cau.push('흙길은 비 온 뒤 미끄러울 수 있어요. 신발 바닥을 확인하세요.');
+  if(/울퉁불퉁|불규칙/.test(c.surface))cau.push('노면이 고르지 않은 구간이 있어 발목에 주의하세요.');
+  if(c.sc==='해안길')cau.push('바닷가는 바람이 강할 수 있어요. 도로 옆을 달릴 땐 차량을 살펴요.');
+  if(c.sc==='숲길')cau.push('숲은 해가 일찍 어두워져요. 늦은 시간 혼자 달리는 건 피하세요.');
+  if(c.sc==='오름')cau.push('정상부는 바람이 세고 시야가 달라질 수 있어요. 무리하지 마세요.');
+  if(c.lv>=2||c.km>=10)cau.push('거리가 길거나 힘든 코스예요. 중간에 걸어도 괜찮아요.');
+  cau.push('어지럽거나 아프면 바로 멈추고, 위급하면 119에 연락하세요.');
+  const pin=JMAP_POS[c.id],rt=(c.vx&&JMAP_POS[c.id])?vroute(c):"",col=c.lv===0?'#0f8b7d':c.lv===1?'#f28c28':'#b5412f';
+  const map=pin?`<div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${c.name}의 대략적인 위치">${JBASE}<g><circle class="ring" cx="${pin[0]}" cy="${pin[1]}" r="12" stroke="${col}" style="display:block;fill:none;stroke-width:2.5;animation:ringp 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center"/><circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="${col}" stroke="#fff" stroke-width="3"/>${rt}<text x="${pin[0]}" y="${pin[1]+4}" font-size="11" text-anchor="middle" style="pointer-events:none">${({'해안길':'🌊','오름':'⛰️','숲길':'🌲'})[c.sc]||'🏃'}</text></g></svg></div>`:'';
   shell(c.name,c.area+' · '+c.sc,
   `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진이에요 (코스 실제 모습이 아니에요)</span></div>
-   <div class="gst"><div class="gs"><b>${c.km}km</b><small>거리</small></div><div class="gs"><b>약 ${c.min}분</b><small>걸리는 시간</small></div><div class="gs"><b>${c.lvn}</b><small>난이도</small></div></div>
    ${say(c.desc)}
-   <div class="card"><b>길 정보</b><span class="meta">노면 · ${c.surface}</span><span class="meta">오르막 · ${c.up}</span></div>
-   ${rec.length?`<div class="card"><b>이 코스에 어울리는 장비</b><span class="meta">${rec.join(' · ')}</span><span class="meta">장비 탭에서 고를 수 있어요.</span></div>`:''}
-   ${c.pl.length?`<div class="lab">코스 주변</div><div class="card"><b>🗺️ 코스 이름에 나오는 장소</b><div class="ctags">${c.pl.map(p=>`<span>${p}</span>`).join("")}</div><span class="meta">위치와 볼거리는 아직 확인 전이에요. 가기 전에 공식 안내를 확인하세요.</span></div>`:""}
+   <div class="gh">한눈에 보기</div>
+   <div class="gb"><dl>
+    <div><dt>총 거리</dt><dd>${c.km}km</dd></div><div><dt>예상 소요 시간</dt><dd>약 ${c.min}분</dd></div>
+    <div><dt>난이도</dt><dd>${c.lvn}</dd></div><div><dt>코스 유형</dt><dd>${c.sc}</dd></div>
+    <div><dt>지역</dt><dd>${c.area}</dd></div><div><dt>노면</dt><dd>${c.surface}</dd></div>
+    <div class="wide"><dt>오르막</dt><dd>${c.up}</dd></div></dl></div>
+   <div class="gh">출발 · 도착 ${FK}</div>
+   <div class="gb"><dl><div><dt>🚩 출발지</dt><dd>${V("from")}</dd></div><div><dt>🏁 도착지</dt><dd>${V("to")}</dd></div></dl></div>
+   <div class="gh">코스 지도 ${FK}</div>
+   <div class="gb">${map}<span class="meta">${c.vx?"지도의 점선 경로와 🚩 출발점은 <b>모양만 보여 주는 가상 예시</b>예요. 실제 길과 달라요.":"위 지도는 제주 전체에서 이 코스가 있는 <b>대략적인 자리</b>예요. 달리는 길(경로)은 "+NA}</span></div>
+   <div class="gh">코스의 특징과 추천 포인트</div>
+   <div class="gb"><span class="meta">${c.desc}</span>${rec.length?`<span class="meta">🎒 어울리는 장비 · ${rec.join(' · ')} <a href="#/gear" onclick="event.preventDefault();go('#/gear')">장비 탭에서 고르기</a></span>`:''}${(c.best||[]).length?`<span class="meta">🌅 추천 시간대 · ${c.best.join(", ")} <span class="fk">가상 예시</span></span>`:""}${c.pl.length?`<div class="ctags">${c.pl.map(p=>`<span>${p}</span>`).join('')}</div><span class="meta">코스 이름에 나오는 장소예요. 위치와 볼거리는 확인 전이에요.</span>`:''}</div>
+   <div class="gh">화장실 · 주차장 ${FK}</div>
+   <div class="gb"><dl><div><dt>🚻 화장실</dt><dd>${V("toilet")}</dd></div><div><dt>🅿️ 주차장</dt><dd>${V("park")}</dd></div></dl></div>
    ${spotBlock(c)}
-   <div class="lab">반나절 여행 제안</div><div class="card">${halfPlan(c)}</div>
+   <div class="gh">러닝 시 주의사항</div>
+   <div class="gb"><ul class="cau">${cau.map(t=>`<li>${t}</li>`).join('')}</ul><span class="meta">코스의 노면·거리·난이도에서 이끌어 낸 일반 안내예요. 현장 상황은 다를 수 있어요.</span></div>
+   <div class="gh">반나절 여행 제안</div><div class="gb">${halfPlan(c)}</div>
    ${infoTag(c)}
    <div class="spacer"></div>
    <button class="btn" onclick="S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button>
