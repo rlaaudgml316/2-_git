@@ -271,6 +271,9 @@ main>*{flex-shrink:0}
 .gb>div>b,.gb>div>.meta{display:block}.gb>div+div{border-top:1px dashed #ecd9ae;padding-top:8px}
 .amen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.amen span{display:flex;flex-direction:column;font-size:13.5px;font-weight:700;border-radius:14px;padding:8px 10px}.amen small{font-size:11.5px;font-weight:700}.amen .y{background:#e3f4ee;color:#0b6a5f}.amen .n{background:#f1ebe0;color:#8a7f6b}.amen .u{background:#fff1d6;color:#8a6a1f}.stico{width:56px;height:56px;border-radius:18px;background:#fde3b0;display:grid;place-items:center;font-size:26px;flex:none}.gb>.card.cc{padding:10px}
 .stimg{width:64px;height:64px;border-radius:18px;object-fit:cover;flex:none}
+/* 러닝 여권 */
+.pcover{border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,#2f9fbf,#1f6f8a);color:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh);position:relative;overflow:hidden}.pcover small{letter-spacing:.14em;font-weight:800;opacity:.85;font-size:11px}.pcover b{font-size:26px}.pcover span{font-size:13px;opacity:.9}.pcover::after{content:"🛂";position:absolute;right:16px;bottom:6px;font-size:64px;opacity:.25}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bi{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer}.bi small{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--sub)}.bi.on small{color:#2b2a26}.bdg{width:64px;flex:none}.bi .bdg{width:78px}.bdg svg{width:100%;display:block}
 </style>
 </head>
 <body>
@@ -608,7 +611,7 @@ try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null');if(!AUTH||!AUTH.access_
 if(AUTH)S.mode='user';
 function saveLog(){}
 const $=s=>document.querySelector(s), app=$('#app');
-const D0=(()=>{try{const h=decodeURIComponent(location.hash);return /^#\/(course\/c\d+|courses|jmap|theme\/(해안길|오름|숲길|마을길)|stories(\/(season|mood|half))?|stations|station\/st\d+|gear|map|rewards|done|main)$/.test(h)?h:''}catch(e){return ''}})();
+const D0=(()=>{try{const h=decodeURIComponent(location.hash);return /^#\/(course\/c\d+|courses|jmap|theme\/(해안길|오름|숲길|마을길)|stories(\/(season|mood|half))?|stations|station\/st\d+|passport|gear|map|rewards|done|main)$/.test(h)?h:''}catch(e){return ''}})();
 let DEEP=AUTH?'':D0,CUR=AUTH?(D0||'#/main'):'#/start',STACK=[],TI=0;
 window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/main';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
 
@@ -637,7 +640,33 @@ const MOODS={
  '도전 러닝':{ico:'🔥',line:'오늘은 조금 더 멀리, 조금 더 높이',why:'어려움 난이도이거나 10km 이상인 코스예요.',f:c=>c.lv===2||c.km>=10},
  '일출·노을 러닝':{ico:'🌅',line:'하루의 처음과 끝을 달리는 시간',why:'코스별 일출·노을 추천은 가상 예시 정보예요. 실제 시각과 방향은 확인이 필요해요.',f:c=>(c.best||[]).length>0}
 };
-const courseCard=c=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span></div><span class="meta">${c.km}km · 약 ${c.min}분 · ${c.lvn}</span><span class="cq">${TG[c.sc]||''}</span></div></div>`;
+/* ===== 제주 러닝 여권: 완주 체크·배지·누적 기록·공유 이미지 (GPS 없음, 사용자가 직접 체크한 기록) ===== */
+// 완주 = 사용자가 "끝까지 달렸어요"를 누른 기록 중 예상 시간의 30% 이상 달린 것(보상 기준과 같음). 예시(demo) 기록은 제외
+const isDone=r=>r&&r.full&&!r.demo&&rwTier(r)>=1;
+const doneMap=()=>{const m={};S.log.filter(isDone).forEach(r=>{const o=m[r.id]||(m[r.id]={n:0,last:0,best:0});o.n++;o.last=Math.max(o.last,r.date||0);o.best=o.best?Math.min(o.best,r.sec):r.sec});return m};
+const passStats=()=>{const m=doneMap(),ids=Object.keys(m).filter(id=>C(id));return{m,courses:ids.length,km:ids.reduce((a,id)=>a+C(id).km*m[id].n,0),runs:S.log.filter(r=>!r.demo).length}};
+const BCOL={'해안길':['#4fb8d6','#1f7f9e'],'숲길':['#5fb878','#25704a'],'오름':['#f2b25a','#c0741a'],'마을길':['#d49a6a','#8f5430']};
+const BICO={'해안길':'🌊','숲길':'🌲','오름':'⛰️','마을길':'🏘️'};
+let BDG=0;
+const badgeSvg=(c,on)=>{const i=++BDG,k=BCOL[c.sc]||['#bbb','#888'];return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(c.name)} 배지 ${on?'획득':'미획득'}"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${on?k[0]:'#e3dccd'}"/><stop offset="1" stop-color="${on?k[1]:'#b9b09d'}"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="url(#bg${i})"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/><text x="50" y="56" font-size="30" text-anchor="middle" ${on?'':'opacity=".45"'}>${on?(BICO[c.sc]||'🏅'):'🔒'}</text><text x="50" y="78" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">${c.km}km</text></svg>`};
+const passRow=c=>{const d=doneMap()[c.id];return d?`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c,1)}</div><div><b>${esc(c.name)}</b><span class="meta">${c.km}km · 완주 ${d.n}번 · 마지막 ${new Date(d.last).toLocaleDateString('ko-KR')}</span><span class="meta">최단 ${durTxt(d.best)}</span></div></div>`:''};
+const doneTag=c=>doneMap()[c.id]?'<span style="background:#d6f0e8;color:#0b6a5f">✓ 완주</span>':'';
+/* ===== SNS 공유 이미지 (브라우저에서 그림, 서버로 보내지 않음) ===== */
+function wrapTxt(g,t,x,y,mw,lh){let l='';for(const ch of t){const n=l+ch;if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=ch}else l=n}g.fillText(l,x,y);return y}
+function drawBadge(g,c,x,y,r,on){const k=BCOL[c.sc]||['#bbb','#888'],gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,on?k[0]:'#e3dccd');gr.addColorStop(1,on?k[1]:'#b9b09d');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=r*.04;g.setLineDash([r*.06,r*.06]);g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke();g.setLineDash([]);g.textAlign='center';g.font=Math.round(r*.7)+'px sans-serif';g.fillStyle='#000';g.fillText(on?(BICO[c.sc]||'🏅'):'🔒',x,y+r*.18);g.fillStyle='#fff';g.font='800 '+Math.round(r*.24)+'px "Noto Sans KR",sans-serif';g.fillText(c.km+'km',x,y+r*.68)}
+window.shareImg=cid=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='"Noto Sans KR","Malgun Gothic",sans-serif';
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fff6e2');bg.addColorStop(1,'#fbd38d');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.fillStyle='#ffffffb0';g.beginPath();g.roundRect(48,48,W-96,H-96,48);g.fill();g.textAlign='center';g.fillStyle='#7a4a00';g.font='800 34px '+F;g.fillText('RUN JEJU · 달리는 여행자',W/2,128);
+ let name='제주 러닝 여권';
+ if(cid){const c=C(cid),d=doneMap()[cid];name=c.name;g.fillStyle='#2b2a26';g.font='800 64px '+F;g.fillText('완주했어요!',W/2,250);drawBadge(g,c,W/2,560,230,true);g.font='800 54px '+F;g.fillStyle='#2b2a26';wrapTxt(g,c.name,W/2,900,W-220,68);g.font='600 40px '+F;g.fillStyle='#6f6556';g.fillText(c.area+' · '+c.sc+' · '+c.km+'km',W/2,1040);if(d){g.fillText('최단 기록 '+durTxt(d.best)+' · 완주 '+d.n+'번',W/2,1100)}}
+ else{const st=passStats();g.fillStyle='#2b2a26';g.font='800 72px '+F;g.fillText('제주 러닝 여권',W/2,250);g.font='800 56px '+F;g.fillStyle='#b5412f';g.fillText(st.km+'km · 완주 '+st.courses+'/'+COURSES.length+'코스',W/2,350);
+  const done=COURSES.filter(c=>st.m[c.id]),show=(done.length?done:COURSES).slice(0,12),on=!!done.length,n=show.length,cols=n<=2?2:n<=9?3:4,r=cols===2?150:cols===3?120:82,rows=Math.ceil(n/cols),gx=(W-160)/cols,rh=r*2+56,y0=420+(760-rows*rh)/2+r;show.forEach((c,i)=>{const inRow=Math.min(cols,n-Math.floor(i/cols)*cols),x0=(W-inRow*gx)/2;drawBadge(g,c,x0+gx*(i%cols)+gx/2,y0+Math.floor(i/cols)*rh,r,on)});
+  if(!done.length){g.fillStyle='#6f6556';g.font='600 38px '+F;g.fillText('아직 완주한 코스가 없어요. 이제 달려 볼까요?',W/2,1130)}}
+ g.fillStyle='#8a6a1f';g.font='600 28px '+F;g.fillText('시제품 · GPS 없이 직접 체크한 기록 · 코스 정보는 예시예요',W/2,1250);
+ cv.toBlob(b=>{if(!b){alert('이미지를 만들지 못했어요.');return}const url=URL.createObjectURL(b),file=new File([b],'run-jeju.png',{type:'image/png'}),can=navigator.canShare&&navigator.canShare({files:[file]});
+  const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><img src="${url}" alt="${esc(name)} 공유 이미지 미리보기" style="width:100%;max-height:48vh;object-fit:contain;border-radius:14px"><div class="row">${can?'<button class="btn" id="shbtn">공유하기</button>':''}<a class="btn o" style="display:block;text-decoration:none;text-align:center" href="${url}" download="run-jeju.png">이미지 저장</a></div><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이미지에는 이름·아이디·위치가 들어가지 않아요.</div></div>`;app.appendChild(d);
+  const sb=document.getElementById('shbtn');if(sb)sb.onclick=()=>navigator.share({files:[file],title:'RUN JEJU'}).catch(()=>{})},'image/png')};
+const courseCard=c=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span>${doneTag(c)}</div><span class="meta">${c.km}km · 약 ${c.min}분 · ${c.lvn}</span><span class="cq">${TG[c.sc]||''}</span></div></div>`;
 /* ===== 러닝 스테이션 (데이터는 stations-data.js) ===== */
 const STATIONS=(window.STATIONS_DATA||[]).filter(s=>s&&s.id&&(s.fake||s.ck));
 const stOf=id=>STATIONS.find(s=>s.id===id);
@@ -849,7 +878,7 @@ const R={
    <div class="spacer"></div><div class="note">비밀번호는 그대로 저장하지 않고, 되돌릴 수 없는 값(해시)으로만 저장해요. 잊어버리면 찾을 수 없어요.</div>`,{back:1,notab:1})},
  records(){
   if(S.mode!=='user'){shell('내 기록','로그인하면 남아요',`${acct()}${say('로그인 없이 쓰는 중이라 기록이 남지 않아요. 로그인하면 달린 기록을 저장하고 다시 볼 수 있어요.','hi')}<div class="spacer"></div>${SBOK?`<button class="btn" onclick="S.authTab='login';S.authMsg='';go('#/login')">로그인하고 쓰기</button>`:''}`,{back:1,tab:'#/done'});return}
-  shell('내 기록',AUTH.username+' 님',`<div id="reclist">${say('기록을 불러오는 중이에요…','run')}</div><div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>`,{back:1,tab:'#/done'});
+  shell('내 기록',AUTH.username+' 님',`<div id="reclist">${say('기록을 불러오는 중이에요…','run')}</div><div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button><button class="btn o" onclick="go('#/passport')">🛂 제주 러닝 여권 보기</button>`,{back:1,tab:'#/done'});
   loadRecs().then(drawRecs,e=>{if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}const b=$('#reclist');if(b)b.innerHTML=say(e.msg||'기록을 불러오지 못했어요.','rest')+'<button class="btn o" onclick="route()">다시 불러오기</button>'})},
  rec(rid){
   if(S.mode!=='user'||!/^[0-9a-f-]{36}$/.test(rid)){CUR='#/records';route();return}
@@ -862,7 +891,7 @@ const R={
   shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">RUN JEJU · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
    <div class="lbtn"><button class="btn" onclick="go('#/jmap')">🗺️ 지도로 코스 탐색</button><button class="btn o" onclick="tabGo('#/')">✨ 오늘 조건으로 추천</button></div>
-   <div class="lt">여행 콘텐츠</div><div class="lb3"><button class="btn o" onclick="go('#/stories/season')">🌸<br>계절별 추천</button><button class="btn o" onclick="go('#/stories/mood')">🌿<br>감성 러닝</button><button class="btn o" onclick="go('#/stories/half')">☀️<br>반나절 여행</button></div><button class="btn o" style="margin-top:10px" onclick="go('#/stations')">📍 러닝 스테이션 찾기</button><div class="lt">테마별 코스</div>${tiles}<button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
+   <div class="lt">여행 콘텐츠</div><div class="lb3"><button class="btn o" onclick="go('#/stories/season')">🌸<br>계절별 추천</button><button class="btn o" onclick="go('#/stories/mood')">🌿<br>감성 러닝</button><button class="btn o" onclick="go('#/stories/half')">☀️<br>반나절 여행</button></div><div class="row" style="margin-top:10px"><button class="btn o" onclick="go('#/stations')">📍 러닝 스테이션</button><button class="btn o" onclick="go('#/passport')">🛂 러닝 여권</button></div><div class="lt">테마별 코스</div>${tiles}<button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
    <div class="note">사진과 코스 정보는 시제품용 예시예요. 실제 코스·위치와 다를 수 있어요.</div>`,{tab:'#/main'});
   const t=app.querySelector('.top');if(t)t.style.display='none'},
  /* 테마별 코스 목록 */
@@ -964,6 +993,7 @@ const R={
   shell(c.name,c.area+' · '+c.sc,
   `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진이에요 (코스 실제 모습이 아니에요)</span></div>
    ${say(c.desc)}
+   ${(()=>{const d=doneMap()[c.id];return `<div class="gb" style="flex-direction:row;align-items:center;gap:12px"><div class="bdg" style="width:56px">${badgeSvg(c,!!d)}</div><div><b>${d?'✓ 완주했어요 · '+d.n+'번':'아직 완주 전이에요'}</b><span class="meta">${d?'이 코스 배지를 받았어요.':'달린 뒤 "끝까지 달렸어요"를 눌러 완주를 남겨요.'} <a href="#/passport" onclick="event.preventDefault();go('#/passport')">러닝 여권 보기</a></span></div></div>`})()}
    <div class="gh">한눈에 보기</div>
    <div class="gb"><dl>
     <div><dt>총 거리</dt><dd>${c.km}km</dd></div><div><dt>예상 소요 시간</dt><dd>약 ${c.min}분</dd></div>
@@ -1078,19 +1108,34 @@ const R={
    <div class="spacer"></div>${S.mode==='user'&&tab==='virtual'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/main')">코스 보러 갈래요</button>
    <div class="note">보상은 시제품용 가상이에요. 고른 보상은 내 계정에 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
+ /* ===== 제주 러닝 여권 ===== */
+ passport(){const st=passStats(),total=COURSES.length,user=S.mode==='user';
+  shell('제주 러닝 여권','내 러닝 기록',
+  `<div class="pcover"><small>RUN JEJU PASSPORT</small><b>제주 러닝 여권</b><span>${user?'로그인한 러너':'로그인 없이 쓰는 중'}</span></div>
+   <div class="gst"><div class="gs"><b>${st.km}km</b><small>누적 거리</small></div><div class="gs"><b>${st.courses}/${total}</b><small>완주 코스</small></div><div class="gs"><b>${st.runs}번</b><small>달린 횟수</small></div></div>
+   ${user?'':'<div class="note">로그인 없이 쓰면 이 화면을 닫을 때 기록이 사라져요. 로그인하면 기록과 배지가 서버에 남아요.</div>'}
+   <div class="gh">코스 배지 ${st.courses}/${total}</div>
+   <div class="bgrid">${COURSES.map(c=>{const on=!!st.m[c.id];return `<div class="bi ${on?'on':''}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c,on)}</div><small>${esc(c.name)}</small></div>`}).join('')}</div>
+   <div class="gh">내가 완주한 코스</div>
+   ${st.courses?COURSES.map(passRow).join(''):say('아직 완주한 코스가 없어요. 코스를 달리고 "끝까지 달렸어요"를 눌러 보세요.','rest')}
+   <button class="btn" onclick="shareImg('')">📸 여권 공유 이미지 만들기</button>
+   <button class="btn o" onclick="tabGo('#/')">달릴 코스 고르기</button>
+   <div class="note">GPS로 달린 길을 재지 않아요. 완주는 달린 뒤 직접 "끝까지 달렸어요"를 눌러 남긴 기록이에요(예상 시간의 30% 이상 달린 기록만 완주로 쳐요). 누적 거리는 완주한 코스의 거리를 더한 값이고, 코스 거리는 시제품용 예시예요.</div>`,{back:1,tab:'#/done'})},
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
   if(!last){shell('오늘의 기록','내 완주',
-   `${acct()}${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:`<button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`}`,{tab:'#/done'});return}
+   `${acct()}${say('아직 기록이 없어요. 오늘 한 번 달려 볼까요?','hi')}${stamps}<div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button><button class="btn o" onclick="go('#/passport')">🛂 제주 러닝 여권 보기</button>${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:`<button class="link" onclick="demoLog()">(시제품) 예시 기록 하나 넣어 보기</button>`}`,{tab:'#/done'});return}
   shell('오늘의 기록','내 완주',
   `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
+   ${isDone(last)?`<div class="lab">🏅 코스 배지</div><div class="card sel cc"><div class="bdg">${badgeSvg(C(last.id),1)}</div><div><b>${esc(last.name)} 배지를 받았어요</b><span class="meta">제주 러닝 여권에 모였어요</span></div></div><div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 완주 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
    ${rwBox(last,last.rid||'last')}
    ${stamps}
    <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
    ${last.photo?`<img class="photo" src="${last.photo}" alt="오늘의 사진">`:''}
    <label class="btn a" style="cursor:pointer">📷 사진과 함께 남길래요<input type="file" accept="image/*" hidden onchange="photoPick(this)"></label>
    <button class="btn" onclick="tabGo('#/')">내일 코스 볼래요</button>
+   <button class="btn o" onclick="go('#/passport')">🛂 제주 러닝 여권 보기</button>
    ${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:''}
    <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});askRecap(last)}
 };
@@ -1179,7 +1224,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;try{if(h!=='#/start'&&h!=='#/login'&&h!=='#/run')history.replaceState(null,'',h)}catch(e){}if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/jmap')R.jmap();else if(h==='#/stations')R.stations();else if(h.startsWith('#/station/'))R.station(h.slice(10));else if(h.startsWith('#/stories')){const k=h.split('/')[2];if(k)S.st=k;R.stories()}else if(h.startsWith('#/theme/')){S.th=decodeURIComponent(h.slice(8));R.theme()}else if(h==='#/courses')R.courses();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/jmap')R.jmap();else if(h==='#/stations')R.stations();else if(h==='#/passport')R.passport();else if(h.startsWith('#/station/'))R.station(h.slice(10));else if(h.startsWith('#/stories')){const k=h.split('/')[2];if(k)S.st=k;R.stories()}else if(h.startsWith('#/theme/')){S.th=decodeURIComponent(h.slice(8));R.theme()}else if(h==='#/courses')R.courses();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
 if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
