@@ -61,6 +61,21 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:150
 #hint{position:absolute;left:56px;bottom:34px;font-size:30px;font-weight:700;color:#7a4a00;opacity:.6;z-index:5}
 #time{position:absolute;right:56px;top:34px;font-size:36px;font-weight:800;background:#2b2a26;color:#fff;padding:8px 26px;border-radius:999px;display:none;z-index:6}
 .showtime #time{display:block}
+/* 시연 장면 슬라이드: 왼쪽 휴대폰 캡처 + 오른쪽 설명 + 누를 곳 표시 */
+.slide.demo{flex-direction:row;align-items:center;gap:90px;padding:60px 140px}
+.demo .ph{position:relative;height:900px;aspect-ratio:585/1266;flex:none;border-radius:48px;border:10px solid #2b2a26;box-shadow:0 24px 60px #7a4a0066;overflow:hidden;background:#fff}
+.demo .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.demo .tx{display:flex;flex-direction:column;gap:34px;flex:1;min-width:0}
+.demo h2{font-size:84px}
+.demo p.ex{font-size:50px;line-height:1.5;font-weight:700;color:#4a4033}
+.go{font-size:42px;font-weight:800;color:#fff;background:#b5412f;border-radius:26px;padding:14px 30px;line-height:1.35}
+.demo .tx{gap:24px}.demo h2{font-size:78px}.demo p.ex{font-size:46px}
+.go.rv{transform:translateY(24px)}.go.rv.in{transform:none}
+.go b{display:inline-block;text-align:center;background:#fff;color:#8f2f20;border-radius:14px;padding:2px 18px;margin:0 8px 0 2px;font-weight:900;white-space:nowrap}
+.tap{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:7px solid #e5532d;background:transparent;box-shadow:0 0 0 4px #fff;opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#b5412f;z-index:2}
+.tap.in{opacity:1;animation:ping 1.2s ease-in-out infinite}
+@keyframes ping{50%{transform:scale(1.15)}}
+.demo .note{font-size:34px;font-weight:700;color:#8a6a1f}
 </style>
 </head>
 <body>
@@ -90,9 +105,8 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:150
 </section>
 
 <!-- 3장 · 시연: 다섯 칸이 차례로 켜지고 지난 화살표는 붉게 -->
-<section class="slide" data-max="5" data-sec="시연 · 55초">
+<section class="slide" data-max="5" data-demo data-sec="시연 · 55초">
   <div class="tag">3 · 시연</div>
-  <div id="t3"></div>
   <h2>직접 달려 볼게요</h2>
   <div class="flow">
     <div class="step" data-s="1"><span class="ico">🏝️</span><b>첫 화면</b></div><div class="arrow" data-s="2">›</div>
@@ -101,7 +115,92 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:150
     <div class="step" data-s="4"><span class="ico">📍</span><b>스테이션</b></div><div class="arrow" data-s="5">›</div>
     <div class="step" data-s="5"><span class="ico">🎟️</span><b>완주·할인권</b></div>
   </div>
-  <p class="big" style="font-size:48px">※ 앱 화면으로 넘어가 보여 줍니다 · 완주하면 관광지 할인권을 받아요</p>
+  <p class="big" style="font-size:48px">※ 실제 앱 화면(캡처)을 한 장씩 보여 줍니다 · 완주하면 관광지 할인권을 받아요</p>
+</section>
+
+<!-- 시연 장면 6장: 사진 = docs/시연캡처/ 폴더의 파일. 오른쪽 화살표로 → 누를 곳 표시가 하나씩 나타나요 -->
+<!-- 시연 ① 사진 자리: 시연캡처/01-첫화면.jpg -->
+<section class="slide demo" data-max="1" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/01-첫화면.jpg" alt="첫 화면">
+    <i class="tap" data-s="1" style="left:27.4%;top:94.4%"></i></div>
+  <div class="tx">
+    <div class="tag">3-① · 시연 · 첫 화면</div>
+    <h2>빈손으로 와도<br>달릴 수 있어요</h2>
+    <p class="ex">한라산 돌담길 사진과 함께 코스·스테이션·여권이 한눈에 보여요.</p>
+    <div class="go rv" data-s="1">👆 아래 <b>코스</b> 탭을 눌러요</div>
+  </div>
+</section>
+
+<!-- 시연 ② 사진 자리: 시연캡처/02-필터로코스찾기.jpg -->
+<section class="slide demo" data-max="4" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/02-필터로코스찾기.jpg" alt="필터로 코스 찾기">
+    <i class="tap" data-s="1" style="left:29.4%;top:14.8%">1</i>
+    <i class="tap" data-s="2" style="left:29.4%;top:24.6%">2</i>
+    <i class="tap" data-s="3" style="left:54.5%;top:34.4%">3</i>
+    <i class="tap" data-s="4" style="left:27.9%;top:44.2%">4</i></div>
+  <div class="tx">
+    <div class="tag">3-② · 시연 · 필터로 코스 찾기</div>
+    <h2>네 번 눌러<br>딱 맞는 코스 1곳</h2>
+    <p class="ex">지역·테마·거리·난이도를 고르면 조건에 맞는 코스만 남아요.</p>
+    <div class="go rv" data-s="1"><b>1</b>지역 · 제주시</div>
+    <div class="go rv" data-s="2"><b>2</b>테마 · 해안길</div>
+    <div class="go rv" data-s="3"><b>3</b>거리 · 3~5km</div>
+    <div class="go rv" data-s="4"><b>4</b>난이도 · 쉬움 → 코스 카드를 눌러요</div>
+  </div>
+</section>
+
+<!-- 시연 ③ 사진 자리: 시연캡처/03-코스상세.jpg -->
+<section class="slide demo" data-max="1" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/03-코스상세.jpg" alt="코스 상세">
+    <i class="tap" data-s="1" style="left:50%;top:69%"></i></div>
+  <div class="tx">
+    <div class="tag">3-③ · 시연 · 코스 상세</div>
+    <h2>완주 표시와<br>관광지 할인권</h2>
+    <p class="ex">거리·시간·난이도와 함께, 완주하면 코스 근처 관광지 할인권을 받아요. <span class="fkb">가상 예시</span></p>
+    <div class="go rv" data-s="1">👆 <b>할인권 카드</b>를 짚어 줘요</div>
+  </div>
+</section>
+
+<!-- 시연 ④ 사진 자리: 시연캡처/04-러닝스테이션.jpg -->
+<section class="slide demo" data-max="2" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/04-러닝스테이션.jpg" alt="러닝 스테이션">
+    <i class="tap" data-s="1" style="left:40.3%;top:43.7%"></i>
+    <i class="tap" data-s="2" style="left:50%;top:79%"></i></div>
+  <div class="tx">
+    <div class="tag">3-④ · 시연 · 러닝 스테이션</div>
+    <h2>달리다 쉬어 가는<br>거점</h2>
+    <p class="ex">물·화장실·휴식·주차 정보와 지도 위치. 확인 안 된 건 "정보 확인 필요"로 둬요. <span class="fkb">가상 예시</span></p>
+    <div class="go rv" data-s="1">👆 <b>지도의 핀</b>: 대략의 위치</div>
+    <div class="go rv" data-s="2">👆 <b>편의시설</b> 4가지</div>
+  </div>
+</section>
+
+<!-- 시연 ⑤ 사진 자리: 시연캡처/05-러닝여권.jpg -->
+<section class="slide demo" data-max="2" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/05-러닝여권.jpg" alt="러닝 여권">
+    <i class="tap" data-s="1" style="left:48.5%;top:26.9%"></i>
+    <i class="tap" data-s="2" style="left:22%;top:38.5%"></i></div>
+  <div class="tx">
+    <div class="tag">3-⑤ · 시연 · 러닝 여권</div>
+    <h2>완주할수록<br>채워지는 여권</h2>
+    <p class="ex">누적 16km, 완주 4/14코스. 직접 "끝까지 달렸어요"를 누른 기록만 완주예요. <span class="fkb">시연용 기록</span></p>
+    <div class="go rv" data-s="1">👆 <b>4/14</b> 완주 코스 수</div>
+    <div class="go rv" data-s="2">👆 <b>진한 글씨</b>가 받은 코스 배지</div>
+  </div>
+</section>
+
+<!-- 시연 ⑥ 사진 자리: 시연캡처/06-보상함할인권.jpg -->
+<section class="slide demo" data-max="2" data-demo data-sec="시연 · 55초">
+  <div class="ph"><img src="시연캡처/06-보상함할인권.jpg" alt="보상함 할인권">
+    <i class="tap" data-s="1" style="left:40%;top:30.7%"></i>
+    <i class="tap" data-s="2" style="left:50%;top:41%"></i></div>
+  <div class="tx">
+    <div class="tag">3-⑥ · 시연 · 보상함</div>
+    <h2>완주하면<br>할인권이 열려요</h2>
+    <p class="ex">관광지 할인권 4/14. 시제품이라 실제로는 쓸 수 없어요. <span class="fkb">가상 예시</span></p>
+    <div class="go rv" data-s="1">👆 <b>4/14</b> 받은 할인권 수</div>
+    <div class="go rv" data-s="2">👆 <b>할인권 카드</b>: 완주한 코스 이름</div>
+  </div>
 </section>
 
 <!-- 4장 · 배운 점: "예시" 밑줄 → 카드 3장(첫 카드의 가상 예시 배지가 깜빡) -->
@@ -124,6 +223,7 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:150
   <p class="big rv" data-s="2" style="font-size:72px;max-width:1000px">감사합니다 🏃</p>
 </section>
 
+<div id="t3"></div>
 <div id="hint">→ 한 번에 하나씩 · ← 되돌리기 · T 시간 표시 · F 전체 화면</div>
 <div id="no"></div>
 <div id="time"></div>
@@ -131,7 +231,7 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:150
 </div>
 <script>
 const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),hint=document.getElementById('hint'),t3=document.getElementById('t3');
-let i=0,k=0,cd=null;
+let i=0,k=0,cd=null,dl=55;
 const maxOf=n=>+sl[n].dataset.max||0;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
 function apply(){
@@ -145,8 +245,12 @@ function apply(){
   });
   el.classList.toggle('dark',el.classList.contains('cover')&&k>=3);
   // 시연 타이머(T로 표시): 1단계에서 55초부터 줄어듦
-  clearInterval(cd);t3.classList.remove('run');
-  if(i===2&&k>=1){let t=55;t3.textContent=t;t3.classList.add('run');cd=setInterval(()=>{t=Math.max(0,t-1);t3.textContent=t;if(!t)clearInterval(cd)},1000)}
+  // 시연 타이머(T로 표시): 시연 구간 전체(3장~시연 ⑥)에서 55초가 이어서 줄어듦, 시연 밖에서는 멈춤
+  const demo=el.hasAttribute('data-demo');
+  if(i<2){clearInterval(cd);cd=null;dl=55}
+  if(!demo&&cd){clearInterval(cd);cd=null}
+  if(demo&&!cd&&dl>0&&(i>2||k>=1)){cd=setInterval(()=>{dl=Math.max(0,dl-1);t3.textContent=dl;if(!dl){clearInterval(cd);cd=null}},1000)}
+  t3.textContent=dl;t3.classList.toggle('run',demo&&(dl<55||!!cd));
 }
 function show(n,step){
   i=Math.max(0,Math.min(sl.length-1,n));k=Math.max(0,Math.min(maxOf(i),step||0));
