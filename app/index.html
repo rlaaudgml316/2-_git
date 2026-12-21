@@ -256,6 +256,7 @@ main>*{flex-shrink:0}
 .plan{margin:8px 0 6px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:p}
 .plan li{position:relative;padding-left:34px;counter-increment:p}.plan li::before{content:counter(p);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#f6a82c;color:#2b2a26;font-size:13px;font-weight:800;display:grid;place-items:center}
 .plan li b{display:block;font-size:15px}.plan li span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.scene.ph{height:auto;aspect-ratio:16/10;overflow:hidden}.scene.ph img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -855,7 +856,7 @@ const R={
  course(id){const c=C(id);S.sel=c.id;
   const rec=[['trail',/흙/.test(c.surface)],['knee',c.lv>=1||/계단/.test(c.surface+c.up)],['belt',c.km>=8],['cap',c.sc==='해안길']].filter(x=>x[1]).map(x=>GEAR.find(g=>g[0]===x[0])).filter(Boolean).map(g=>g[1]+' '+g[2]);
   shell(c.name,c.area+' · '+c.sc,
-  `${scene(c)}
+  `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진이에요 (코스 실제 모습이 아니에요)</span></div>
    <div class="gst"><div class="gs"><b>${c.km}km</b><small>거리</small></div><div class="gs"><b>약 ${c.min}분</b><small>걸리는 시간</small></div><div class="gs"><b>${c.lvn}</b><small>난이도</small></div></div>
    ${say(c.desc)}
    <div class="card"><b>길 정보</b><span class="meta">노면 · ${c.surface}</span><span class="meta">오르막 · ${c.up}</span></div>
