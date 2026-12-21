@@ -269,6 +269,7 @@ main>*{flex-shrink:0}
 .gb>.card{box-shadow:none;background:#fffaf0}
 .fk{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:#8a6a1f;border-radius:999px;padding:1px 8px;letter-spacing:0;vertical-align:middle}
 .gb>div>b,.gb>div>.meta{display:block}.gb>div+div{border-top:1px dashed #ecd9ae;padding-top:8px}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.amen span{display:flex;flex-direction:column;font-size:13.5px;font-weight:700;border-radius:14px;padding:8px 10px}.amen small{font-size:11.5px;font-weight:700}.amen .y{background:#e3f4ee;color:#0b6a5f}.amen .n{background:#f1ebe0;color:#8a7f6b}.amen .u{background:#fff1d6;color:#8a6a1f}.stico{width:56px;height:56px;border-radius:18px;background:#fde3b0;display:grid;place-items:center;font-size:26px;flex:none}.gb>.card.cc{padding:10px}
 </style>
 </head>
 <body>
@@ -285,6 +286,7 @@ main>*{flex-shrink:0}
 </div>
 <!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
 <script src="supabase-config.js"></script>
+<script src="stations-data.js"></script>
 <script>/* config.js(AI 연결값)는 내 컴퓨터에서만 읽음: 공개 주소에는 없는 파일이라 불러오면 404가 남 */(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h===""||location.protocol==="file:"){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)}})()</script>
 <script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
@@ -605,7 +607,7 @@ try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null');if(!AUTH||!AUTH.access_
 if(AUTH)S.mode='user';
 function saveLog(){}
 const $=s=>document.querySelector(s), app=$('#app');
-const D0=(()=>{try{const h=decodeURIComponent(location.hash);return /^#\/(course\/c\d+|courses|jmap|theme\/(해안길|오름|숲길|마을길)|stories(\/(season|mood|half))?|gear|map|rewards|done|main)$/.test(h)?h:''}catch(e){return ''}})();
+const D0=(()=>{try{const h=decodeURIComponent(location.hash);return /^#\/(course\/c\d+|courses|jmap|theme\/(해안길|오름|숲길|마을길)|stories(\/(season|mood|half))?|stations|station\/st\d+|gear|map|rewards|done|main)$/.test(h)?h:''}catch(e){return ''}})();
 let DEEP=AUTH?'':D0,CUR=AUTH?(D0||'#/main'):'#/start',STACK=[],TI=0;
 window.go=h=>{STACK.push(CUR);CUR=h;route()};window.goBack=()=>{CUR=STACK.pop()||'#/main';route()};window.tabGo=h=>{STACK=[];CUR=h;route()};
 
@@ -635,6 +637,19 @@ const MOODS={
  '일출·노을 러닝':{ico:'🌅',line:'하루의 처음과 끝을 달리는 시간',why:'코스별 일출·노을 추천은 가상 예시 정보예요. 실제 시각과 방향은 확인이 필요해요.',f:c=>(c.best||[]).length>0}
 };
 const courseCard=c=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span></div><span class="meta">${c.km}km · 약 ${c.min}분 · ${c.lvn}</span><span class="cq">${TG[c.sc]||''}</span></div></div>`;
+/* ===== 러닝 스테이션 (데이터는 stations-data.js) ===== */
+const STATIONS=(window.STATIONS_DATA||[]).filter(s=>s&&s.id&&(s.fake||s.ck));
+const stOf=id=>STATIONS.find(s=>s.id===id);
+const stNear=c=>STATIONS.filter(s=>(s.courses||[]).includes(c.id));
+const PT={partner:['제휴 업체','#0f8b7d'],planned:['제휴 예정','#c77d12'],general:['일반 주변 시설','#6f6556']};
+// 확인일(ck) 없는 실제 데이터의 'partner'는 인정하지 않음(가상 예시는 예외)
+const ptOf=(s,sh)=>sh.pt==='partner'&&!s.ck&&!s.fake?'planned':(PT[sh.pt]?sh.pt:'general');
+const stStatus=s=>{const l=(s.shops||[]).map(x=>ptOf(s,x));return l.includes('partner')?'partner':l.includes('planned')?'planned':'general'};
+const FKB=s=>s.fake?'<span class="fk">가상 예시</span>':'';
+const AMEN=[['water','💧','물 보충'],['toilet','🚻','화장실'],['rest','🪑','휴식 공간'],['parking','🅿️','주차장']];
+const amenRow=s=>`<div class="amen">${AMEN.map(([k,i,n])=>{const v=(s.amen||{})[k];return `<span class="${v===true?'y':v===false?'n':'u'}">${i} ${n}<small>${v===true?'있음':v===false?'없음':'미등록'}</small></span>`}).join('')}</div>`;
+const stCard=s=>{const st=stStatus(s);return `<div class="card cc" role="button" tabindex="0" onclick="go('#/station/${s.id}')"><div class="stico">📍</div><div><b>${esc(s.name)} ${FKB(s)}</b><div class="ctags"><span>${esc(s.area)}</span><span style="background:${st==='partner'?'#d6f0e8':st==='planned'?'#ffe9c2':'#eee6d6'};color:${PT[st][1]}">${PT[st][0]}</span></div><span class="meta">${AMEN.filter(([k])=>(s.amen||{})[k]===true).map(a=>a[1]+a[2]).join(' · ')||'편의시설 미등록'}</span></div></div>`};
+const stNearBlock=c=>{const l=stNear(c);return `<div class="gh">가까운 러닝 스테이션 ${l.some(s=>s.fake)?'<span class="fk">가상 예시</span>':''}</div><div class="gb">${l.length?l.map(stCard).join(''):'<span class="na">미등록 · 정보 확인 필요</span><span class="meta">이 코스 가까이에 등록된 스테이션이 아직 없어요.</span>'}</div>`};
 const halfPlan=c=>{const sp=spotsOf(c);return `<ol class="plan"><li><b>장비 챙기기</b><span>장비 탭에서 빌릴 것을 골라요</span></li><li><b>${c.name}</b><span>${c.km}km · 약 ${c.min}분 · ${c.lvn}</span></li>${c.pl.length?`<li><b>${c.pl.join(' · ')} 둘러보기</b><span>천천히 걸으며 쉬어 가요 (볼거리는 확인 전)</span></li>`:''}<li><b>러닝 후 쉬어가기</b><span>${sp.length?sp.map(s=>SPOT_IC[s.type]+' '+esc(s.name)).join(', '):'확인된 카페·식당이 생기면 소개할게요'}</span></li></ol>`};
 const spotBlock=c=>{const sp=spotsOf(c);return `<div class="gh">주변 카페 · 관광지 ${sp.some(s=>s.fake)?'<span class="fk">가상 예시</span>':''}</div><div class="gb">${sp.length?sp.map(s=>`<div><b>${SPOT_IC[s.type]||'📍'} ${esc(s.name)}</b>${s.note?`<span class="meta">${esc(s.note)}</span>`:''}${s.hours?`<span class="meta">영업시간 · ${esc(s.hours)}</span>`:''}<span class="meta">${s.fake?"<span class=\"fk\">가상 예시</span> 실제 장소가 아니에요":"확인 "+esc(s.ck)}${/^https:\/\//.test(s.url||'')?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">공식 안내</a>`:''}</span></div>`).join(''):`<dl><div><dt>☕ 카페</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div><div><dt>🏞️ 관광지</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div></dl><span class="meta">확인된 곳만 소개할게요. 지도의 "근처 쉴 곳"은 시제품용 예시 장소예요.</span>`}</div>`};
 let SCN=0;const scene=c=>{const SN=++SCN,n=parseInt(String(c.id).replace(/\D/g,''),10)||1,sx=60+(n*47)%240,tw=n%2;
@@ -669,7 +684,7 @@ function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
  app.querySelector('main').scrollTop=0}
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setArea=v=>{S.area=v;route()};window.setLvf=v=>{S.lvf=v;route()};
-window.setSt=v=>{S.st=v;CUR='#/stories/'+v;route()};window.setSs=v=>{S.ss=v;route()};window.setCfArea=v=>{S.cf.area=v;route()};window.setCfSc=v=>{S.cf.sc=v;route()};window.setCfKm=v=>{S.cf.km=v;route()};window.setCfLv=v=>{S.cf.lv=v;route()};
+window.setStf=v=>{S.stf=v;route()};window.setSt=v=>{S.st=v;CUR='#/stories/'+v;route()};window.setSs=v=>{S.ss=v;route()};window.setCfArea=v=>{S.cf.area=v;route()};window.setCfSc=v=>{S.cf.sc=v;route()};window.setCfKm=v=>{S.cf.km=v;route()};window.setCfLv=v=>{S.cf.lv=v;route()};
 const keep=f=>{const m=document.querySelector('main'),y=m?m.scrollTop:0;f();const n=document.querySelector('main');if(n)n.scrollTop=y};
 window.setWho=v=>keep(()=>{S.who=v;S.shoe=SZDEF[v][0];S.cl=SZDEF[v][1];route()});
 window.prevSel=id=>{S.sel=id;route()};window.setShoe=v=>keep(()=>{S.shoe=v;route()});window.setCl=v=>keep(()=>{S.cl=v;route()});window.setView=v=>{S.view=v;route()};
@@ -845,7 +860,7 @@ const R={
   shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">RUN JEJU · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
    <div class="lbtn"><button class="btn" onclick="go('#/jmap')">🗺️ 지도로 코스 탐색</button><button class="btn o" onclick="tabGo('#/')">✨ 오늘 조건으로 추천</button></div>
-   <div class="lt">여행 콘텐츠</div><div class="lb3"><button class="btn o" onclick="go('#/stories/season')">🌸<br>계절별 추천</button><button class="btn o" onclick="go('#/stories/mood')">🌿<br>감성 러닝</button><button class="btn o" onclick="go('#/stories/half')">☀️<br>반나절 여행</button></div><div class="lt">테마별 코스</div>${tiles}<button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
+   <div class="lt">여행 콘텐츠</div><div class="lb3"><button class="btn o" onclick="go('#/stories/season')">🌸<br>계절별 추천</button><button class="btn o" onclick="go('#/stories/mood')">🌿<br>감성 러닝</button><button class="btn o" onclick="go('#/stories/half')">☀️<br>반나절 여행</button></div><button class="btn o" style="margin-top:10px" onclick="go('#/stations')">📍 러닝 스테이션 찾기</button><div class="lt">테마별 코스</div>${tiles}<button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
    <div class="note">사진과 코스 정보는 시제품용 예시예요. 실제 코스·위치와 다를 수 있어요.</div>`,{tab:'#/main'});
   const t=app.querySelector('.top');if(t)t.style.display='none'},
  /* 테마별 코스 목록 */
@@ -872,6 +887,29 @@ const R={
    <div class="ask" style="font-size:18px;display:flex;justify-content:space-between;align-items:center">${l.length}곳${on?`<button class="chip" onclick="S.cf={area:'전체',sc:'전체',km:'전체',lv:'전체'};route()">조건 초기화</button>`:''}</div>
    ${l.length?l.map(courseCard).join(""):say(none,"rest")}
    <div class="note">대표 사진은 코스별 실제 사진이 아니라 테마 예시 사진이에요. ${INFO_NOTE}</div>`,{back:1,tab:'#/main'})},
+ /* ===== 러닝 스테이션 ===== */
+ stations(){const F=S.stf||'전체',cur=S.sel&&C(S.sel),all=STATIONS,l=all.filter(s=>F==='전체'||PT[stStatus(s)][0]===F||(F==='시설 있음'&&AMEN.some(([k])=>(s.amen||{})[k]===true)));
+  const rec=cur?stNear(cur):[];
+  const pins=l.map(s=>{const p=s.pos||[180,100],st=stStatus(s),col=st==='partner'?'#0f8b7d':st==='planned'?'#f28c28':'#8a7f6b';return `<g class="jpin" role="button" tabindex="0" aria-label="${esc(s.name)}" onclick="go('#/station/${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('#/station/${s.id}')}"><rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="7" fill="${col}" stroke="#fff" stroke-width="2.5"/><text class="em" x="${p[0]}" y="${p[1]+4}">📍</text><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="transparent"/></g>`}).join('');
+  const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 러닝 스테이션 위치">${JBASE}${pins}</svg>`;
+  shell('러닝 스테이션','달리다 쉬어 가는 거점',
+  `<div class="mapwrap" style="min-height:0;flex:none">${svg}</div>
+   <div class="jleg"><span><i style="background:#0f8b7d"></i>제휴 업체 있음</span><span><i style="background:#f28c28"></i>제휴 예정</span><span><i style="background:#8a7f6b"></i>일반 시설</span></div>
+   ${cur?`<div class="card cur"><b>🏃 선택한 코스 · ${esc(cur.name)}</b><span class="meta">${rec.length?'가까운 스테이션 '+rec.length+'곳: '+rec.map(s=>esc(s.name)).join(', '):'가까운 스테이션이 아직 등록되지 않았어요.'}</span></div>${rec.map(stCard).join('')}`:''}
+   <div class="lab">전체 스테이션</div>${chips(['전체','제휴 업체','제휴 예정','일반 주변 시설','시설 있음'],F,'setStf').replace('class="chips"','class="chips scr"')}
+   ${l.length?l.filter(s=>!rec.includes(s)).map(stCard).join(''):say('조건에 맞는 스테이션이 없어요. 다른 조건을 골라 보세요.','rest')}
+   <div class="note">스테이션 위치·시설·제휴는 시제품용 가상 예시예요. 실제 확인된 제휴는 "제휴 업체"로, 아직 확인 전이면 "제휴 예정"이나 "일반 주변 시설"로 구분해요.</div>`,{back:1,tab:'#/main'})},
+ station(id){const s=stOf(id);if(!s){tabGo('#/stations');return}const p=s.pos||[180,100];
+  const shops=['partner','planned','general'].map(k=>{const l=(s.shops||[]).filter(x=>ptOf(s,x)===k);return l.length?`<div class="lab" style="margin:6px 0 2px">${PT[k][0]}</div>${l.map(x=>`<div><b>${x.type==='food'?'🍽️':'☕'} ${esc(x.name)}</b>${k==='partner'&&x.perk?`<span class="meta">🎟️ ${esc(x.perk)}</span>`:k==='planned'?'<span class="meta">제휴를 협의 중이에요. 혜택은 아직 없어요.</span>':''}</div>`).join('')}`:''}).join('');
+  const hasP=(s.shops||[]).some(x=>ptOf(s,x)==='partner');
+  const near=(s.courses||[]).map(i=>COURSES.find(c=>c.id===i)).filter(Boolean);
+  shell(s.name,s.area+' · 러닝 스테이션',
+  `<div class="gb"><div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${esc(s.name)}의 대략적인 위치">${JBASE}<rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="7" fill="#0f8b7d" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+4}" font-size="11" text-anchor="middle">📍</text></svg></div><span class="meta">${FKB(s)} 약식 지도에서의 대략적인 자리예요. 실제 위치는 ${s.ck?'확인 '+esc(s.ck):'미등록 · 정보 확인 필요'}.</span></div>
+   <div class="gh">편의시설 ${FKB(s)}</div><div class="gb">${amenRow(s)}${s.amenNote?`<span class="meta">${esc(s.amenNote)}</span>`:''}<span class="meta">운영 시간 · ${s.hours?esc(s.hours):'<span class="na">미등록 · 정보 확인 필요</span>'}</span></div>
+   <div class="gh">주변 카페 · 식당 ${FKB(s)}</div><div class="gb">${shops||'<span class="na">미등록 · 정보 확인 필요</span>'}</div>
+   <div class="gh">러닝 인증 혜택 ${FKB(s)}</div><div class="gb">${hasP?'<span class="meta">제휴 업체에서 러닝 인증 혜택을 받을 수 있어요. 위 "제휴 업체" 항목을 확인하세요.</span>':'<span class="meta">아직 확인된 제휴 혜택이 없어요. "제휴 예정"과 "일반 주변 시설"에는 혜택이 없어요.</span>'}</div>
+   <div class="gh">가까운 코스</div>${near.length?near.map(courseCard).join(''):'<div class="gb"><span class="na">미등록 · 정보 확인 필요</span></div>'}
+   <div class="note">${s.fake?'이 스테이션과 업체는 시제품용 가상 예시예요. 실제 제휴나 혜택이 아니에요.':'확인한 정보예요. 가기 전에 운영 여부를 다시 확인하세요.'}</div>`,{back:1,tab:'#/main'})},
  /* ===== 여행 콘텐츠: 계절별 · 감성 러닝 · 반나절 여행 ===== */
  stories(){const t=['season','mood','half'].includes(S.st)?S.st:'season',seg=[['season','계절별'],['mood','감성 러닝'],['half','반나절 여행']].map(([k,n])=>`<button class="${t===k?'on':''}" onclick="setSt('${k}')">${n}</button>`).join('');
   let body='';
@@ -937,6 +975,7 @@ const R={
    <div class="gb"><span class="meta">${c.desc}</span>${rec.length?`<span class="meta">🎒 어울리는 장비 · ${rec.join(' · ')} <a href="#/gear" onclick="event.preventDefault();go('#/gear')">장비 탭에서 고르기</a></span>`:''}${(c.best||[]).length?`<span class="meta">🌅 추천 시간대 · ${c.best.join(", ")} <span class="fk">가상 예시</span></span>`:""}${c.pl.length?`<div class="ctags">${c.pl.map(p=>`<span>${p}</span>`).join('')}</div><span class="meta">코스 이름에 나오는 장소예요. 위치와 볼거리는 확인 전이에요.</span>`:''}</div>
    <div class="gh">화장실 · 주차장 ${FK}</div>
    <div class="gb"><dl><div><dt>🚻 화장실</dt><dd>${V("toilet")}</dd></div><div><dt>🅿️ 주차장</dt><dd>${V("park")}</dd></div></dl></div>
+   ${stNearBlock(c)}
    ${spotBlock(c)}
    <div class="gh">러닝 시 주의사항</div>
    <div class="gb"><ul class="cau">${cau.map(t=>`<li>${t}</li>`).join('')}</ul><span class="meta">코스의 노면·거리·난이도에서 이끌어 낸 일반 안내예요. 현장 상황은 다를 수 있어요.</span></div>
@@ -1137,7 +1176,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;try{if(h!=='#/start'&&h!=='#/login'&&h!=='#/run')history.replaceState(null,'',h)}catch(e){}if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/jmap')R.jmap();else if(h.startsWith('#/stories')){const k=h.split('/')[2];if(k)S.st=k;R.stories()}else if(h.startsWith('#/theme/')){S.th=decodeURIComponent(h.slice(8));R.theme()}else if(h==='#/courses')R.courses();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/jmap')R.jmap();else if(h==='#/stations')R.stations();else if(h.startsWith('#/station/'))R.station(h.slice(10));else if(h.startsWith('#/stories')){const k=h.split('/')[2];if(k)S.st=k;R.stories()}else if(h.startsWith('#/theme/')){S.th=decodeURIComponent(h.slice(8));R.theme()}else if(h==='#/courses')R.courses();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
 if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
