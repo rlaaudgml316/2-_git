@@ -121,7 +121,7 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .err{min-height:18px;font-size:13px;color:#b5412f;font-weight:700}
 .btn.danger{background:#fff;color:#b5412f;border:2px solid #e9b8ae}
 /* ===== 메인 화면: 제주 전도(2D)와 코스 안내 ===== */
-.jmap{width:100%;display:block;border-radius:18px;border:1.5px solid var(--line);background:#d4ebf3;touch-action:manipulation}
+.jmap{flex:none;width:100%;display:block;border-radius:18px;border:1.5px solid var(--line);background:#d4ebf3;touch-action:manipulation}
 .jpin{cursor:pointer;outline:none}.jpin .em{font-size:11px;text-anchor:middle;pointer-events:none}
 .jpin .ring{display:none;fill:none;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
 .jpin.on .ring{display:block;animation:ringp 1.3s ease-out infinite}.jpin.on .dot{stroke:#fff;stroke-width:3}.jpin:focus-visible .dot{stroke:#123a38;stroke-width:3}
@@ -211,6 +211,13 @@ main{padding:10px 16px 20px;gap:13px}
 .scene{position:relative;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);flex:none}.scene svg{width:100%;height:100%;display:block}
 .rwitem{display:flex;gap:12px;align-items:center}.rwi{font-size:30px;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#fff3cf,#f4f6b8);display:grid;place-items:center;flex:none}
 .tabs a{font-size:10.5px}
+/* 5 채팅 버튼이 마지막 버튼을 가리지 않게 아래 여백 확보 / 6 반쪽 버튼 글자 한 줄 / 9 그만하기 버튼을 눌러도 되는 모양으로 */
+main{padding-bottom:78px}
+/* 내용이 길면 카드가 서로 겹쳐 눌리던 문제: 화면 안 요소는 줄어들지 않고 스크롤로 보이게 */
+main>*{flex-shrink:0}
+#reclist,#recbox{display:flex;flex-direction:column;gap:11px}
+.guide .row .btn{font-size:14.5px;padding:13px 6px;white-space:nowrap}
+.big3 .btn.stop{background:var(--card);color:#b5412f;border:2px solid #efc9bd;box-shadow:none}
 .scap{position:absolute;left:12px;top:12px;background:#fffdf8d9;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 .snote{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:#0006;border-radius:8px;padding:2px 8px}
 </style>
@@ -229,7 +236,7 @@ main{padding:10px 16px 20px;gap:13px}
 </div>
 <!-- AI 자리: 설정(config.js)과 요청·검사(ai.js). 연결이 꺼져 있거나 실패하면 아래 기본 문구를 그대로 씁니다. -->
 <script src="supabase-config.js"></script>
-<script>(function(){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)})()</script>
+<script>/* config.js(AI 연결값)는 내 컴퓨터에서만 읽음: 공개 주소에는 없는 파일이라 불러오면 404가 남 */(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h===""||location.protocol==="file:"){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)}})()</script>
 <script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
   <defs>
@@ -543,7 +550,7 @@ const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip 
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setWhere=v=>{S.where=v;route()};
 const keep=f=>{const m=document.querySelector('main'),y=m?m.scrollTop:0;f();const n=document.querySelector('main');if(n)n.scrollTop=y};
 window.setWho=v=>keep(()=>{S.who=v;S.shoe=SZDEF[v][0];S.cl=SZDEF[v][1];route()});
-window.setShoe=v=>keep(()=>{S.shoe=v;route()});window.setCl=v=>keep(()=>{S.cl=v;route()});window.setView=v=>{S.view=v;route()};
+window.prevSel=id=>{S.sel=id;route()};window.setShoe=v=>keep(()=>{S.shoe=v;route()});window.setCl=v=>keep(()=>{S.cl=v;route()});window.setView=v=>{S.view=v;route()};
 window.setFt=v=>{S.ft=v;S.fp=-1;route()};window.setFp=i=>{S.fp=i;document.querySelectorAll('.pin,.card[data-i]').forEach(el=>{const on=+el.dataset.i===i;el.classList.toggle('on',on);if(el.classList.contains('card'))el.classList.toggle('sel',on)})};
 const gk=id=>GEAR.find(g=>g[0]===id)[3];
 window.gearSum=()=>{const n=S.items.length,sum=S.items.filter(id=>GD(id).type==='rent').reduce((a,id)=>a+GD(id).price,0),buy=S.items.filter(id=>GD(id).type==='sale').reduce((a,id)=>a+GD(id).price,0),s=document.querySelector('#gsum');if(!s)return;
@@ -725,7 +732,7 @@ const R={
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
-   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="images/main.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
+   <div class="hero avw hi" onclick="cheer(this)"><img class="heroimg" src="images/${rain?'main':'run'}.png" alt="조랑이"><i class="bdg">${rain?BADGE.rain:BADGE.hi}</i></div>
    ${say(greet()+' 오늘은 '+(rain?'숲길로 달려 볼까요?':'바다 쪽으로 달려 볼까요?'),rain?'rain':'')}
    <div class="ask" style="font-size:21px">지금 어디시나요?</div>
    ${chips(['현재 위치','숙소'],S.where,'setWhere')}
@@ -740,12 +747,9 @@ const R={
   const list=l.length?l.map((c,i)=>`<div class="card ${c.id===S.sel?'sel':''}" onclick="selCourse('${c.id}')"><b><span class="rk">${i+1}</span>${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}</span></div>`).join(''):say('딱 맞는 길이 없어요. 거리를 조금 늘려 볼까요?','rest');
   shell('오늘의 길','출발: '+S.where,
   `<div class="ask" style="font-size:20px">오늘 달리기 좋은 길 ${l.length}곳이에요</div>${say('조건에 맞는 순서로 골랐어요. 마음에 드는 길을 눌러 보세요.')}
-   <div class="seg"><button class="${S.view==='list'?'on':''}" onclick="setView('list')">목록으로 보기</button><button class="${S.view==='map'?'on':''}" onclick="setView('map')">지도로 보기</button></div>
-   ${S.view==='map'&&l.length?'<div class="map3d" id="m3"></div><div id="selcard"></div>':list}
-   <div class="spacer"></div><button class="btn o" onclick="goBack()">조건 바꾸기</button>`,{back:1,tab:'#/'});
-  if(S.view==='map'&&l.length){
-   const show=()=>{const c=C(S.sel);$('#selcard').innerHTML=`<div class="card sel" onclick="selCourse('${c.id}')"><b>${rank[c.id]?`<span class="rk">${rank[c.id]}</span>`:''}${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}${rank[c.id]?'':' (조건 밖)'}</span><span class="meta" style="color:var(--sea-d);font-weight:700">눌러서 자세히 보기 →</span></div>`};
-   mountMap($('#m3'),{h:300,rank,selected:S.sel,onSelect:id=>{S.sel=id;show()}});show()}},
+   <div class="seg"><button class="${S.view==='list'?'on':''}" onclick="setView('list')">목록으로 보기</button><button class="${S.view==='map'?'on':''}" onclick="setView('map')">풍경으로 보기</button></div>
+   ${S.view==='map'&&l.length?(()=>{const c=C(S.sel);return `<div class="chips">${l.map((x,i)=>`<button class="chip ${x.id===S.sel?'on':''}" onclick="prevSel('${x.id}')">${i+1}. ${x.name.length>9?x.name.slice(0,9)+'…':x.name}</button>`).join('')}</div>${scene(c)}<div class="card sel" onclick="selCourse('${c.id}')"><b><span class="rk">${rank[c.id]||'-'}</span>${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}</span><span class="meta" style="color:var(--sea-d);font-weight:700">눌러서 자세히 보기 →</span></div>`})():list}
+   <div class="spacer"></div><button class="btn o" onclick="goBack()">조건 바꾸기</button>`,{back:1,tab:'#/'})},
  course(id){const c=C(id);S.sel=c.id;shell(c.name,c.km+'km · '+c.lvn+' · 약 '+c.min+'분',
   `${scene(c)}
    ${say(c.desc)}<span class="tag">난이도 · ${c.lvn}</span><div class="hint">${c.surface} · ${c.up}</div>
@@ -805,11 +809,11 @@ const R={
  run(){const c=C(S.sel);if(!S.runStart){S.runStart=Date.now();S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
   `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간 (거리·속도 숫자는 보여 드리지 않아요)</div>
-   <div class="track"><img class="runner" src="images/main.png" alt="달리는 조랑이"></div>
+   <div class="track"><img class="runner" src="images/${(S.rain||S.weather==='비')?'main':'run'}.png" alt="달리는 조랑이"></div>
    ${say('천천히, 숨 고르면서 가요.','run','runsay')}<div class="src" id="cheerSrc"></div>
    <div class="big3"><button class="btn a" onclick="S.rain=true;S.from='run';go('#/map')">☂️ 쉴 곳 찾기</button>
-   <button class="btn" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
-   <button class="btn g" onclick="stopSheet()">🏁 그만하기</button></div>
+   <button class="btn o" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
+   <button class="btn stop" onclick="stopSheet()">🏁 그만하기</button></div>
    <div class="center hint">그만해도 괜찮아요. 오늘의 기록으로 남겨요.</div>`,{notab:1});
   const RC=['천천히, 숨 고르면서 가요.','잘하고 있어요. 어깨 힘을 빼고요.','바다 냄새 한 번 맡아 볼까요?','물 한 모금 어때요?','좋아요, 이 느낌 그대로요!'];
   const iv=(window.RUNJEJU_AI&&RUNJEJU_AI.cheerIntervalSec)||15,pool=()=>S.aiCheers&&S.aiCheers.length?S.aiCheers:RC;
@@ -829,12 +833,12 @@ const R={
    <button class="btn o" onclick="go('#/results')">${rain?'비를 피할 수 있는 길로 다시 골라 줘요':'다른 코스 보기'}</button>
    <div class="note">장소 이름·운영 시간·요금·거리는 모두 시제품용 가상 정보예요. 실제 가게가 아니에요.</div>`,{back:1,tab:'#/map'})},
  /* ===== 보상함: 받은 보상 모아 보기 ===== */
- rewards(){const got=S.log.filter(r=>rwGet(r)&&RWD[rwGet(r)]),wait=S.log.filter((r,i)=>!rwGet(r)&&(S.mode==='user'?r.rid:i===0));
+ rewards(){const got=S.log.filter(r=>rwGet(r)&&RWD[rwGet(r)]),wait=S.mode==='user'?S.log.filter(r=>!rwGet(r)&&r.rid):[];
   const cnt=k=>got.filter(r=>rwGet(r)===k).length,coupons=got.filter(r=>rwGet(r)!=='badge').length,badges=cnt('badge');
   const item=r=>{const d=RWD[rwGet(r)];return `<div class="card rwitem" ${r.rid?`onclick="go('#/rec/${r.rid}')"`:''}><span class="rwi">${d[0]}</span><div><b>${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">${esc(r.name)} · ${TIERS[rwTier(r)].n.replace(' 보상','')} · ${dsTxt(r.date)}</span></div></div>`};
   const pend=r=>`<div class="card" onclick="go('${r.rid?'#/rec/'+r.rid:'#/done'}')"><b>🎁 ${esc(r.name)}</b><span class="meta">${TIERS[rwTier(r)].n} · 아직 고르지 않았어요 · 눌러서 고르기</span></div>`;
   shell('보상함','내가 받은 보상',
-  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>기념 배지</small></div></div>`:say('아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!','hi')}
+  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>기념 배지</small></div></div>`:say(S.mode==='user'?'아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!':'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.','hi')}
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
    ${got.length?`<div class="lab">받은 보상</div>${got.map(item).join('')}`:''}
    <div class="spacer"></div><button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
@@ -859,20 +863,22 @@ const R={
 /* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 이 기기에만 저장) ===== */
 const RWD={badge:['🏅','기념 배지','조랑이 기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 가상'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 가상'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 가상'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 가상'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 가상']};
 const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge']}];
-const rwTier=r=>{if(!r.full)return 0;const c=C(r.id);return c&&c.min&&r.sec<=c.min*60?2:1};
+// 보상 등급: 예상 시간의 30% 미만이면 완주로 치지 않음(도전), 60%~100%면 우수, 그 사이는 완주
+const rwTier=r=>{if(!r.full)return 0;const c=C(r.id),e=c&&c.min?c.min*60:0;if(!e)return 1;if(r.sec<e*0.3)return 0;return r.sec>=e*0.6&&r.sec<=e?2:1};
 let RW={};try{RW=JSON.parse(localStorage.getItem('runjeju_rw')||'{}')}catch(e){}
 const rwGet=r=>r.reward||(r.rid&&RW[r.rid])||'';
 function rwBox(r,key){const t=TIERS[rwTier(r)],got=rwGet(r);
  if(got&&RWD[got]){const d=RWD[got];return `<div class="lab">🎁 ${t.n}</div><div class="card sel rwdone"><b>${d[0]} ${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">받았어요 · 시제품이라 실제로 쓸 수 있는 쿠폰은 아니에요</span></div>`}
+ if(S.mode!=='user')return `<div class="lab">🎁 ${t.n}</div><div class="card rwlock"><b>🔒 로그인하면 보상을 받을 수 있어요</b><span class="meta">로그인 없이 쓰면 기록이 남지 않아서 보상도 드릴 수 없어요. 이 기록은 ${t.n.replace(' 보상','')} 등급이에요.</span><button class="btn a" style="margin-top:8px" onclick="S.authTab='login';S.authMsg='';go('#/login')">로그인하고 보상 받기</button></div>`;
  return `<div class="lab">🎁 ${t.n} · 하나를 골라 주세요</div><div class="meta" style="margin:-2px 0 2px;color:var(--sub);font-size:12.5px">${t.d}</div><div class="kopts one">${t.o.map(id=>{const d=RWD[id];return `<button class="kopt" onclick="pickRw('${key}','${id}')"><span class="e">${d[0]}</span><span>${d[1]}<small>${d[2]}</small></span></button>`}).join('')}</div><div class="note">보상은 시제품용 가상 쿠폰이에요. 고르면 바꿀 수 없어요.</div>`}
-window.pickRw=(key,id)=>{const r=key==='last'?S.log[0]:S.log.find(x=>x.rid===key);if(!r||rwGet(r)||!TIERS[rwTier(r)].o.includes(id))return;r.reward=id;
+window.pickRw=(key,id)=>{if(S.mode!=='user')return;const r=key==='last'?S.log[0]:S.log.find(x=>x.rid===key);if(!r||rwGet(r)||!TIERS[rwTier(r)].o.includes(id))return;r.reward=id;
  if(r.rid){RW[r.rid]=id;try{localStorage.setItem('runjeju_rw',JSON.stringify(RW))}catch(e){}}route()};
 /* ===== AI 자리 (③ 응원 · ④ 회고) — 실패하거나 꺼져 있으면 기본 문구 유지 ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const DONE_FULL='오늘도 제주를 달렸어요. 수고했어요!',DONE_PART='오늘은 여기까지! 달린 만큼이 멋진 기록이에요.';
 function busyLabel(id,text){const el=$('#'+id);if(!el)return;el.classList.add('busy');el.innerHTML='<span class="spin"></span>'+text}
 function srcLabel(id,ai){const el=$('#'+id),c=window.RUNJEJU_AI||{};if(el)el.classList.remove('busy');if(!el||c.showSourceLabel===false)return;
- el.textContent=ai?(window.AI&&AI.isMock()?'조랑이 AI · 화면 확인용 가짜 답':'조랑이 AI가 만든 문구'):'기본 문구'}
+ el.textContent=ai?(window.AI&&AI.isMock()?'조랑이 AI · 화면 확인용 가짜 답':'조랑이 AI가 만든 문구'):''}
 // 달린 시간 구간: 0 = 0~5분, 1 = 5~15분, 2 = 15분~, 3 = 코스 예상 시간 넘음. 구간이 바뀌면 응원을 새로 받음
 function cheerStage(c){const m=(Date.now()-S.runStart)/60000;return c.min&&m>=c.min?3:m>=15?2:m>=5?1:0}
 function askCheers(c,examples){if(S.aiBusy)busyLabel('cheerSrc','조랑이가 응원을 쓰는 중이에요…');else srcLabel('cheerSrc',!!S.aiCheers);
@@ -911,6 +917,8 @@ if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route(
 /* 러닝 도우미(챗봇): 질문하면 답만 한다. 답에 쓰는 정보는 서버에 저장된 코스 정보뿐(docs/러닝도우미.md) */
 (function(){
  const $c=id=>document.getElementById(id);
+ /* 답할 수 없으면(AI 연결 없음) 대화 버튼을 숨김. config.js가 다 읽힌 뒤(load)에 판단 */
+ const chk=()=>{const w=document.getElementById('chat');if(w)w.hidden=!(window.AI&&AI.enabled())};chk();window.addEventListener('load',chk);
  const CH={open:false,msgs:[],busy:false};
  const HELLO='안녕하세요, 러닝 도우미예요. 러닝코스나 러닝에 관해 궁금한 것을 물어보세요.';
  const NOAI='러닝 도우미는 아직 준비 중이에요. 그동안은 코스 탭에서 코스를 직접 살펴봐 주세요.';
