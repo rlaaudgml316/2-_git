@@ -183,7 +183,8 @@
       // data-only: 그 번호일 때만 보임(사진·설명이 번호마다 바뀌는 시연 장)
       e.classList.toggle('vis',e.hasAttribute('data-only')?s===step:s<=step);
     });
-    pg.textContent=(i+1)+' / '+slides.length+(maxOf[i]?'  ·  '+step+'/'+maxOf[i]:'');
+    // 대본 번호와 같은 "장-순서" 표시 (예: 3-2). 시작 상태에는 장 번호만.
+    pg.textContent=(maxOf[i]&&step?(i+1)+'-'+step:(i+1)+'장 시작')+'  ·  '+(i+1)+' / '+slides.length;
   }
   // n번째 장으로. atEnd가 true면 움직임을 전부 보인 상태로(← 로 돌아올 때)
   function show(n,atEnd){
