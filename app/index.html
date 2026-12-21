@@ -121,7 +121,7 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10
 .err{min-height:18px;font-size:13px;color:#b5412f;font-weight:700}
 .btn.danger{background:#fff;color:#b5412f;border:2px solid #e9b8ae}
 /* ===== 메인 화면: 제주 전도(2D)와 코스 안내 ===== */
-.jmap{flex:none;width:100%;display:block;border-radius:18px;border:1.5px solid var(--line);background:#d4ebf3;touch-action:manipulation}
+.jmap{flex:none;width:100%;display:block;border-radius:0;border:0;background:#d4ebf3;touch-action:manipulation}.mapwrap .jmap{box-shadow:none;border-radius:0}.mapwrap{flex:1;min-height:260px;border-radius:24px;overflow:hidden;background:#d4ebf3;display:grid;place-items:center;box-shadow:var(--sh)}
 .jpin{cursor:pointer;outline:none}.jpin .em{font-size:11px;text-anchor:middle;pointer-events:none}
 .jpin .ring{display:none;fill:none;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
 .jpin.on .ring{display:block;animation:ringp 1.3s ease-out infinite}.jpin.on .dot{stroke:#fff;stroke-width:3}.jpin:focus-visible .dot{stroke:#123a38;stroke-width:3}
@@ -694,7 +694,7 @@ window.delRec=async rid=>{try{await sb('/rest/v1/records?id=eq.'+rid,{method:'DE
 const JMAP_PTS=[[26,106],[44,84],[80,66],[125,52],[172,46],[222,49],[268,47],[312,56],[336,82],[340,108],[322,136],[282,154],[236,167],[190,171],[142,169],[96,159],[56,141],[32,122]];
 const JMAP_PATH=(p=>{const n=p.length;let d='M'+p[0][0]+' '+p[0][1];for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1]}return d+'Z'})(JMAP_PTS);
 const JMAP_POS={c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
-window.mainPick=id=>keep(()=>{S.mp=S.mp===id?'':id;route()});
+window.mainPick=id=>keep(()=>{S.mp=id;go('#/pick')});
 const R={
  start(){shell('RUN JEJU','달리는 여행자',
   `${say('어떻게 쓸래요?','hi')}
@@ -725,16 +725,17 @@ const R={
    return `<g class="jpin ${on?'on':''}" role="button" tabindex="0" aria-label="${c.name}, ${c.km}킬로미터" onclick="mainPick('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mainPick('${c.id}')}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="12" stroke="${col(c)}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${on?13:11}" fill="${col(c)}"/><text class="em" x="${p[0]}" y="${p[1]+4}">${ico[c.sc]||'🏃'}</text><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="transparent"/></g>`}).join('');
   const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 코스 표시를 누르면 안내가 나와요"><rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>${pins}</svg>`;
   const lv=['쉬움','보통','조금 힘들어요'].map((n,i)=>`<span><i style="background:${['#0f8b7d','#f28c28','#b5412f'][i]}"></i>${n}</span>`).join('');
-  const card=sel?`<div class="guide" id="guide"><div><h2>${sel.name}</h2><div class="where">${sel.area} · ${sel.sc} · ${sel.surface}</div></div>
-    <div class="gst"><div class="gs"><b>${sel.km}km</b><small>거리</small></div><div class="gs"><b>약 ${sel.min}분</b><small>걸리는 시간</small></div><div class="gs"><b>${sel.lvn}</b><small>난이도</small></div></div>
-    <p>${sel.desc}</p><p class="hint" style="margin:0">오르막 · ${sel.up}</p>
-    <button class="btn" onclick="selCourse('${sel.id}')">이 코스 자세히 보기</button>
-    <div class="row"><button class="btn a" onclick="S.sel='${sel.id}';S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button><button class="btn o" onclick="S.sel='${sel.id}';S.from='detail';go('#/map')">근처 쉴 곳</button></div></div>`
-   :say('제주 지도에서 달리고 싶은 길을 눌러 보세요. 코스 안내를 알려 드릴게요!');
-  shell('RUN JEJU','제주 전도에서 달릴 길을 골라 보세요',
-  `${acct()}${svg}<div class="jleg">${lv}<span>🌊 해안도로</span><span>⛰️ 오름</span><span>🌲 숲길</span></div>${card}
-   <div class="spacer"></div><button class="btn o" onclick="go('#/')">조건으로 코스 골라 볼래요</button>
+  shell('RUN JEJU','달리고 싶은 코스를 눌러 보세요',
+  `<div class="mapwrap">${svg}</div><div class="jleg">${lv}</div>
    <div class="note">지도의 코스 위치는 시제품용 예시예요. 실제 위치·길과 달라요.</div>`,{tab:'#/main'})},
+ /* 지도에서 코스를 누르면 나오는 코스 안내 화면 */
+ pick(){const sel=S.mp?C(S.mp):null;if(!sel){CUR='#/main';route();return}
+  shell(sel.name,sel.area+' · '+sel.sc,
+  `${scene(sel)}<div class="guide" id="guide"><div class="gst"><div class="gs"><b>${sel.km}km</b><small>거리</small></div><div class="gs"><b>약 ${sel.min}분</b><small>걸리는 시간</small></div><div class="gs"><b>${sel.lvn}</b><small>난이도</small></div></div>
+    <p>${sel.desc}</p><p class="hint" style="margin:0">${sel.surface} · 오르막 ${sel.up}</p>
+    <button class="btn" onclick="selCourse('${sel.id}')">이 코스 자세히 보기</button>
+    <div class="row"><button class="btn a" onclick="S.sel='${sel.id}';S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button><button class="btn o" onclick="S.sel='${sel.id}';S.from='detail';go('#/map')">근처 쉴 곳</button></div></div>
+   <div class="note">코스 정보는 시제품용 가상 예시예요.</div>`,{back:1,tab:'#/main'})},
  home(){const w=WX[S.weather],rain=S.weather==='비';
   shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>시제품: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
@@ -843,12 +844,16 @@ const R={
   const cnt=k=>got.filter(r=>rwGet(r)===k).length,coupons=got.filter(r=>/^(cafe|meal)/.test(rwGet(r))).length,badges=got.filter(r=>/^it_/.test(rwGet(r))).length;
   const item=r=>{const d=RWD[rwGet(r)];return `<div class="card rwitem" ${r.rid?`onclick="go('#/rec/${r.rid}')"`:''}><span class="rwi">${d[0]}</span><div><b>${d[1]}</b><span class="meta">${d[2]}</span><span class="meta">${esc(r.name)} · ${TIERS[rwTier(r)].n.replace(' 보상','')} · ${dsTxt(r.date)}</span></div></div>`};
   const pend=r=>`<div class="card" onclick="go('${r.rid?'#/rec/'+r.rid:'#/done'}')"><b>🎁 ${esc(r.name)}</b><span class="meta">${TIERS[rwTier(r)].n} · 아직 고르지 않았어요 · 눌러서 고르기</span></div>`;
+  const isC=r=>/^(cafe|meal)/.test(rwGet(r)),tab=S.rwTab==='virtual'?'virtual':'coupon',list=got.filter(r=>tab==='coupon'?isC(r):!isC(r));
+  const nC=got.filter(isC).length,nV=got.length-nC;
+  const seg=`<div class="seg"><button class="${tab==='coupon'?'on':''}" onclick="S.rwTab='coupon';route()">🎟️ 할인권 ${nC}</button><button class="${tab==='virtual'?'on':''}" onclick="S.rwTab='virtual';route()">🏅 배지·꾸미기 ${nV}</button></div>`;
+  const hint=tab==='coupon'?'가게에서 쓰는 할인권이에요. 지금은 시제품이라 실제 가게에서는 쓸 수 없어요.':'앱 안에서만 쓰는 가상 보상이에요. 꾸미기 아이템은 내 조랑이에게 입힐 수 있어요.';
   shell('보상함','내가 받은 보상',
-  `${acct()}${got.length?`<div class="gst"><div class="gs"><b>${got.length}</b><small>받은 보상</small></div><div class="gs"><b>${coupons}</b><small>할인권</small></div><div class="gs"><b>${badges}</b><small>꾸미기 아이템</small></div></div>`:say(S.mode==='user'?'아직 받은 보상이 없어요. 달리고 나서 보상을 골라 보세요!':'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.','hi')}
+  `${acct()}${seg}${say(hint,'hi')}
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
-   ${got.length?`<div class="lab">받은 보상</div>${got.map(item).join('')}`:''}
-   <div class="spacer"></div>${S.mode==='user'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/')">코스 보러 갈래요</button>
-   <div class="note">보상은 시제품용 가상 쿠폰이에요. 실제 가게에서 쓸 수 없고, 고른 보상은 내 계정에 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
+   ${list.length?`<div class="lab">${tab==='coupon'?'받은 할인권':'받은 배지·아이템'}</div>${list.map(item).join('')}`:`<div class="note" style="text-align:center">${S.mode==='user'?(tab==='coupon'?'아직 받은 할인권이 없어요.':'아직 받은 배지·아이템이 없어요.'):'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.'}</div>`}
+   <div class="spacer"></div>${S.mode==='user'&&tab==='virtual'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/main')">코스 보러 갈래요</button>
+   <div class="note">보상은 시제품용 가상이에요. 고른 보상은 내 계정에 저장돼요.${S.mode!=='user'?' 로그인 없이 쓰는 중이라 화면을 닫으면 사라져요.':''}</div>`,{tab:'#/rewards'})},
  /* ===== ③ 오늘의 기록 + 스탬프 + 메모·사진 ===== */
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
@@ -949,7 +954,7 @@ window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/100
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
- else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
+ else if(h==='#/map')R.map();else if(h==='#/done')R.done();else if(h==='#/rewards')R.rewards();else if(h==='#/dress')R.dress();else if(h==='#/main')R.main();else if(h==='#/pick')R.pick();else if(h==='#/start')R.start();else if(h==='#/login')R.login();else if(h==='#/records')R.records();else if(h.startsWith('#/rec/'))R.rec(h.slice(6));else R.home()}
 route();
 if(S.mode==='user')loadRecs().then(()=>{if(CUR==='#/done'||CUR==='#/main')route()},e=>{if(e.status===401)forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.')});
 </script>
