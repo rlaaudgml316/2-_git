@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUN JEJU 발표 슬라이드</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#2b2a26;overflow:hidden;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#2b2a26}
+/* 16:9 무대: 1920×1080 기준으로 그리고 창 크기에 맞춰 줄여요 */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff6e2;overflow:hidden}
+.slide{position:absolute;inset:0;padding:110px 140px;display:none;flex-direction:column;justify-content:center;gap:40px;background:linear-gradient(160deg,#fff6e2,#fde3b0);overflow:hidden}
+.slide>*{position:relative;z-index:1}
+.slide.on{display:flex}
+.slide.on h1,.slide.on h2,.slide.on .tag{animation:up .6s ease both}
+.slide.on .tag{animation-duration:.4s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.tag{font-size:40px;font-weight:800;letter-spacing:.12em;color:#b5412f}
+h1{font-size:120px;line-height:1.2;font-weight:900}
+h2{font-size:104px;line-height:1.22;font-weight:900}
+p.big{font-size:60px;line-height:1.5;font-weight:700;color:#4a4033;max-width:1500px}
+.hl{color:#b5412f}
+/* 단계 공개(오른쪽 화살표 한 번에 하나씩) */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .45s ease,transform .45s ease}
+.rv.in{opacity:1;transform:none}
+.rv.in.old{opacity:.35}
+.row{display:flex;gap:36px}
+.card{background:#fffdf8;border-radius:40px;padding:44px 48px;box-shadow:0 14px 40px #7a4a0033;flex:1}
+.card b{display:block;font-size:56px;margin-bottom:12px}
+.card span{font-size:44px;line-height:1.45;color:#4a4033;font-weight:600}
+.ico{font-size:90px;display:block;margin-bottom:14px}
+.flow{display:flex;align-items:center;gap:22px}
+.step{background:#fffdf8;border-radius:40px;padding:40px 18px;text-align:center;flex:1;box-shadow:0 14px 40px #7a4a0033;opacity:.38;transform:scale(.96);transition:.4s}
+.step.in{opacity:1;transform:none}.step.cur{transform:scale(1.08);box-shadow:0 20px 50px #b5412f55;outline:6px solid #f28c28}
+.step .ico{font-size:110px}.step b{font-size:48px;display:block;white-space:nowrap}
+.arrow{font-size:70px;color:#d9c9a8;font-weight:900;transition:color .4s}.arrow.in{color:#b5412f}
+.cover{background:url(../app/images/village.jpg) center/cover;color:#fff}
+.cover::before{content:"";position:absolute;inset:0;background:#0b1e1e;opacity:.55;transition:opacity .6s;z-index:0}
+.cover.dark::before{opacity:.8}
+.cover .tag{color:#ffd58a}.cover p.big{color:#fff}
+.cover p.big .l{display:block}
+.cover p.big .l.last.in{color:#ffd58a;font-size:72px;font-weight:900}
+.und{background:linear-gradient(#b5412f,#b5412f) 0 100%/0 10px no-repeat;transition:background-size .7s ease;padding-bottom:6px}
+.und.in{background-size:100% 10px}
+.fkb{display:inline-block;font-size:34px;font-weight:800;color:#fff!important;background:#8a6a1f;border-radius:999px;padding:4px 22px;margin-left:12px;vertical-align:middle}
+.fkb.in{animation:blink .7s 3}
+@keyframes blink{50%{opacity:.25}}
+.pop{display:inline-block;opacity:0}
+.pop.in{animation:pop .6s ease both}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.bgz{position:absolute;right:0;top:0;width:50%;height:100%;overflow:hidden;z-index:0}
+.bgz i{position:absolute;inset:0;background:url(../app/images/coast.jpg) center/cover;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+.bgz::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fde3b0,#fde3b000 45%)}
+.slide.end .mute.in.old{opacity:.3}
+#t3{position:absolute;right:140px;top:70px;font-size:64px;font-weight:900;color:#b5412f;display:none}
+.showtime #t3.run{display:block}
+#bar{position:absolute;left:0;bottom:0;height:10px;background:#f28c28;transition:width .3s;z-index:5}
+#no{position:absolute;right:56px;bottom:34px;font-size:34px;font-weight:800;color:#7a4a00;opacity:.85;z-index:5}
+#hint{position:absolute;left:56px;bottom:34px;font-size:30px;font-weight:700;color:#7a4a00;opacity:.6;z-index:5}
+#time{position:absolute;right:56px;top:34px;font-size:36px;font-weight:800;background:#2b2a26;color:#fff;padding:8px 26px;border-radius:999px;display:none;z-index:6}
+.showtime #time{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1장 · 문제: 제목 → 줄 1·2·3(3번째에서 사진이 어두워지고 마지막 줄 강조) -->
+<section class="slide cover on" data-max="3" data-sec="문제 · 20초">
+  <div class="tag">1 · 문제</div>
+  <h1>제주 러닝,<br>어디서 시작하죠?</h1>
+  <p class="big">
+    <span class="l rv" data-s="1">① 흩어진 코스 정보</span>
+    <span class="l rv" data-s="2">② 내 체력에 맞는 코스 고르기</span>
+    <span class="l last rv" data-s="3">③ 장비 부담 — 여행객은 달리고 싶어도 망설입니다</span>
+  </p>
+</section>
+
+<!-- 2장 · 해결: 제목 → RUN JEJU 강조 → 카드 4장(지난 카드는 흐려짐) -->
+<section class="slide" data-max="5" data-sec="해결 · 25초">
+  <div class="tag">2 · 해결</div>
+  <h2>빈손으로 와도<br>달리는 제주, <span class="hl pop" data-s="1">RUN JEJU</span></h2>
+  <div class="row">
+    <div class="card rv" data-s="2" data-dim><span class="ico">🗺️</span><b>코스 탐색</b><span>지역·테마·거리·난이도로 한 번에</span></div>
+    <div class="card rv" data-s="3" data-dim><span class="ico">👟</span><b>장비 대여</b><span>러닝화부터 챙겨 드려요</span></div>
+    <div class="card rv" data-s="4" data-dim><span class="ico">📍</span><b>러닝 스테이션</b><span>쉬고, 마시고, 들르는 거점</span></div>
+    <div class="card rv" data-s="5" data-dim><span class="ico">🛂</span><b>완주 여권</b><span>배지를 모으는 재미</span></div>
+  </div>
+</section>
+
+<!-- 3장 · 시연: 다섯 칸이 차례로 켜지고 지난 화살표는 붉게 -->
+<section class="slide" data-max="5" data-sec="시연 · 55초">
+  <div class="tag">3 · 시연</div>
+  <div id="t3"></div>
+  <h2>직접 달려 볼게요</h2>
+  <div class="flow">
+    <div class="step" data-s="1"><span class="ico">🏝️</span><b>첫 화면</b></div><div class="arrow" data-s="2">›</div>
+    <div class="step" data-s="2"><span class="ico">🔎</span><b>필터로<br>코스 찾기</b></div><div class="arrow" data-s="3">›</div>
+    <div class="step" data-s="3"><span class="ico">📖</span><b>코스 상세</b></div><div class="arrow" data-s="4">›</div>
+    <div class="step" data-s="4"><span class="ico">📍</span><b>스테이션</b></div><div class="arrow" data-s="5">›</div>
+    <div class="step" data-s="5"><span class="ico">🏅</span><b>완주·여권</b></div>
+  </div>
+  <p class="big" style="font-size:48px">※ 이 장에서 앱 화면으로 넘어가 보여 줍니다</p>
+</section>
+
+<!-- 4장 · 배운 점: "예시" 밑줄 → 카드 3장(첫 카드의 가상 예시 배지가 깜빡) -->
+<section class="slide" data-max="4" data-sec="배운 점 · 25초">
+  <div class="tag">4 · 배운 점</div>
+  <h2>확인 안 된 정보는<br><span class="hl und" data-s="1">"예시"</span>라고 말하기</h2>
+  <div class="row">
+    <div class="card rv" data-s="2"><span class="ico">🏷️</span><b>가상 표시 <span class="fkb" data-s="2">가상 예시</span></b><span>지어낸 데이터에는 "가상 예시" 배지</span></div>
+    <div class="card rv" data-s="3"><span class="ico">✋</span><b>직접 체크</b><span>GPS가 없어서 자동 완주 대신 직접 완주 체크</span></div>
+    <div class="card rv" data-s="4"><span class="ico">🗂️</span><b>데이터 분리</b><span>나중에 진짜 정보로 쉽게 교체</span></div>
+  </div>
+</section>
+
+<!-- 5장 · 마무리: 사진이 천천히 확대 → 다음 단계 → 감사 인사만 남김 -->
+<section class="slide end" data-max="2" data-sec="마무리 · 10초">
+  <div class="bgz"><i></i></div>
+  <div class="tag">5 · 마무리</div>
+  <h2 class="mute rv in" data-s="0" style="max-width:1000px">다음은<br><span class="hl">진짜 제주 데이터</span></h2>
+  <p class="big rv mute" data-s="1" style="max-width:1000px">실제 코스·시설 정보와 지도 연결,<br>제휴 업체 확보로 이어 갑니다.</p>
+  <p class="big rv" data-s="2" style="font-size:72px;max-width:1000px">감사합니다 🏃</p>
+</section>
+
+<div id="hint">→ 한 번에 하나씩 · ← 되돌리기 · T 시간 표시 · F 전체 화면</div>
+<div id="no"></div>
+<div id="time"></div>
+<div id="bar"></div>
+</div>
+<script>
+const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),hint=document.getElementById('hint'),t3=document.getElementById('t3');
+let i=0,k=0,cd=null;
+const maxOf=n=>+sl[n].dataset.max||0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+function apply(){
+  const el=sl[i],endSlide=el.classList.contains('end');
+  el.querySelectorAll('[data-s]').forEach(e=>{
+    const s=+e.dataset.s,on=s<=k;
+    e.classList.toggle('in',on);
+    // 카드: 새 카드가 나오면 앞 카드는 흐려짐 / 마지막 장: 감사 인사가 나오면 앞 문장 흐려짐
+    e.classList.toggle('old',e.hasAttribute('data-dim')?s<k:(endSlide&&e.classList.contains('mute')&&k===2));
+    e.classList.toggle('cur',e.classList.contains('step')&&s===k);
+  });
+  el.classList.toggle('dark',el.classList.contains('cover')&&k>=3);
+  // 시연 타이머(T로 표시): 1단계에서 55초부터 줄어듦
+  clearInterval(cd);t3.classList.remove('run');
+  if(i===2&&k>=1){let t=55;t3.textContent=t;t3.classList.add('run');cd=setInterval(()=>{t=Math.max(0,t-1);t3.textContent=t;if(!t)clearInterval(cd)},1000)}
+}
+function show(n,step){
+  i=Math.max(0,Math.min(sl.length-1,n));k=Math.max(0,Math.min(maxOf(i),step||0));
+  sl.forEach((e,j)=>e.classList.toggle('on',j===i));
+  const cv=sl[i].classList.contains('cover');
+  no.textContent=(i+1)+' / '+sl.length;no.style.color=cv?'#fff':'#7a4a00';hint.style.color=cv?'#fff':'#7a4a00';
+  bar.style.width=((i+1)/sl.length*100)+'%';tm.textContent=sl[i].dataset.sec;
+  history.replaceState(null,'','#'+(i+1));
+  apply();
+}
+function next(){if(k<maxOf(i)){k++;apply()}else if(i<sl.length-1)show(i+1,0)}
+function prev(){if(k>0){k--;apply()}else if(i>0)show(i-1,maxOf(i-1))}
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+ else if(e.key==='Home')show(0,0);else if(e.key==='End')show(sl.length-1,maxOf(sl.length-1));
+ else if(e.key==='t'||e.key==='T')document.body.classList.toggle('showtime');
+ else if(e.key==='f'||e.key==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+});
+addEventListener('resize',fit);fit();
+show((parseInt(location.hash.slice(1),10)||1)-1,0);
+</script>
+</body>
+</html>
