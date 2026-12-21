@@ -566,8 +566,9 @@ const pony=(m)=>`<div class="avw ${m||''}" onclick="cheer(this)"><div class="av"
 /* 코스 풍경 그림 (시제품용 일러스트: 실제 사진이 아님) */
 const PH={'해안길':['coast','바다와 현무암 해안길'],'오름':['oreum','억새 너머로 보이는 오름'],'숲길':['forest','삼나무 숲길'],'마을길':['village','돌담길 너머로 보이는 한라산']};
 const TG={'해안길':'바다를 곁에 두고 달려요','오름':'능선 위로 제주가 펼쳐져요','숲길':'나무 그늘 아래 조용히 달려요','마을길':'돌담 사이로 제주 마을을 달려요'};
-// 코스 대표 사진은 코스별 실제 사진이 아니라 테마 예시 사진(코스 번호가 짝수면 두 번째 사진)
-const cphoto=c=>PH[c.sc]?'images/'+PH[c.sc][0]+((parseInt(String(c.id).replace(/\D/g,''),10)||1)%2?'':'-2')+'.jpg':'';
+// 코스 대표 사진은 코스별 실제 사진이 아니라 테마 예시 사진. 같은 테마 안에서 코스마다 다른 사진을 돌려 씀
+const PHP={'해안길':['coast','coast-2','jeju3-1','jeju3-6','jeju3-7'],'숲길':['forest','forest-2','jeju3-2','jeju3-8'],'오름':['oreum','oreum-2','jeju3-3','jeju3-9'],'마을길':['village','village-2']};
+const cphoto=c=>{const p=PHP[c.sc];if(!p)return '';const i=COURSES.filter(x=>x.sc===c.sc).findIndex(x=>x.id===c.id);return 'images/'+p[Math.max(i,0)%p.length]+'.jpg'};
 /* ===== 여행 콘텐츠 큐레이션 (코스의 거리·난이도·테마·오르막 정보만으로 고른 추천. 관광지·계절 볼거리는 다루지 않음) ===== */
 const SPOT_IC={sight:'🏞️',cafe:'☕',food:'🍽️'};
 const spotsOf=c=>SPOTS.filter(s=>s.ck&&s.course&&s.course.includes(c.id));
