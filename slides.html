@@ -39,6 +39,22 @@
   #pg{position:absolute;right:140px;bottom:56px;font-size:34px;opacity:.6;z-index:2}
   #hint{position:absolute;left:140px;bottom:56px;font-size:30px;opacity:.45;z-index:2}
 
+  /* ---- 3장 시연: 글(왼쪽) + 화면 사진(오른쪽) ---- */
+  .demo{display:flex;align-items:center;gap:80px;height:100%}
+  .dtext{flex:1;position:relative;height:100%}
+  .cap{position:absolute;left:0;right:0;top:50%;margin-top:-210px}
+  .cap .no{font-size:56px;font-weight:800;color:var(--orange);margin-bottom:24px}
+  .cap .big{font-size:88px;line-height:1.25;font-weight:800}
+  .cap .press{margin-top:56px;font-size:56px}
+  .cap .press b{display:inline-block;margin-left:16px;padding:8px 28px;border-radius:20px;background:var(--orange);color:#0a2e38}
+  .phone{flex:0 0 357px;height:856px;position:relative;border:8px solid var(--orange);border-radius:40px;overflow:hidden;background:#06303a}
+  .shot{position:absolute;inset:0}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  /* 누를 곳 표시: 사진이 나온 뒤 깜빡이는 주황 테두리 */
+  .ring{position:absolute;border:7px solid var(--orange);border-radius:18px;box-shadow:0 0 0 6px rgba(242,140,27,.35);opacity:0;transition:opacity .3s ease .7s}
+  .shot.vis .ring{opacity:1;animation:ringp 1.2s ease-in-out .9s infinite}
+  @keyframes ringp{0%,100%{box-shadow:0 0 0 4px rgba(242,140,27,.35)}50%{box-shadow:0 0 0 16px rgba(242,140,27,.1)}}
+
   /* ---- 하나씩 나타나기 (data-s = 순서 번호) ---- */
   [data-s]{opacity:0;transition:opacity .4s ease,transform .4s ease;transition-delay:var(--d,0s)}
   span[data-s]{display:block}
@@ -87,13 +103,27 @@
   <!-- 3 시연 -->
   <section class="slide dark">
     <div class="tag">시연</div>
-    <h2>직접 <span class="acc">써 볼게요</span></h2>
-    <ol class="steps">
-      <li data-s="1" class="fx-zoom">“내일 가족이랑 갈 코스 짜 줘”</li>
-      <li data-s="2" class="fx-zoom">모르는 조건은 되물어요</li>
-      <li data-s="3" class="fx-zoom">순서와 이유가 담긴 코스 카드</li>
-      <li data-s="3" class="fx-zoom" style="--d:.5s">“이 코스로 정하기”</li>
-    </ol>
+    <div class="demo">
+      <div class="dtext">
+        <!-- 시작 상태(번호 0): 시연 시작 안내 -->
+        <div class="cap" data-s="0" data-only><h2>직접 <span class="acc">써 볼게요</span></h2></div>
+        <!-- 3-1 -->
+        <div class="cap" data-s="1" data-only><div class="no">① 앱 열기</div><div class="big">가입 없이 바로 시작해요</div><div class="press">누를 곳 <b>로그인 없이 쓰기</b></div></div>
+        <!-- 3-2 -->
+        <div class="cap" data-s="2" data-only><div class="no">② 조건 말하기</div><div class="big">“내일 가족이랑 갈 코스 짜 줘”</div><div class="press">누를 곳 <b>보내기</b></div></div>
+        <!-- 3-3 -->
+        <div class="cap" data-s="3" data-only><div class="no">③ 되묻기</div><div class="big">모르는 조건은 앱이 되물어요</div><div class="press">누를 곳 <b>입력창에 짧게 답하기</b></div></div>
+        <!-- 3-4 -->
+        <div class="cap" data-s="4" data-only><div class="no">④ 코스 확정</div><div class="big">순서와 이유가 담긴 코스</div><div class="press">누를 곳 <b>이 코스로 정하기</b></div></div>
+      </div>
+      <!-- 사진 자리: 폴더 demo-captures/ 의 demo-1.jpg ~ demo-4.jpg (누를 곳 표시 위치는 style 의 %로 조절) -->
+      <div class="phone">
+        <div class="shot" data-s="1" data-only><img src="demo-captures/demo-1.jpg" alt="시연 1 앱 열기"><i class="ring" style="left:4%;top:25%;width:92%;height:8%"></i></div>
+        <div class="shot" data-s="2" data-only><img src="demo-captures/demo-2.jpg" alt="시연 2 조건 말하기"><i class="ring" style="left:61%;top:71%;width:32%;height:8%"></i></div>
+        <div class="shot" data-s="3" data-only><img src="demo-captures/demo-3.jpg" alt="시연 3 되묻기"><i class="ring" style="left:6%;top:70.5%;width:52%;height:8%"></i></div>
+        <div class="shot" data-s="4" data-only><img src="demo-captures/demo-4.jpg" alt="시연 4 코스 확정"><i class="ring" style="left:12%;top:49.5%;width:76%;height:8%"></i></div>
+      </div>
+    </div>
   </section>
 
   <!-- 4 -->
@@ -149,7 +179,9 @@
   }
   function paint(){
     [].forEach.call(slides[i].querySelectorAll('[data-s]'),function(e){
-      e.classList.toggle('vis',+e.getAttribute('data-s')<=step);
+      var s=+e.getAttribute('data-s');
+      // data-only: 그 번호일 때만 보임(사진·설명이 번호마다 바뀌는 시연 장)
+      e.classList.toggle('vis',e.hasAttribute('data-only')?s===step:s<=step);
     });
     pg.textContent=(i+1)+' / '+slides.length+(maxOf[i]?'  ·  '+step+'/'+maxOf[i]:'');
   }

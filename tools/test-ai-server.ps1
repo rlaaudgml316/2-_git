@@ -18,7 +18,7 @@ Write-Host "요청 보관 폴더: $Queue"
 $handler = {
   param($ctx, $Root, $Queue, $WaitSeconds)
   $req = $ctx.Request; $res = $ctx.Response
-  $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.txt'='text/plain; charset=utf-8'; '.png'='image/png'; '.ico'='image/x-icon'; '.svg'='image/svg+xml' }
+  $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.txt'='text/plain; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.webp'='image/webp'; '.gif'='image/gif'; '.ico'='image/x-icon'; '.svg'='image/svg+xml' }
   function Send($code, [byte[]]$bytes, $type) {
     $res.StatusCode = $code; $res.ContentType = $type
     $res.Headers.Add('Cache-Control', 'no-store')
