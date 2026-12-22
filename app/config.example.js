@@ -30,7 +30,7 @@ window.RUNJEJU_AI = {
   // 답 검사 기준 (넘으면 그 문장은 버리고 기본 문구를 씁니다)
   maxChars: { cheer: 30, summary: 60, memo: 60 },
 
-  // 화면에 "기본 문구 / 조랑이 AI" 출처 표시를 보여 줄지
+  // 화면에 "기본 문구 / AI" 출처 표시를 보여 줄지
   showSourceLabel: true
 };
 
