@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="도르멍놀멍 로고">
+<defs><clipPath id="r"><rect width="200" height="200" rx="46"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="200" height="200" fill="#1f5f57"/>
+<circle cx="100" cy="88" r="60" fill="#f2b476"/>
+<path d="M0 140C30 134 48 112 72 116C90 119 104 134 130 126C156 118 172 124 200 132V200H0Z" fill="#2f7a70"/>
+<path d="M0 158C40 142 76 142 110 150S170 160 200 146V200H0Z" fill="#fbf7ee"/>
+<path d="M0 176Q16.700 166 33.300 176T66.700 176T100 176T133.300 176T166.700 176T200 176V200H0Z" fill="#3b8fa0"/>
+<g fill="none" stroke="#17423c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M107 66L97 96"/><path d="M97 96L118 108L111 132"/><path d="M97 96L84 118L60 116"/>
+<path d="M106 69L122 84L137 76" stroke-width="9"/><path d="M106 69L86 71L77 87" stroke-width="9"/></g>
+<circle cx="116" cy="48" r="11.500" fill="#17423c"/>
+</g></svg>
