@@ -68,9 +68,6 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 .lg b{font-size:150px;line-height:1.15;font-weight:900;color:#1f5f57;letter-spacing:-.02em}
 .lg span{font-size:56px;font-weight:700;color:#43534e}.lg em{font-style:normal;color:#b5562f;font-weight:900}
 .on.st0 .lg img{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}.on.st0 .lg b{animation:up .6s ease .45s both}.on.st0 .lg span{animation:up .6s ease 2s both}
-#mu{position:absolute;right:220px;bottom:26px;z-index:6;font-family:inherit;font-size:30px;font-weight:800;line-height:1;color:#1f5f57;background:#fdfefc;border:0;border-radius:999px;padding:16px 26px;cursor:pointer;opacity:.6}
-#mu.play{opacity:.85}
-#hint{position:absolute;left:56px;bottom:34px;font-size:30px;font-weight:700;color:#1f5f57;opacity:.6;z-index:5}
 #time{position:absolute;right:56px;top:34px;font-size:36px;font-weight:800;background:#22332f;color:#fff;padding:8px 26px;border-radius:999px;display:none;z-index:6}
 .showtime #time{display:block}
 /* 시연 장면 슬라이드: 왼쪽 휴대폰 캡처 + 오른쪽 설명 + 누를 곳 표시 */
@@ -246,23 +243,19 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 </section>
 
 <div id="t3"></div>
-<div id="hint">화면을 누르면 다음 · 왼쪽을 누르면 이전 · 키보드 ← →</div>
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
-<button id="mu" type="button" aria-label="배경음악 켜고 끄기">♪ 음악</button>
 <div id="no"></div>
 <div id="time"></div>
 <div id="bar"></div>
 </div>
 <script>
-const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),hint=document.getElementById('hint'),t3=document.getElementById('t3');
+const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),t3=document.getElementById('t3');
 let i=0,k=0,cd=null,dl=55;
-// 배경음악(사용자가 고른 곡: The_Mountain "Startup"): 브라우저가 소리를 막기 때문에 처음 키나 화면을 누를 때 시작. M이나 ♪ 단추로 켜고 끔. 크기는 volume(0~1)
-const bgm=document.getElementById('bgm'),mu=document.getElementById('mu');let muOn=true;bgm.volume=.3;
+// 배경음악(사용자가 고른 곡: The_Mountain "Startup"): 브라우저가 소리를 막기 때문에 처음 키나 화면을 누를 때 시작. 스페이스바로 켜고 끔(화면에 단추 없음). 크기는 volume(0~1)
+const bgm=document.getElementById('bgm');let muOn=true;bgm.volume=.3;
 const muSync=()=>{if(muOn)bgm.play().catch(()=>{});else bgm.pause()},muTog=()=>{muOn=bgm.paused;muSync()};
-['play','pause'].forEach(e=>bgm.addEventListener(e,()=>{mu.classList.toggle('play',!bgm.paused);mu.textContent=bgm.paused?'♪ 음악 꺼짐':'♪ 음악 켜짐'}));
-mu.addEventListener('click',e=>{e.stopPropagation();mu.blur();muTog()});
 addEventListener('click',()=>{if(muOn&&bgm.paused)muSync()});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(e.code==='KeyM')muTog();else if(muOn&&bgm.paused)muSync()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(e.code==='Space'){e.preventDefault();muTog()}else if(muOn&&bgm.paused)muSync()});
 // 시연 영상: 지금 나오는 장면의 단계를 켬
 const mv=document.getElementById('mv'),vs=[...document.querySelectorAll('[data-t]')];
 function mvStep(){const n=vs.filter(e=>+e.dataset.t<=mv.currentTime+.05).length;vs.forEach((e,j)=>{e.classList.toggle('in',j<n);e.classList.toggle('cur',j===n-1)})}
@@ -292,7 +285,7 @@ function show(n,step){
   i=Math.max(0,Math.min(sl.length-1,n));k=Math.max(0,Math.min(maxOf(i),step||0));
   sl.forEach((e,j)=>e.classList.toggle('on',j===i));
   const cv=sl[i].classList.contains('cover');
-  no.textContent=(i+1)+' / '+sl.length;no.style.color=cv?'#fff':'#1f5f57';hint.style.color=cv?'#fff':'#1f5f57';
+  no.textContent=(i+1)+' / '+sl.length;no.style.color=cv?'#fff':'#1f5f57';
   bar.style.width=((i+1)/sl.length*100)+'%';tm.textContent=sl[i].dataset.sec;
   history.replaceState(null,'','#'+(i+1));
   apply();
@@ -301,7 +294,7 @@ function show(n,step){
 function next(){if(k<maxOf(i)){k++;apply()}else if(i<sl.length-1)show(i+1,0)}
 function prev(){if(k>0){k--;apply()}else if(i>0)show(i-1,maxOf(i-1))}
 addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
  else if(e.key==='Home')show(0,0);else if(e.key==='End')show(sl.length-1,maxOf(sl.length-1));
  else if(e.key==='t'||e.key==='T')document.body.classList.toggle('showtime');

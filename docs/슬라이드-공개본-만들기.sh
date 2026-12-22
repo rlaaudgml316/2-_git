@@ -8,6 +8,5 @@ cp docs/시연캡처/배경음악.mp3 app/slides/bgm.mp3
 perl -CSD -Mutf8 -0777 -pe '
 s{시연캡처/시연영상\.mp4}{demo.mp4}g; s{시연캡처/배경음악\.mp3}{bgm.mp3}g; s{시연캡처/0(\d)-[^"<>\s]*?\.jpg}{demo-$1.jpg}g; s{\.\./app/images/}{../images/}g;
 s{(<meta name="viewport"[^>]*>)}{$1\n<meta name="robots" content="noindex">\n<base href="/slides/">};
-s{(<div id="hint">)[^<]*}{$1화면을 누르면 다음 · 왼쪽을 누르면 이전 · 키보드 ← →};
 s{(addEventListener\(.resize.,fit\))}{addEventListener("click",e=>{if(e.clientX<innerWidth/3)prev();else next()});\n$1};
 ' docs/run-jeju-slides.html > app/slides/index.html
