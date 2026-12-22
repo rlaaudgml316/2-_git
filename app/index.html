@@ -275,8 +275,83 @@ main>*{flex-shrink:0}
 .pcover{border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,#357f80,#1f5557);color:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh);position:relative;overflow:hidden}.pcover small{letter-spacing:.14em;font-weight:800;opacity:.85;font-size:11px}.pcover b{font-size:26px}.pcover span{font-size:13px;opacity:.9}.pcover::after{content:"🛂";position:absolute;right:16px;bottom:6px;font-size:64px;opacity:.25}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bi{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer}.bi small{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--sub)}.bi.on small{color:#22332f}.bi .bdg,.card .bdg,.gb .bdg{position:static;width:64px;flex:none}.bi .bdg{width:78px}.bdg svg{width:100%;display:block}
 .tix{display:flex;gap:14px;align-items:center;border:2px dashed #d9b48c;background:#fcf8f1}.tix.off{opacity:.55;border-color:#cdd5cf;background:#eff2ee}.tix.on .tixi{background:#f2e1cc}.tixi{width:52px;height:52px;border-radius:16px;background:#dfe5e0;display:grid;place-items:center;font-size:26px;flex:none}.tix>div{min-width:0}
+/* ===== 디자인 시스템 (2026-12-22): 아이보리·딥그린·세이지 유지, 선 아이콘 한 벌, 모서리 3단계(8·12·16), 그림자 대신 얇은 선, 글자 5단계 ===== */
+:root{--foam:#f8f6ef;--card:#fffefa;--line:#dfe4db;--sage:#e4ebe2;--sh:0 0 0 1px #dfe4db;--r1:8px;--r2:12px;--r3:16px;--t1:22px;--t2:17px;--t3:15px;--t4:13px;--t5:12px}
+#frame,#app{background:var(--foam)}#frame{height:100vh;height:100dvh}
+@media (min-width:480px) and (min-height:700px){#frame{height:min(860px,96vh);border-width:6px;border-radius:32px;box-shadow:0 12px 36px #22332f26}}
+#app{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--t3);line-height:1.5}
+.ic{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icm{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.avw>.bdg,.hero>.bdg{display:none}
+.top{padding:12px 16px 8px;border-bottom:1px solid var(--line);background:var(--foam)}.top h1{font-size:var(--t1);line-height:1.25}.top small{font-size:var(--t4);font-weight:400}
+.back{width:44px;height:44px;border-radius:var(--r2);margin-left:-6px;background:none;box-shadow:none;font-size:22px}
+main{padding:16px 16px 28px;gap:12px}
+#frame:has(#chat:not([hidden])) main{padding-bottom:84px}
+.tabs{margin:0;border-radius:0;border-top:1px solid var(--line);box-shadow:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{font-size:var(--t5);min-height:48px;padding:4px 0;color:var(--sub);border-radius:var(--r1)}.tabs a span{width:auto;height:26px;line-height:26px;font-size:19px;margin:0;border-radius:0}.tabs a.on{color:var(--sea-d);font-weight:700}.tabs a.on span{background:none}
+.btn{border-radius:var(--r2);box-shadow:none;padding:13px 14px;min-height:48px;font-size:16px;font-weight:700;background:var(--sea-d);text-decoration:none}.btn.a{background:#dfe9df;color:#1b4f48;box-shadow:none}.btn.o{background:var(--card);color:var(--sea-d);box-shadow:inset 0 0 0 1px #b9c9bf}.btn.g{background:none;color:var(--sub)}.btn.sm{font-size:14px;min-height:44px;padding:11px 14px;margin-top:4px}
+.big3 .btn{border-radius:var(--r3);font-size:19px}.lbtn .btn{font-size:16px;padding:15px 6px}
+.card,.wx,.kit,.gear,.stamp,.acct,.thinking,.guide,.kopt{border-radius:var(--r2)}.card{padding:14px}.card b{font-size:16px;line-height:1.35}.card .meta,.meta{font-size:var(--t4);line-height:1.5;color:var(--sub)}
+.card.sel,.kopt.on,.kit.on,.gear.on{background:#eef4ec;box-shadow:0 0 0 2px var(--sea)}
+.stamp{border-width:1px}.stamp.on{background:#eef4ec;box-shadow:0 0 0 1px var(--sea)}
+.kitcta{border:1px solid #b9c9bf;background:var(--sage)}
+.chip{border-radius:var(--r1);min-height:44px;padding:9px 14px;font-size:14px}.chip.on{background:var(--sea-d);box-shadow:none}
+.seg{border-radius:var(--r2);background:var(--sage)}.seg button{border-radius:var(--r1);min-height:42px}
+.bub{border-radius:4px 12px 12px 12px;font-size:var(--t3);font-weight:500}.av{border-width:1px}
+.lab,.kitgrp{font-size:var(--t4);font-weight:600;margin-top:6px}.hint{font-size:var(--t4)}.ask{font-size:var(--t1);line-height:1.3}
+.link{font-size:14px;min-height:44px;padding:4px 2px;color:var(--sea-d)}.acct{font-size:var(--t4)}.acct .link{font-size:var(--t4)}
+.inp,textarea{border-width:1px;border-radius:var(--r2)}.sheet{border-radius:16px 16px 0 0;box-shadow:none;max-height:92%;overflow-y:auto}.sht{font-size:var(--t2)}
+.note,.vinfo{font-size:var(--t5);line-height:1.55;border-radius:var(--r1);background:#f0ede1;padding:10px 12px}.vinfo{font-size:14px}.vinfo small{font-size:var(--t4)}
+.gh{font-size:var(--t2);letter-spacing:-.2px;color:var(--deep);margin:16px 0 -2px}.gh::after{display:none}
+.gb{border:0;border-radius:var(--r2);padding:14px}.gb>.card{background:none;box-shadow:none;padding:4px 0}.gb>.card+.card{border-top:1px solid var(--line);border-radius:0;padding-top:12px}
+.gb>div+div{border-top:0;padding-top:0}.gb a{text-underline-offset:3px}
+.gb dd{font-size:var(--t3);font-weight:600}.gb dt{font-size:var(--t4);font-weight:400}
+.gb dl.inf{display:flex;flex-direction:column;gap:0}.inf>div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.inf>div:last-child{border:0}.inf dd{margin:0}
+.fk,.na{border-radius:4px;font-size:11.5px;font-weight:600;padding:1px 6px;background:#ece7d6;color:#5f5434}.plan .fk{color:#5f5434!important}
+.ctags{gap:5px;margin:4px 0}.ctags span{border-radius:4px;font-size:var(--t5);font-weight:500;padding:2px 7px;background:var(--sage);color:#2a5a52}.ctags .tv{background:var(--sea-d);color:#fff}.ctags .ts{background:none;box-shadow:inset 0 0 0 1px #9aa89f;color:var(--sub)}
+.gs{border-radius:var(--r1);background:var(--sage)}.gs b{font-size:16px}.gs small{font-size:var(--t5)}.gst.g4{grid-template-columns:repeat(4,1fr);gap:6px}
+.scene,.mapbox,.mapwrap,.map3d,.track,.dressbox{border-radius:var(--r2)}.mapwrap{border-radius:var(--r2)}.gmap,.photo{border-radius:var(--r1)}
+.scap{border-radius:4px;font-size:var(--t5);font-weight:600;padding:3px 8px;background:#fffefae6}.snote{font-size:11.5px;border-radius:4px;background:#0009}
+.rwi,.tixi{border-radius:var(--r1);background:var(--sage)!important;color:var(--sea-d);font-size:24px}.tix{border:1px solid #d9c4a4;border-radius:var(--r2);background:#fdfaf2;align-items:flex-start}.tix.off{opacity:1;border-color:var(--line);background:var(--card)}.tix.off .tixi{color:#98a39c}
+.tdl{display:grid;grid-template-columns:62px 1fr;gap:2px 8px;margin:8px 0 0;font-size:var(--t4)}.tdl dt{color:var(--sub)}.tdl dd{margin:0}
+.kopt .e,.gear .gi,.kit .gi{color:var(--sea)}.bigno{color:var(--sea)}.rk{border-radius:4px;background:var(--sea-d)}.cq .rk{font-size:12px;width:20px;height:20px;line-height:20px;margin-right:6px}
+.rec,.kit .kchk{border-radius:4px}.kopt.on::after,.gear.on::after,.kit .ck{border-radius:4px}.pin{box-shadow:0 0 0 1px #b9c9bf;color:var(--sea-d)}.pin.on{background:var(--sea-d);color:#fff}
+.chatbox{border-radius:var(--r3)}.chatfab{box-shadow:0 2px 8px #22332f33}
+/* 메인 */
+.lh{height:300px;border-radius:var(--r3);box-shadow:none}.lhx{left:20px;right:20px;bottom:20px}.lhx h2{font-size:30px}.lhe{font-size:var(--t5);font-weight:600;letter-spacing:.04em}
+.lt{font-size:18px;margin:16px 0 0;line-height:1.3}
+.lks{background:var(--card);box-shadow:var(--sh);border-radius:var(--r2);padding:0 14px}.lk{display:grid;grid-template-columns:26px 1fr 10px;gap:12px;align-items:center;min-height:60px;cursor:pointer}.lk+.lk{border-top:1px solid var(--line)}.lk .ic{width:24px;height:24px;color:var(--sea)}.lk b{display:block;font-size:var(--t3);font-weight:600}.lk span{display:block;font-size:var(--t4);color:var(--sub)}.arr{width:8px;height:8px;border-right:2px solid #8b9a91;border-top:2px solid #8b9a91;transform:rotate(45deg)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tt{height:150px;border-radius:var(--r2);box-shadow:none}.tt::after{background:linear-gradient(180deg,#0000 25%,var(--tc,#0e2b28) 100%)}.t-sea{--tc:#12495ce6}.t-wood{--tc:#1c4a2fe6}.t-hill{--tc:#6a4617e6}.t-town{--tc:#4a3428e6}
+.ttx{left:12px;right:12px;top:auto;bottom:10px;transform:none}.ttx b{font-size:18px;margin:0}.ttx span{font-size:var(--t5);line-height:1.35;display:block}.tt em{left:10px;right:auto;top:10px;border-radius:4px;font-size:var(--t5);font-weight:600;padding:2px 7px}
+.scs{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}.scs::-webkit-scrollbar{display:none}.sc{flex:0 0 200px;scroll-snap-align:start;cursor:pointer}.sc img{width:100%;height:128px;object-fit:cover;border-radius:var(--r2);display:block;margin-bottom:8px}.sc b{display:block;font-size:var(--t3);font-weight:600}.sc span{font-size:var(--t4);color:var(--sub)}
+/* 코스 탐색 */
+.fbar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fb{min-height:44px;border:0;box-shadow:var(--sh);background:var(--card);border-radius:var(--r1);font:inherit;font-size:14px;color:var(--deep);padding:0 2px;cursor:pointer}.fb::after{content:"";display:inline-block;width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:0 0 3px 6px}.fb.op::after{transform:rotate(225deg);margin-bottom:-1px}.fb.on{color:var(--sea-d);font-weight:700;box-shadow:0 0 0 1px var(--sea)}.fb.op{background:var(--sage)}
+.fpan{background:var(--sage);border-radius:var(--r2);padding:10px}.fsel{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.fc{border:0;background:var(--sea-d);color:#fff;border-radius:var(--r1);font:inherit;font-size:14px;min-height:36px;padding:0 12px;cursor:pointer}.fc i{font-style:normal;margin-left:8px;font-size:12px}.fsel .link{margin-left:auto}
+.fcnt{display:flex;justify-content:space-between;align-items:center}.fcnt b{font-size:var(--t2)}
+.card.cc{align-items:flex-start;gap:12px}.card.cc>div{flex:1}.card.cc img{width:84px;height:84px;border-radius:var(--r1)}.card.cc img.stimg{width:64px;height:64px}
+.cs{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px;margin:6px 0 4px}.cs dt{font-size:11.5px;color:var(--sub)}.cs dd{margin:0;font-size:14px;font-weight:600;white-space:nowrap}.cs small{font-size:var(--t5);font-weight:400;color:#665a3c}
+.fac{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:var(--t5);color:var(--sub);align-items:center}.fac i{font-style:normal;white-space:nowrap}.fac i .ic{margin-right:2px}.fac i.y{color:var(--sea-d);font-weight:600}.fac i.n{text-decoration:line-through}.fac em{font-style:normal;color:#665a3c}.cq{font-size:var(--t4);line-height:1.45;margin-top:6px}
+.empty{text-align:center;padding:22px 16px;background:var(--sage);border-radius:var(--r2)}.empty b,.empty span{display:block}.empty span{font-size:var(--t4);color:var(--sub);margin-top:4px}
+/* 상세 */
+.lead{margin:0;font-size:16px;line-height:1.6}
+.kst{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);box-shadow:var(--sh);border-radius:var(--r2);padding:14px 0;text-align:center}.kst>div+div{border-left:1px solid var(--line)}.kst b{display:block;font-size:24px;line-height:32px}.kst small{font-size:14px;margin-left:2px}.kst b.no{font-size:15px;font-weight:500;color:#665a3c}.kst span{font-size:var(--t4);color:var(--sub)}
+.rtno{background:var(--sage);border-radius:var(--r1);padding:22px 18px;text-align:center}.rtno .ic{width:30px;height:30px;color:var(--sea)}.rtno b{display:block;margin:6px 0 4px}.rtno span{display:block;font-size:var(--t4);color:var(--sub)}
+.rtmap{width:100%;display:block;background:#eef2e8;border-radius:var(--r1)}.elv{width:100%;display:block}
+.stp{margin:0;padding-left:20px;font-size:14px;line-height:1.7}.cau{font-size:14px}
+.card.cc>.bdg{flex:none;width:72px}.hero .pw,.hero .heroimg{width:128px;height:128px}
+.prow b,.prow .meta{display:block}.prow{display:flex;gap:12px;align-items:center;cursor:pointer}.prow>div:last-child{min-width:0}
+.amen{grid-template-columns:1fr;gap:0}.amen span{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;border-radius:0;padding:9px 0;background:none!important;border-bottom:1px solid var(--line);color:var(--deep)!important}.amen span:last-child{border:0}.amen .ic{width:20px;height:20px;color:var(--sea)}.amen b{font-size:var(--t3);font-weight:500}.amen small{font-size:var(--t4);font-weight:600;padding:2px 8px;border-radius:4px;background:#ece7d6;color:#5f5434}.amen .y small{background:var(--sea-d);color:#fff}.amen .n small{background:#e6e9e4;color:#5a6863}
+/* 여권·GPS */
+.pcover{border-radius:var(--r3);background:var(--sea-d);box-shadow:none}.pcover::after{display:none}.pcover small{font-weight:600;letter-spacing:.06em;font-size:var(--t5)}
+.bi small{font-size:var(--t5);font-weight:500}.bgrid{gap:14px 8px}
+.blg{display:flex;gap:14px;font-size:var(--t4);color:var(--sub)}.blg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #2a6f80}.blg .b2{background:#2a6f80}.blg .b1{border-style:dashed}.blg .b0{border-color:#cdd4cd;background:#eceee8}
+.gps{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:var(--card);box-shadow:var(--sh);border-radius:var(--r2);padding:12px 14px}.gps b,.gps span{display:block}.gps span{font-size:var(--t4);color:var(--sub);line-height:1.45}.gps .btn{margin:0;width:auto;white-space:nowrap}.gbar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sage);overflow:hidden}.gbar i{display:block;height:100%;background:var(--sea)}
+[role=button]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+@media (max-width:350px){.cs{grid-template-columns:repeat(2,1fr)}.fb{font-size:13px}.lhx h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
+
 <body>
 <div id="frame">
 <div id="app"></div>
@@ -293,6 +368,8 @@ main>*{flex-shrink:0}
 <script src="supabase-config.js"></script>
 <script src="stations-data.js"></script>
 <script src="coupons-data.js"></script>
+<script src="routes-data.js"></script>
+<script src="icons.js"></script>
 <script>/* config.js(AI 연결값)는 내 컴퓨터에서만 읽음: 공개 주소에는 없는 파일이라 불러오면 404가 남 */(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h===""||location.protocol==="file:"){var s=document.createElement("script");s.src="config.js";s.async=false;document.head.appendChild(s)}})()</script>
 <script src="ai.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pony">
@@ -406,6 +483,9 @@ c12:{a:'마을 입구 정자',b:'마을 입구 정자(순환)',t:'마을회관 �
 c13:{a:'마을 안내판 앞',b:'마을 안내판 앞(순환)',t:'마을 쉼터 화장실',p:'마을 입구 공터',best:[]},
 c14:{a:'언덕 입구 주차장',b:'언덕 입구(순환)',t:'입구 화장실 1곳',p:'입구 주차장',best:['노을']}
 };
+// 코스 형태: 이름에 적힌 왕복·순환·편도와 위 샘플 출발·도착에서 이끌어 낸 값(현장 확인 전)
+const SHP={c1:'편도',c2:'왕복',c3:'순환',c4:'순환',c5:'편도',c6:'왕복',c7:'편도',c8:'편도',c9:'편도',c10:'순환',c11:'편도',c12:'순환',c13:'순환',c14:'순환'};
+COURSES.forEach(c=>{c.shape=SHP[c.id]||'편도'});
 COURSES.forEach(c=>{const v=VX[c.id];if(v){c.from=v.a;c.to=v.b;c.toilet=v.t;c.park=v.p;c.best=v.best;c.vx=1}});
 /* 확인된 관광지·카페·식당 (지금은 비어 있음 — 확인한 것만 추가)
    형식: {id:'s1',type:'sight'|'cafe'|'food',name:'확인한 이름',course:['c1'],note:'확인한 설명',hours:'확인한 영업시간(없으면 생략)',url:'https://공식 안내(없으면 생략)',ck:'YYYY-MM-DD 확인일(필수)'}
@@ -605,7 +685,7 @@ const PLACES=[
  ['locker','돌담 게스트하우스 보관',12,78,44,'09:00~20:00','숙박하지 않아도 짐을 맡길 수 있어요 (샘플).'],
  ['locker','공항 앞 짐 보관',18,90,56,'05:00~23:00','공항에서 가까워 도착 직후에 편해요.']
 ];
-const S={mode:'',km:5,sc:'해안길',area:'전체',lvf:'보통',cf:{area:'전체',sc:'전체',km:'전체',lv:'전체'},sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],who:'성인 여성',shoe:'240',cl:'M',items:['shoes','cloth'],kit:{have:[],days:1,time:'낮',off:[],add:[]}};
+const S={mode:'',km:5,sc:'해안길',area:'전체',lvf:'보통',cf:{area:'전체',sc:'전체',km:'전체',lv:'전체',shape:'전체'},tr:'상관없어요',sel:'c1',rain:false,gear:null,from:'detail',weather:'맑음',view:'list',runStart:0,log:[],who:'성인 여성',shoe:'240',cl:'M',items:['shoes','cloth'],kit:{have:[],days:1,time:'낮',off:[],add:[]}};
 // 기록은 브라우저에 저장하지 않는다. 로그인한 사람은 Supabase DB(records 표)에, 로그인 없이 쓰면 화면이 열려 있는 동안만 메모리에 둔다.
 // (예전 버전이 localStorage에 남긴 기록은 지우지도 읽지도 않고 그대로 둔다. 브라우저에는 로그인 상태표만 저장한다.)
 const AUTHK='runjeju_auth',SBOK=!!(window.RUNJEJU_SB&&window.RUNJEJU_SB.url&&window.RUNJEJU_SB.key);let AUTH=null;
@@ -645,47 +725,98 @@ const MOODS={
 /* ===== 제주 러닝 여권: 완주 체크·배지·누적 기록·공유 이미지 (GPS 없음, 사용자가 직접 체크한 기록) ===== */
 // 완주 = 사용자가 "끝까지 달렸어요"를 누른 기록 중 예상 시간의 30% 이상 달린 것(보상 기준과 같음). 예시(demo) 기록은 제외
 const isDone=r=>r&&r.full&&!r.demo&&rwTier(r)>=1;
-const doneMap=()=>{const m={};S.log.filter(isDone).forEach(r=>{const o=m[r.id]||(m[r.id]={n:0,last:0,best:0});o.n++;o.last=Math.max(o.last,r.date||0);o.best=o.best?Math.min(o.best,r.sec):r.sec});return m};
-const passStats=()=>{const m=doneMap(),ids=Object.keys(m).filter(id=>C(id));return{m,courses:ids.length,km:ids.reduce((a,id)=>a+C(id).km*m[id].n,0),runs:S.log.filter(r=>!r.demo).length}};
+/* 인증 완주 = 위 조건 + GPS로 잰 이동 거리가 코스 거리의 80% 이상. 인증이 없으면 '직접 체크'로만 보여 주고 완주로 세지 않음.
+   인증 표시는 이 기기(localStorage runjeju_vf: 기록 id → 잰 거리 km)에만 저장. 위치 좌표는 저장하지도 보내지도 않음 */
+let VF={};try{VF=JSON.parse(localStorage.getItem('runjeju_vf')||'{}')||{}}catch(e){}
+const vkm=r=>+(r.gps||(r.rid&&VF[r.rid])||0),isV=r=>isDone(r)&&!!C(r.id)&&vkm(r)>=C(r.id).km*GPS_RATE;
+const vfSave=r=>{if(!r.rid||!r.gps)return;VF[r.rid]=r.gps;try{localStorage.setItem('runjeju_vf',JSON.stringify(VF))}catch(e){}};
+const doneMap=()=>{const m={};S.log.filter(isDone).forEach(r=>{const o=m[r.id]||(m[r.id]={n:0,last:0,best:0,v:0});o.n++;if(isV(r))o.v++;o.last=Math.max(o.last,r.date||0);o.best=o.best?Math.min(o.best,r.sec):r.sec});return m};
+
+const passStats=()=>{const m=doneMap(),ids=Object.keys(m).filter(id=>COURSES.some(c=>c.id===id)),v=ids.filter(id=>m[id].v).length;return{m,courses:v,self:ids.length-v,km:ids.reduce((a,id)=>a+C(id).km*m[id].n,0),runs:S.log.filter(r=>!r.demo).length}};
+const GPS_RATE=.8;
+
 const BCOL={'해안길':['#5fa9b8','#2a6f80'],'숲길':['#6fa67c','#2f6248'],'오름':['#d3a868','#94642f'],'마을길':['#b08d74','#6f4c38']};
-const BICO={'해안길':'🌊','숲길':'🌲','오름':'⛰️','마을길':'🏘️'};
+// 배지 그림: 제주 자연 네 가지(바다·숲·오름·돌담마을)를 같은 틀에 흰 그림으로. 화면(SVG)과 공유 이미지(canvas)가 같은 그림을 씀
+const MOTIF={'해안길':'M30 46Q50 18 70 46ZM14 53Q26 45 38 53T62 53T86 53V58Q74 50 62 58T38 58T14 58ZM18 64Q29 57 40 64T62 64T82 64V68.500Q71 61.500 60 68.500T38 68.500T18 68.500Z','숲길':'M50 20L64 44H57L69 64H53V70H47V64H31L43 44H36ZM26 40L36 62H16ZM74 40L84 62H64Z','오름':'M13 66C27 58 32 34 42 34C47 34 47 40 51 40S56 32 61 32C71 32 74 58 87 66Z','마을길':'M24 45Q50 17 76 45L71 47V52H29V47ZM19 55h15v6h-15zM37 55h11v6h-11zM51 55h16v6h-16zM70 55h11v6h-11zM23 64h11v6h-11zM37 64h17v6h-17zM57 64h20v6h-20z'};
+// 배지 상태: 0 아직 / 1 직접 체크(인증 전) / 2 인증 완주
+const bst=c=>{const d=doneMap()[c.id];return d?(d.v?2:1):0};
+
 let BDG=0;
-const badgeSvg=(c,on)=>{const i=++BDG,k=BCOL[c.sc]||['#bbb','#888'];return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(c.name)} 배지 ${on?'획득':'미획득'}"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${on?k[0]:'#dde3de'}"/><stop offset="1" stop-color="${on?k[1]:'#aab5af'}"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="url(#bg${i})"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/><text x="50" y="56" font-size="30" text-anchor="middle" ${on?'':'opacity=".45"'}>${on?(BICO[c.sc]||'🏅'):'🔒'}</text><text x="50" y="78" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">${c.km}km</text></svg>`};
-const passRow=c=>{const d=doneMap()[c.id];return d?`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c,1)}</div><div><b>${esc(c.name)}</b><span class="meta">${c.km}km · 완주 ${d.n}번 · 마지막 ${new Date(d.last).toLocaleDateString('ko-KR')}</span><span class="meta">최단 ${durTxt(d.best)}</span></div></div>`:''};
-const doneTag=c=>doneMap()[c.id]?'<span style="background:#dcebe4;color:#0b6a5f">✓ 완주</span>':'';
+const badgeSvg=c=>{const st=bst(c),i=++BDG,k=BCOL[c.sc]||['#8aa','#577'],m=MOTIF[c.sc]||MOTIF['오름'],ink=st===2?'#fff':st===1?k[1]:'#a3ada6';return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(c.name)} 배지 ${['아직 없음','직접 체크, 인증 전','인증 완주'][st]}"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k[0]}"/><stop offset="1" stop-color="${k[1]}"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="${st===2?`url(#bg${i})`:st===1?'#fbfaf5':'#eceee8'}" stroke="${st===2?k[1]:st===1?k[1]:'#cdd4cd'}" stroke-width="2.5" ${st===1?'stroke-dasharray="5 4"':''}/><circle cx="50" cy="50" r="40" fill="none" stroke="${ink}" stroke-width="1" opacity=".6"/><path d="${m}" fill="${ink}" opacity="${st?1:.7}"/><text x="50" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="${ink==='#a3ada6'?'#6d7871':ink}">${c.km}km</text></svg>`};
+
+const passRow=c=>{const d=doneMap()[c.id];return d?`<div class="card"><div class="prow" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c)}</div><div><b>${esc(c.name)}</b><div class="ctags">${doneTag(c)}</div><span class="meta">${c.km}km · ${d.n}번 · 마지막 ${new Date(d.last).toLocaleDateString('ko-KR')}</span><span class="meta">최단 ${durTxt(d.best)}</span></div></div>${d.v?`<button class="btn o sm" onclick="certSheet('${c.id}')">완주 인증서 만들기</button>`:'<span class="meta">GPS로 거리를 재며 다시 달리면 인증 완주와 인증서를 받아요.</span>'}</div>`:''};
+
+const doneTag=c=>{const s=bst(c);return s===2?'<span class="tv">✓ 인증 완주</span>':s===1?'<span class="ts">직접 체크</span>':''};
+
 /* ===== 관광지 할인권: 코스를 완주하면 받음(완주 기록에서 계산, 서버 변경 없음) ===== */
 const TOURS=(window.TOUR_COUPONS||[]).filter(t=>t&&t.id&&t.course&&COURSES.some(c=>c.id===t.course)&&(t.fake||t.ck));
 const tourOf=c=>TOURS.find(t=>t.course===c.id);
-const tourCard=(t,on)=>{const c=C(t.course),d=doneMap()[t.course];return `<div class="card tix ${on?'on':'off'}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><span class="tixi">${on?'🎟️':'🔒'}</span><div><b>${esc(t.place)}${t.fake?' <span class="fk">샘플</span>':''}</b><span class="meta">${on?esc(t.perk):'완주하면 받아요 · '+esc(c.name)}</span>${on?`<span class="meta">${esc(c.name)} 완주 · ${new Date(d.last).toLocaleDateString('ko-KR')}${t.until?' · '+esc(t.until)+'까지':''}</span><span class="meta">${t.fake?'출시 전 샘플이라 아직 쓸 수 없어요.':'가기 전에 사용 조건을 확인하세요.'}</span>`:''}</div></div>`};
+const tourCard=(t,on)=>{const c=C(t.course),d=doneMap()[t.course],v=d&&d.v;return `<div class="card tix ${on?'on':'off'}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><span class="tixi">${on?'🎟️':'🔒'}</span><div><b>${esc(t.place)}${t.fake?' <span class="fk">샘플</span>':''}</b><span class="meta">${esc(t.perk)}</span><span class="meta">${on?`${esc(c.name)} · ${v?'인증 완주':'직접 체크 (인증 전)'}`:'받는 조건 · '+esc(c.name)+' 완주'}</span><dl class="tdl"><dt>사용 조건</dt><dd>${t.terms?esc(t.terms):t.fake?'제휴 확정 전 · 쓸 수 없어요':'이용 전 업체에 확인'}${on&&!v?' · 인증 완주 필요':''}</dd><dt>유효기간</dt><dd>${t.until?esc(t.until)+'까지':'정해지지 않음'}</dd></dl></div></div>`};
+
 /* ===== SNS 공유 이미지 (브라우저에서 그림, 서버로 보내지 않음) ===== */
 function wrapTxt(g,t,x,y,mw,lh){let l='';for(const ch of t){const n=l+ch;if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=ch}else l=n}g.fillText(l,x,y);return y}
-function drawBadge(g,c,x,y,r,on){const k=BCOL[c.sc]||['#bbb','#888'],gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,on?k[0]:'#dde3de');gr.addColorStop(1,on?k[1]:'#aab5af');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=r*.04;g.setLineDash([r*.06,r*.06]);g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke();g.setLineDash([]);g.textAlign='center';g.font=Math.round(r*.7)+'px sans-serif';g.fillStyle='#000';g.fillText(on?(BICO[c.sc]||'🏅'):'🔒',x,y+r*.18);g.fillStyle='#fff';g.font='800 '+Math.round(r*.24)+'px "Noto Sans KR",sans-serif';g.fillText(c.km+'km',x,y+r*.68)}
+function drawBadge(g,c,x,y,r,on){const k=BCOL[c.sc]||['#bbb','#888'],gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,on?k[0]:'#dde3de');gr.addColorStop(1,on?k[1]:'#aab5af');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=r*.04;g.setLineDash([r*.06,r*.06]);g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke();g.setLineDash([]);g.fillStyle=on?'#fff':'#8d9891';g.save();g.translate(x-r,y-r);g.scale(r/50,r/50);g.fill(new Path2D(MOTIF[c.sc]||MOTIF['오름']));g.restore();g.textAlign='center';g.font='800 '+Math.round(r*.22)+'px "Noto Sans KR",sans-serif';g.fillText(c.km+'km',x,y+r*.7)}
 window.shareImg=cid=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='"Noto Sans KR","Malgun Gothic",sans-serif';
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#eef4f3');bg.addColorStop(1,'#cfe0d9');g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.fillStyle='#ffffffb0';g.beginPath();g.roundRect(48,48,W-96,H-96,48);g.fill();g.textAlign='center';g.fillStyle='#1f5f57';g.font='800 34px '+F;g.fillText('RUN JEJU · 달리는 여행자',W/2,128);
  let name='제주 러닝 여권';
- if(cid){const c=C(cid),d=doneMap()[cid];name=c.name;g.fillStyle='#22332f';g.font='800 64px '+F;g.fillText('완주했어요!',W/2,250);drawBadge(g,c,W/2,560,230,true);g.font='800 54px '+F;g.fillStyle='#22332f';wrapTxt(g,c.name,W/2,900,W-220,68);g.font='600 40px '+F;g.fillStyle='#5a6863';g.fillText(c.area+' · '+c.sc+' · '+c.km+'km',W/2,1040);if(d){g.fillText('최단 기록 '+durTxt(d.best)+' · 완주 '+d.n+'번',W/2,1100)}}
- else{const st=passStats();g.fillStyle='#22332f';g.font='800 72px '+F;g.fillText('제주 러닝 여권',W/2,250);g.font='800 56px '+F;g.fillStyle='#a5483a';g.fillText(st.km+'km · 완주 '+st.courses+'/'+COURSES.length+'코스',W/2,350);
+ if(cid){const c=C(cid),d=doneMap()[cid];name=c.name;g.fillStyle='#22332f';g.font='800 64px '+F;g.fillText(d&&d.v?'완주했어요!':'끝까지 달렸어요!',W/2,250);drawBadge(g,c,W/2,560,230,true);g.font='800 54px '+F;g.fillStyle='#22332f';wrapTxt(g,c.name,W/2,900,W-220,68);g.font='600 40px '+F;g.fillStyle='#5a6863';g.fillText(c.area+' · '+c.sc+' · '+c.km+'km',W/2,1040);if(d){g.fillText('최단 기록 '+durTxt(d.best)+' · '+(d.v?'인증 완주 '+d.v+'번':'직접 체크 '+d.n+'번'),W/2,1100)}}
+ else{const st=passStats();g.fillStyle='#22332f';g.font='800 72px '+F;g.fillText('제주 러닝 여권',W/2,250);g.font='800 56px '+F;g.fillStyle='#a5483a';g.fillText(st.km+'km · 인증 완주 '+st.courses+'곳 · 직접 체크 '+st.self+'곳',W/2,350);
   const done=COURSES.filter(c=>st.m[c.id]),show=(done.length?done:COURSES).slice(0,12),on=!!done.length,n=show.length,cols=n<=2?2:n<=9?3:4,r=cols===2?150:cols===3?120:82,rows=Math.ceil(n/cols),gx=(W-160)/cols,rh=r*2+56,y0=420+(760-rows*rh)/2+r;show.forEach((c,i)=>{const inRow=Math.min(cols,n-Math.floor(i/cols)*cols),x0=(W-inRow*gx)/2;drawBadge(g,c,x0+gx*(i%cols)+gx/2,y0+Math.floor(i/cols)*rh,r,on)});
-  if(!done.length){g.fillStyle='#5a6863';g.font='600 38px '+F;g.fillText('아직 완주한 코스가 없어요. 이제 달려 볼까요?',W/2,1130)}}
- g.fillStyle='#665a3c';g.font='600 28px '+F;g.fillText('출시 전 샘플 · GPS 없이 직접 체크한 기록 · 코스 정보는 예시예요',W/2,1250);
- cv.toBlob(b=>{if(!b){alert('이미지를 만들지 못했어요.');return}const url=URL.createObjectURL(b),file=new File([b],'run-jeju.png',{type:'image/png'}),can=navigator.canShare&&navigator.canShare({files:[file]});
-  const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><img src="${url}" alt="${esc(name)} 공유 이미지 미리보기" style="width:100%;max-height:48vh;object-fit:contain;border-radius:14px"><div class="row">${can?'<button class="btn" id="shbtn">공유하기</button>':''}<a class="btn o" style="display:block;text-decoration:none;text-align:center" href="${url}" download="run-jeju.png">이미지 저장</a></div><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이미지에는 이름·아이디·위치가 들어가지 않아요.</div></div>`;app.appendChild(d);
-  const sb=document.getElementById('shbtn');if(sb)sb.onclick=()=>navigator.share({files:[file],title:'RUN JEJU'}).catch(()=>{})},'image/png')};
-const courseCard=c=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span>${doneTag(c)}</div><span class="meta">${c.km}km · 약 ${c.min}분 · ${c.lvn}</span><span class="cq">${TG[c.sc]||''}</span></div></div>`;
+  if(!done.length){g.fillStyle='#5a6863';g.font='600 38px '+F;g.fillText('아직 달린 코스가 없어요. 이제 달려 볼까요?',W/2,1130)}}
+ g.fillStyle='#665a3c';g.font='600 28px '+F;g.fillText((cid?(doneMap()[cid]||{}).v?'GPS로 이동 거리를 확인한 기록':'GPS 인증 없이 직접 체크한 기록':'직접 체크한 기록이 들어 있을 수 있어요')+' · 코스 정보는 출시 전 샘플',W/2,1250);
+ showImg(cv,name,'run-jeju.png')};
+function showImg(cv,name,fn){closeSh();
+ cv.toBlob(b=>{if(!b){alert('이미지를 만들지 못했어요.');return}const url=URL.createObjectURL(b),file=new File([b],fn,{type:'image/png'}),can=navigator.canShare&&navigator.canShare({files:[file]});
+  const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><img src="${url}" alt="${esc(name)} 공유 이미지 미리보기" style="width:100%;max-height:48vh;object-fit:contain;border-radius:14px"><div class="row">${can?'<button class="btn" id="shbtn">공유하기</button>':''}<a class="btn o" style="display:block;text-decoration:none;text-align:center" href="${url}" download="${fn}">이미지 저장</a></div><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이미지에는 아이디와 위치가 들어가지 않아요.</div></div>`;app.appendChild(d);
+  const sb=document.getElementById('shbtn');if(sb)sb.onclick=()=>navigator.share({files:[file],title:'RUN JEJU'}).catch(()=>{})},'image/png')}
+/* 디지털 완주 인증서: GPS로 거리를 확인한 기록에만 발급. 브라우저에서 그리고 서버로 보내지 않음 */
+window.certSheet=cid=>{const r=S.log.filter(x=>x.id===cid&&isV(x))[0];if(!r)return;closeSh();const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><b class="sht">완주 인증서</b><label class="lab" for="cname">인증서에 넣을 이름 (선택)</label><input class="inp" id="cname" maxlength="20" placeholder="비워 두면 이름 없이 만들어요"><button class="btn" onclick="certImg('${cid}',document.getElementById('cname').value.trim())">인증서 만들기</button><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이름은 이미지를 만들 때만 쓰고 저장하지 않아요.</div></div>`;app.appendChild(d)};
+window.certImg=(cid,nm)=>{const r=S.log.filter(x=>x.id===cid&&isV(x))[0];if(!r)return;const c=C(cid),W=1080,H=1440,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='"Noto Sans KR","Malgun Gothic",sans-serif',tx=(t,y,f,k)=>{g.font=f+' '+F;g.fillStyle=k;g.fillText(t,W/2,y)};
+ g.fillStyle='#faf8f1';g.fillRect(0,0,W,H);g.strokeStyle='#1f5f57';g.lineWidth=4;g.strokeRect(48,48,W-96,H-96);g.lineWidth=1.5;g.strokeRect(64,64,W-128,H-128);g.textAlign='center';
+ tx('RUN JEJU',160,'700 34px','#1f5f57');tx('완주 인증서',260,'800 76px','#22332f');drawBadge(g,c,W/2,480,140,true);g.textAlign='center';
+ if(nm)tx(nm,720,'700 52px','#22332f');g.font='800 50px '+F;g.fillStyle='#22332f';wrapTxt(g,c.name,W/2,810,W-240,64);
+ tx(c.area+' · '+c.sc,930,'500 34px','#5a6863');
+ [['코스 거리',c.km+'km'],['GPS로 잰 거리',vkm(r).toFixed(2)+'km'],['달린 시간',durTxt(r.sec)],['날짜',new Date(r.date).toLocaleDateString('ko-KR')]].forEach(([a,b],i)=>{const x=W/2+(i%2?210:-210),y=1030+Math.floor(i/2)*120;g.font='500 28px '+F;g.fillStyle='#5a6863';g.fillText(a,x,y);g.font='700 40px '+F;g.fillStyle='#22332f';g.fillText(b,x,y+50)});
+ tx('이동 거리를 확인한 기록이며, 코스 길을 그대로 따라갔는지는 확인하지 않았어요.',1300,'500 24px','#5a6863');tx('출시 전 샘플 코스',1340,'500 24px','#5a6863');
+ showImg(cv,c.name+' 완주 인증서','run-jeju-certificate.png')};
+
+const fnum=n=>Math.round(n*10)/10;
+const facRow=c=>`<span class="fac">${[['🅿️','주차장','park'],['🚻','화장실','toilet'],['💧','급수','water']].map(([i,n,k])=>`<i class="${c.ck?(c[k]?'y':'n'):'u'}" title="${n}">${i}${n}</i>`).join('')}<em>${c.ck?'확인 '+esc(c.ck):'확인 전'}</em></span>`;
+const gainOf=c=>{const r=rtOf(c),s=r&&rtStat(r);return s&&s.gain!=null?s.gain:null};
+const courseCard=(c,why)=>`<div class="card cc" role="button" tabindex="0" onclick="selCourse('${c.id}')"><img src="${cphoto(c)}" alt="${c.sc} 예시 사진" loading="lazy"><div><b>${c.name}</b><div class="ctags"><span>${c.area}</span><span>${c.sc}</span><span>${c.shape}형</span>${doneTag(c)}</div><dl class="cs"><div><dt>거리</dt><dd>${c.km}km</dd></div><div><dt>시간</dt><dd>${c.min}분</dd></div><div><dt>난이도</dt><dd>${c.lvn}</dd></div><div><dt>누적 고도</dt><dd>${gainOf(c)!=null?gainOf(c)+'m':'<small>확인 전</small>'}</dd></div></dl>${facRow(c)}${typeof why==='string'?`<span class="cq">${why}</span>`:''}</div></div>`;
+/* ===== 실제 경로 (데이터는 routes-data.js). GPS로 잰 기록이 있을 때만 선을 그림. 없으면 지어내지 않고 '준비 중'으로 둠 ===== */
+const rtOf=c=>{const r=(window.ROUTES_DATA||{})[c.id];return r&&r.ck&&r.src&&Array.isArray(r.pts)&&r.pts.length>1?r:null};
+const hav=(a,b)=>{const t=Math.PI/180,x=Math.sin((b[0]-a[0])*t/2),y=Math.sin((b[1]-a[1])*t/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*t)*Math.cos(b[0]*t)*y*y))};
+function rtStat(r){let km=0;const pr=[],hz=r.pts.every(p=>typeof p[2]==='number');r.pts.forEach((p,i)=>{if(i)km+=hav(r.pts[i-1],p);pr.push([km,p[2]])});
+ let gain=null,max=null;if(hz){gain=0;let b=pr[0][1];pr.forEach(p=>{if(p[1]>b+3){gain+=p[1]-b;b=p[1]}else if(p[1]<b)b=p[1]});let i=0;pr.forEach(p=>{while(pr[i+1]&&p[0]-pr[i+1][0]>=.1)i++;const d=p[0]-pr[i][0];if(d>=.1)max=Math.max(max||0,Math.abs(p[1]-pr[i][1])/(d*10))});gain=Math.round(gain);if(max!=null)max=fnum(max)}
+ return{km:fnum(km),pr:hz?pr:null,gain,max}}
+function routeBox(c){const r=rtOf(c),pl=/^c([1-9]|1[01])$/.test(c.id)&&c.pl[0];
+ const ext=pl?`<a class="btn o sm" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${encodeURIComponent('제주 '+pl)}">카카오맵에서 ‘${esc(pl)}’ 찾기</a>`:'';
+ if(!r)return `<div class="rtno">${IC('map')}<b>실제 경로를 준비하고 있어요</b><span>직접 달리며 잰 GPS 기록이 들어오면 이 자리에 길과 출발·도착 지점이 그려져요. 추측한 길은 보여 드리지 않아요.</span></div>${ext}`;
+ const P=r.pts,k=Math.cos(P[0][0]*Math.PI/180),xs=P.map(p=>p[1]*k),ys=P.map(p=>-p[0]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1e-6,h=Math.max(...ys)-y0||1e-6,z=Math.min(300/w,160/h),q=P.map((p,i)=>[(30+(300-w*z)/2+(xs[i]-x0)*z).toFixed(1),(20+(160-h*z)/2+(ys[i]-y0)*z).toFixed(1)]),a=q[0],b=q[q.length-1],s=rtStat(r);
+ let el='';if(s.pr){const e=s.pr.map(p=>p[1]),lo=Math.min(...e),hi=Math.max(...e,lo+10),L=s.pr[s.pr.length-1][0],pt=s.pr.map(p=>(10+p[0]/L*340).toFixed(1)+','+(62-(p[1]-lo)/(hi-lo)*48).toFixed(1));el=`<svg class="elv" viewBox="0 0 360 80" role="img" aria-label="고도 그래프, 최저 ${Math.round(lo)}미터 최고 ${Math.round(Math.max(...e))}미터"><polygon points="10,64 ${pt.join(' ')} 350,64" fill="#dcebe4"/><polyline points="${pt.join(' ')}" fill="none" stroke="#2f7a70" stroke-width="2"/><text x="10" y="77" font-size="10" fill="#5a6863">출발 · 최저 ${Math.round(lo)}m</text><text x="350" y="77" font-size="10" text-anchor="end" fill="#5a6863">도착 · 최고 ${Math.round(Math.max(...e))}m</text></svg>`}
+ return `<svg class="rtmap" viewBox="0 0 360 200" role="img" aria-label="${esc(c.name)} 실제 경로"><polyline points="${q.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1f5f57" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${[[b,'도착','#a5483a'],[a,'출발','#2f7a70']].map(([p,n,f])=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.500" fill="${f}" stroke="#fff" stroke-width="2"/><text x="${p[0]}" y="${Math.max(12,+p[1]-11)}" font-size="11" font-weight="700" text-anchor="middle" fill="${f}">${n}</text>`).join('')}</svg>${el}<span class="meta">GPS로 잰 길 ${s.km}km · 출처 ${esc(r.src)} · 확인 ${esc(r.ck)}</span>${ext}`}
+
 /* ===== 러닝 스테이션 (데이터는 stations-data.js) ===== */
 const STATIONS=(window.STATIONS_DATA||[]).filter(s=>s&&s.id&&(s.fake||s.ck));
 const stOf=id=>STATIONS.find(s=>s.id===id);
 const stNear=c=>STATIONS.filter(s=>(s.courses||[]).includes(c.id));
-const PT={partner:['제휴 업체','#1f5f57'],planned:['제휴 예정','#8a5a24'],general:['일반 주변 시설','#5a6863']};
+const PT={partner:['제휴 업체','#1f5f57'],planned:['제휴 예정','#8a5a24'],general:['일반 주변 시설','#5a6863'],unk:['제휴 확인 전','#665a3c']};
 // 확인일(ck) 없는 실제 데이터의 'partner'는 인정하지 않음(샘플는 예외)
-const ptOf=(s,sh)=>sh.pt==='partner'&&!s.ck&&!s.fake?'planned':(PT[sh.pt]?sh.pt:'general');
-const stStatus=s=>{const l=(s.shops||[]).map(x=>ptOf(s,x));return l.includes('partner')?'partner':l.includes('planned')?'planned':'general'};
+const ptOf=(s,sh)=>!s.ck?'unk':(PT[sh.pt]?sh.pt:'general');
+
+const stStatus=s=>{if(!s.ck)return 'unk';const l=(s.shops||[]).map(x=>ptOf(s,x));return l.includes('partner')?'partner':l.includes('planned')?'planned':'general'};
+
 const stPhoto=s=>'images/'+(s.photo||['jeju3-4','jeju3-5'][Math.max(STATIONS.indexOf(s),0)%2]+'.jpg').replace(/^images\//,'');
 const FKB=s=>s.fake?'<span class="fk">샘플</span>':'';
-const AMEN=[['water','💧','물 보충'],['toilet','🚻','화장실'],['rest','🪑','휴식 공간'],['parking','🅿️','주차장']];
-const amenRow=s=>`<div class="amen">${AMEN.map(([k,i,n])=>{const v=(s.amen||{})[k];return `<span class="${v===true?'y':v===false?'n':'u'}">${i} ${n}<small>${v===true?'있음':v===false?'없음':'미등록'}</small></span>`}).join('')}</div>`;
-const stCard=s=>{const st=stStatus(s);return `<div class="card cc" role="button" tabindex="0" onclick="go('#/station/${s.id}')"><img class="stimg" src="${stPhoto(s)}" alt="" loading="lazy"><div><b>${esc(s.name)} ${FKB(s)}</b><div class="ctags"><span>${esc(s.area)}</span><span style="background:${st==='partner'?'#dcebe4':st==='planned'?'#f3e6d5':'#e6eae6'};color:${PT[st][1]}">${PT[st][0]}</span></div><span class="meta">${AMEN.filter(([k])=>(s.amen||{})[k]===true).map(a=>a[1]+a[2]).join(' · ')||'편의시설 미등록'}</span></div></div>`};
+const AMEN=[['water','💧','물 보충'],['toilet','🚻','화장실'],['rest','🪑','휴식 공간'],['parking','🅿️','주차장'],['storage','🧳','짐 보관'],['shower','🚿','샤워·탈의'],['gear','👟','장비 대여']];
+// 확인일(ck)이 있는 스테이션만 있음/없음을 말함. 샘플은 값이 있어도 '확인 전'
+const amVal=(s,k)=>s.ck?(s.amen||{})[k]:undefined;
+
+const amenRow=s=>`<div class="amen">${AMEN.map(([k,i,n])=>{const v=amVal(s,k);return `<span class="${v===true?'y':v===false?'n':'u'}">${i}<b>${n}</b><small>${v===true?'제공':v===false?'없음':'확인 전'}</small></span>`}).join('')}</div>`;
+
+const stCard=s=>{const st=stStatus(s);return `<div class="card cc" role="button" tabindex="0" onclick="go('#/station/${s.id}')"><img class="stimg" src="${stPhoto(s)}" alt="" loading="lazy"><div><b>${esc(s.name)} ${FKB(s)}</b><div class="ctags"><span>${esc(s.area)}</span><span style="background:${st==='partner'?'#dcebe4':st==='planned'?'#f3e6d5':'#e6eae6'};color:${PT[st][1]}">${PT[st][0]}</span></div><span class="meta">${AMEN.filter(([k])=>amVal(s,k)===true).map(a=>a[2]).join(' · ')||'편의시설 확인 전'} · 가까운 코스 ${(s.courses||[]).length}곳</span></div></div>`};
 const stNearBlock=c=>{const l=stNear(c);return `<div class="gh">가까운 러닝 스테이션 ${l.some(s=>s.fake)?'<span class="fk">샘플</span>':''}</div><div class="gb">${l.length?l.map(stCard).join(''):'<span class="na">미등록 · 정보 확인 필요</span><span class="meta">이 코스 가까이에 등록된 스테이션이 아직 없어요.</span>'}</div>`};
 const halfPlan=c=>{const sp=spotsOf(c);return `<ol class="plan"><li><b>장비 챙기기</b><span>장비 탭에서 빌릴 것을 골라요</span></li><li><b>${c.name}</b><span>${c.km}km · 약 ${c.min}분 · ${c.lvn}</span></li>${c.pl.length?`<li><b>${c.pl.join(' · ')} 둘러보기</b><span>천천히 걸으며 쉬어 가요 (볼거리는 확인 전)</span></li>`:''}<li><b>러닝 후 쉬어가기${sp.some(s=>s.fake)?' <span class="fk" style="display:inline-block;color:#fff;line-height:1.7">샘플</span>':''}</b><span>${sp.length?sp.map(s=>SPOT_IC[s.type]+' '+esc(s.name)).join(', '):'확인된 카페·식당이 생기면 소개할게요'}</span></li></ol>`};
 const spotBlock=c=>{const sp=spotsOf(c);return `<div class="gh">주변 카페 · 관광지 ${sp.some(s=>s.fake)?'<span class="fk">샘플</span>':''}</div><div class="gb">${sp.length?sp.map(s=>`<div><b>${SPOT_IC[s.type]||'📍'} ${esc(s.name)}</b>${s.note?`<span class="meta">${esc(s.note)}</span>`:''}${s.hours?`<span class="meta">영업시간 · ${esc(s.hours)}</span>`:''}<span class="meta">${s.fake?"<span class=\"fk\">샘플</span> 실제 장소가 아니에요":"확인 "+esc(s.ck)}${/^https:\/\//.test(s.url||'')?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">공식 안내</a>`:''}</span></div>`).join(''):`<dl><div><dt>☕ 카페</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div><div><dt>🏞️ 관광지</dt><dd><span class="na">미등록 · 정보 확인 필요</span></dd></div></dl><span class="meta">확인된 곳만 소개할게요. 지도의 "근처 쉴 곳"은 출시 전 샘플 장소예요.</span>`}</div>`};
@@ -697,7 +828,7 @@ let SCN=0;const scene=c=>{const SN=++SCN,n=parseInt(String(c.id).replace(/\D/g,'
  if(c.sc==='해안길')g=`<path d="M0 118 Q90 104 180 116 T360 110 V200 H0Z" fill="#6cc3d5"/><path d="M0 132 Q90 120 180 130 T360 126" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M0 146 Q90 136 180 144 T360 140" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M0 168 Q100 150 200 160 T360 150 V200 H0Z" fill="#e8d3a3"/><path d="M-10 200 Q120 150 370 176 V200Z" fill="#c9c6bd"/><path d="M-10 190 Q130 150 370 168" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" fill="none"/><g fill="#3b3b36"><rect x="${tw?270:60}" y="84" width="8" height="34"/></g><path d="M${tw?266:56} 84 h16 l-4-10 h-8z" fill="#e5533d"/><g fill="#4d4a42" opacity=".8"><ellipse cx="300" cy="118" rx="22" ry="8"/><ellipse cx="38" cy="114" rx="16" ry="6"/></g>`;
  else if(c.sc==='오름')g=`<path d="M-10 150 Q60 70 150 96 Q215 60 290 100 Q330 112 370 140 V200 H-10Z" fill="#a9cf86"/><path d="M-10 168 Q110 108 220 140 T370 150 V200 H-10Z" fill="#8fbd6a"/><path d="M-10 186 Q140 140 370 170 V200H-10Z" fill="#cfe3a4"/><path d="M110 200 Q150 160 190 140 T262 108" stroke="#f3e6c4" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M110 200 Q150 160 190 140 T262 108" stroke="#fff" stroke-width="2" stroke-dasharray="6 7" fill="none"/><g fill="#7aa85a"><circle cx="40" cy="146" r="9"/><circle cx="318" cy="152" r="8"/></g>`;
  else g=`<rect y="120" width="360" height="80" fill="#9cc77a"/><g fill="#5f9a56">${[20,70,125,190,245,300,345].map((x,i)=>`<path d="M${x} ${128-i%3*8} l-20 52 h40z"/><path d="M${x} ${106-i%3*8} l-15 40 h30z"/>`).join('')}</g><g fill="#7a5a3a">${[20,70,125,190,245,300,345].map(x=>`<rect x="${x-3}" y="176" width="6" height="12"/>`).join('')}</g><path d="M130 200 Q175 170 190 150 T230 126" stroke="#ead8b0" stroke-width="26" stroke-linecap="round" fill="none" opacity=".0"/><path d="M-10 200 Q150 160 370 190 V200Z" fill="#e8d9b4"/><path d="M-10 196 Q150 158 370 184" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" fill="none"/><g fill="#ffe9a0" opacity=".35"><path d="M${sx} 0 l30 0 l-70 130 l-30 0z"/></g>`;
- return `<div class="scene" role="img" aria-label="${c.name} 풍경 그림 (시제품 일러스트)"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${SN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#sk${SN})"/>${sun}${cl}${g}</svg><span class="scap">${c.area} · ${c.sc}</span><span class="snote">풍경 그림은 출시 전 샘플이에요</span></div>`};
+ return `<div class="scene" role="img" aria-label="${c.name} 풍경 그림 (예시 일러스트)"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${SN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#sk${SN})"/>${sun}${cl}${g}</svg><span class="scap">${c.area} · ${c.sc}</span><span class="snote">풍경 그림은 출시 전 샘플이에요</span></div>`};
 const say=(t,m,id)=>`<div class="say">${pony(m)}<div class="bub"${id?` id="${id}"`:''}>${t}</div></div>`;
 window.cheer=el=>{const b=el.parentNode.querySelector('.bub');if(!b)return;const pool=CUR==='#/run'&&S.aiCheers&&S.aiCheers.length?S.aiCheers:CHEERS;b.textContent=pool[Math.floor(Math.random()*pool.length)]};
 function greet(){const h=new Date().getHours();return h<5?'늦은 시간이에요. 가볍게 걸어도 좋아요.':h<11?'좋은 아침이에요!':h<17?'안녕하세요!':h<21?'저녁 노을 보러 가요!':'오늘 하루 수고했어요.'}
@@ -710,10 +841,13 @@ const INFO_NOTE='코스 거리·노면·시간은 출시 전 샘플이고 실제
 const infoTag=c=>c.ck?`<div class="vinfo ok">✓ 정보 확인 ${c.ck}</div>`:`<div class="vinfo">⚠ 정보 확인 전 · 예시<small>${INFO_NOTE}</small></div>`;
 const C=id=>COURSES.find(c=>c.id===id)||COURSES[0];
 function pick(){const rain=S.rain||S.weather==='비';
- const maxLv=S.lvf==='쉬움'?0:S.lvf==='보통'?1:9;
+ const maxLv=S.lvf==='쉬움'?0:S.lvf==='보통'?1:9,noCar=S.tr==='대중교통'||S.tr==='걸어서';
  let l=COURSES.filter(c=>(S.sc==='상관없어요'||c.sc===S.sc)&&(S.area==='전체'||c.area===S.area)&&c.km<=S.km+3&&c.lv<=maxLv);
  if(rain)l=l.filter(c=>c.sc==='숲길'||c.km<=3);
- return l.sort((a,b)=>Math.abs(a.km-S.km)-Math.abs(b.km-S.km)||a.lv-b.lv).slice(0,5)}
+ // 이동 수단: 차가 없으면 산 쪽인 오름·숲길을 뒤로 미룸(풍경으로만 가늠. 실제 노선·정류장 정보가 아님)
+ const far=c=>noCar&&(c.sc==='오름'||c.sc==='숲길')?4:0;
+ return l.sort((a,b)=>Math.abs(a.km-S.km)+far(a)-Math.abs(b.km-S.km)-far(b)||a.lv-b.lv).slice(0,5)}
+const whyOf=c=>{const w=[Math.abs(c.km-S.km)<=1?`원하는 ${S.km}km에 가까워요`:`원하는 거리와 ${fnum(Math.abs(c.km-S.km))}km 차이예요`];if(S.sc!=='상관없어요')w.push(`${c.sc} 풍경이에요`);if(S.rain||S.weather==='비')w.push(c.sc==='숲길'?'비 오는 날 고른 숲길이에요':'비 오는 날 짧게 달려요');if((S.tr==='대중교통'||S.tr==='걸어서')&&(c.sc==='오름'||c.sc==='숲길'))w.push('산 쪽이라 차가 없으면 오가는 길을 먼저 확인하세요');return w.join(' · ')};
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
  app.innerHTML=`<div class="top">${opt.back?`<button class="back" onclick="goBack()" aria-label="뒤로">←</button>`:''}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1></div><main>${body}</main>`+
@@ -721,7 +855,7 @@ function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
  app.querySelector('main').scrollTop=0}
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
 window.setKm=v=>{S.km=parseInt(v);route()};window.setSc=v=>{S.sc=v;route()};window.setArea=v=>{S.area=v;route()};window.setLvf=v=>{S.lvf=v;route()};
-window.setStf=v=>{S.stf=v;route()};window.setSt=v=>{S.st=v;CUR='#/stories/'+v;route()};window.setSs=v=>{S.ss=v;route()};window.setCfArea=v=>{S.cf.area=v;route()};window.setCfSc=v=>{S.cf.sc=v;route()};window.setCfKm=v=>{S.cf.km=v;route()};window.setCfLv=v=>{S.cf.lv=v;route()};
+window.setStf=v=>{S.stf=v;route()};window.setSt=v=>{S.st=v;CUR='#/stories/'+v;route()};window.setSs=v=>{S.ss=v;route()};window.setCfArea=v=>{S.cf.area=v;route()};window.setCfSc=v=>{S.cf.sc=v;route()};window.setCfKm=v=>{S.cf.km=v;route()};window.setCfLv=v=>{S.cf.lv=v;route()};window.setCfShape=v=>{S.cf.shape=v;route()};window.cfOpen=k=>{S.fo=S.fo===k?'':k;route()};window.cfReset=()=>{S.cf={area:'전체',sc:'전체',km:'전체',lv:'전체',shape:'전체'};S.fo='';route()};window.setTr=v=>keep(()=>{S.tr=v;route()});
 const keep=f=>{const m=document.querySelector('main'),y=m?m.scrollTop:0;f();const n=document.querySelector('main');if(n)n.scrollTop=y};
 window.setWho=v=>keep(()=>{S.who=v;S.shoe=SZDEF[v][0];S.cl=SZDEF[v][1];route()});
 window.prevSel=id=>{S.sel=id;route()};window.setShoe=v=>keep(()=>{S.shoe=v;route()});window.setCl=v=>keep(()=>{S.cl=v;route()});window.setView=v=>{S.view=v;route()};
@@ -817,7 +951,7 @@ const dtTxt=ms=>new Date(ms).toLocaleString('ko-KR',{year:'numeric',month:'long'
 function setAuth(a){AUTH=a;try{a?localStorage.setItem(AUTHK,JSON.stringify(a)):localStorage.removeItem(AUTHK)}catch(e){}}
 async function loadRecs(){const j=await sb('/rest/v1/records?'+RSEL+'&order=created_at.desc');const old=new Map(S.log.filter(r=>r.rid).map(r=>[r.rid,r]));
  S.log=j.map(mapRec).map(n=>{const o=old.get(n.rid);if(!o)return n;const kp=o.reward;Object.assign(o,n);if(!o.reward)o.reward=kp||'';return o});S.log.forEach(r=>{if(!r.reward&&RW[r.rid]){r.reward=RW[r.rid];rwPush(r,true)}});await loadOutfit();return S.log}
-function forceLogout(msg){setAuth(null);S.mode='';S.log=[];S.outfit={};S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
+function forceLogout(msg){gpsOff();S.runStart=0;setAuth(null);S.mode='';S.log=[];S.outfit={};S.authMsg=msg||'';S.authTab='login';STACK=[];CUR='#/login';route()}
 window.useGuest=()=>{S.mode='guest';S.log=[];STACK=[];CUR=DEEP||'#/main';DEEP='';route()};
 window.logout=async()=>{try{if(AUTH)await sb('/auth/v1/logout',{method:'POST'})}catch(e){}setAuth(null);S.mode='';S.log=[];S.outfit={};S.authMsg='';STACK=[];CUR='#/start';route()};
 window.authGo=async()=>{const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value,er=$('#autherr'),b=$('#authbtn'),sg=S.authTab==='signup';
@@ -839,16 +973,16 @@ function saveNote(r){return S.mode!=='user'?'로그인 없이 쓰는 중이라 �
  r.saveErr?esc(r.saveErr)+' <button class="link" onclick="saveRemote(S.log[0])">다시 저장</button>':r.rid?'내 기록에 저장했어요. 사진은 저장되지 않아요.':'내 기록에 저장하는 중이에요…'}
 function setSaveNote(){const el=$('#savest');if(el&&S.log[0])el.innerHTML=saveNote(S.log[0])}
 async function saveRemote(rec){rec.saveErr='';setSaveNote();
- try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;if(rec.reward)rwPush(rec);rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
+ try{const j=await sb('/rest/v1/records',{method:'POST',prefer:'return=representation',body:{course_id:rec.id,sec:rec.sec,full:rec.full,memo:rec.memo||''}});rec.rid=j[0].id;vfSave(rec);if(rec.reward)rwPush(rec);rec.date=Date.parse(j[0].created_at);if((rec.memo||'')!==(j[0].memo||''))memoPush(rec)}
  catch(e){if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}rec.saveErr=(e.msg||'저장하지 못했어요.')}
  setSaveNote()}
 let MT=0;function memoPush(r){clearTimeout(MT);MT=setTimeout(async()=>{if(!r.rid)return;try{await sb('/rest/v1/records?id=eq.'+r.rid,{method:'PATCH',body:{memo:r.memo||''}})}catch(e){}},700)}
 window.memoSaveRid=(rid,v)=>{const r=S.log.find(x=>x.rid===rid);if(r){r.memo=v.slice(0,200);memoPush(r)}};
 function drawRecs(){if(CUR!=='#/records')return;const b=$('#reclist');if(!b)return;const l=S.log.filter(r=>r.rid);
- b.innerHTML=l.length?`<div class="lab">지금까지 ${l.length}번 달렸어요 · 눌러서 자세히 보기</div>`+l.map(r=>`<div class="card" onclick="go('#/rec/${r.rid}')"><b>${r.full?'🏅':'🌿'} ${esc(r.name)}</b><span class="meta">${dsTxt(r.date)} · ${durTxt(r.sec)} · ${r.full?'끝까지':'여기까지'}</span>${r.memo?`<span class="meta">“${esc(r.memo.slice(0,40))}”</span>`:''}</div>`).join(''):say('아직 저장된 기록이 없어요. 달리고 나면 여기에 쌓여요.','hi')}
+ b.innerHTML=l.length?`<div class="lab">지금까지 ${l.length}번 달렸어요 · 눌러서 자세히 보기</div>`+l.map(r=>`<div class="card" onclick="go('#/rec/${r.rid}')"><b>${r.full?'🏅':'🌿'} ${esc(r.name)}</b><span class="meta">${dsTxt(r.date)} · ${durTxt(r.sec)} · ${r.full?'끝까지':'여기까지'}</span>${r.memo?`<span class="meta"><span class="raw">“${esc(r.memo.slice(0,40))}”</span></span>`:''}</div>`).join(''):say('아직 저장된 기록이 없어요. 달리고 나면 여기에 쌓여요.','hi')}
 function drawRec(r){const b=$('#recbox');if(!b)return;
  b.innerHTML=`<div class="bigno">${r.full?'🏅':'🌿'}</div><div class="card sel"><b>${esc(r.name)}</b><span class="meta">${esc(r.area)} · ${r.full?'끝까지 달렸어요':'여기까지 달렸어요'}</span></div>
-  <div class="gst"><div class="gs"><b>${durTxt(r.sec)}</b><small>걸린 시간</small></div><div class="gs"><b>${r.full?'완주':'중간'}</b><small>결과</small></div><div class="gs"><b>${dsTxt(r.date)}</b><small>날짜</small></div></div>
+  <div class="gst"><div class="gs"><b>${durTxt(r.sec)}</b><small>걸린 시간</small></div><div class="gs"><b>${isV(r)?'인증 완주':r.full?'직접 체크':'중간'}</b><small>결과</small></div><div class="gs"><b>${dsTxt(r.date)}</b><small>날짜</small></div></div>
   ${rwBox(r,r.rid)}
   <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" oninput="memoSaveRid('${r.rid}',this.value)">${esc(r.memo||'')}</textarea>
   <div class="note">${dtTxt(r.date)}에 저장된 기록이에요.</div>
@@ -863,8 +997,6 @@ const JMAP_PTS=[[26,106],[44,84],[80,66],[125,52],[172,46],[222,49],[268,47],[31
 const JMAP_PATH=(p=>{const n=p.length;let d='M'+p[0][0]+' '+p[0][1];for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0]+' '+c[1]}return d+'Z'})(JMAP_PTS);
 const JMAP_POS={c12:[288,82],c13:[170,152],c14:[56,100],c1:[126,60],c2:[152,56],c3:[106,72],c4:[190,86],c5:[70,84],c6:[92,112],c7:[262,60],c8:[232,98],c9:[120,154],c10:[218,132],c11:[240,156]};
 const JBASE=`<rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>`;
-// 가상 경로: 코스 위치 점 둘레를 도는 모양만 예시로 그림(거리에 비례). 실제 경로가 아님
-const vroute=c=>{const p=JMAP_POS[c.id],n=parseInt(String(c.id).replace(/\D/g,''),10)||1,R=7+c.km*0.9,pts=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI*2+n,r=R*(1+0.28*Math.sin(a*2+n)),x=Math.min(352,Math.max(8,p[0]+Math.cos(a)*r*1.25)),y=Math.min(192,Math.max(8,p[1]+Math.sin(a)*r*0.8));pts.push([x.toFixed(1),y.toFixed(1)])}return `<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#a5483a" stroke-width="2.2" stroke-dasharray="4 3" stroke-linejoin="round" opacity=".85"/><text x="${pts[0][0]}" y="${pts[0][1]}" font-size="12" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none">🚩</text>`};
 window.mainPick=id=>selCourse(id);
 const R={
  start(){shell('RUN JEJU','달리는 여행자',
@@ -872,7 +1004,7 @@ const R={
    <div class="big3"><button class="btn" onclick="useGuest()"><span class="two">로그인 없이 쓰기<small>기록은 남기지 않아요</small></span></button>
    <button class="btn a" ${SBOK?'':'disabled'} onclick="S.authTab='login';S.authMsg='';go('#/login')"><span class="two">로그인하고 쓰기<small>달린 기록을 저장하고 다시 볼 수 있어요</small></span></button></div>
    ${SBOK?'':'<div class="note">로그인 서버 설정이 없어서 로그인하고 쓰기는 쓸 수 없어요.</div>'}
-   <div class="note">로그인하면 아이디와 달린 기록(코스, 시간, 메모)만 서버에 저장해요. 위치는 저장하지 않아요.</div>`,{notab:1})},
+   <div class="note">로그인하면 아이디와 달린 기록(코스, 시간, 메모)만 서버에 저장해요. GPS 인증을 켜도 위치는 저장하지 않아요.</div>`,{notab:1})},
  login(){const sg=S.authTab==='signup';
   shell(sg?'가입하기':'로그인','아이디와 비밀번호만 있으면 돼요',
   `<div class="seg"><button class="${sg?'':'on'}" onclick="S.authTab='login';S.authMsg='';route()">로그인</button><button class="${sg?'on':''}" onclick="S.authTab='signup';S.authMsg='';route()">처음이에요 (가입)</button></div>
@@ -892,13 +1024,17 @@ const R={
   sb('/rest/v1/records?id=eq.'+rid+'&'+RSEL).then(j=>{if(CUR!=='#/rec/'+rid)return;if(j.length)drawRec(mapRec(j[0]));else{const b=$('#recbox');if(b)b.innerHTML=say('이 기록을 찾을 수 없어요. 이미 지워졌을 수 있어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'}},e=>{if(e.status===401){forceLogout('로그인이 풀렸어요. 다시 로그인해 주세요.');return}
    const b=$('#recbox');if(b)b.innerHTML=say(e.msg||'기록을 불러오지 못했어요.','rest')+'<button class="btn o" onclick="goBack()">목록으로</button>'})},
  /* ===== 첫 화면: 제주 러닝 여행 소개 + 코스 탐색 진입 ===== */
- main(){const th=['해안길','오름','숲길','마을길'];
-  const tiles=th.map(t=>{const l=COURSES.filter(c=>c.sc===t);return `<div class="tt" role="button" tabindex="0" onclick="go('#/theme/${t}')"><img class="ti" src="images/${PH[t][0]}.jpg" alt="${PH[t][1]}"><div class="ttx"><b>${t}</b><span>${TG[t]}</span></div><em>코스 ${l.length}곳 →</em></div>`}).join('');
+ main(){const th=['해안길','숲길','오름','마을길'],st=passStats();
+  const tiles=th.map(t=>{const l=COURSES.filter(c=>c.sc===t);return `<div class="tt t-${({'해안길':'sea','숲길':'wood','오름':'hill','마을길':'town'})[t]}" role="button" tabindex="0" onclick="go('#/theme/${t}')"><img class="ti" src="images/${PH[t][0]}.jpg" alt="${PH[t][1]}"><div class="ttx"><b>${t}</b><span>${TG[t]}</span></div><em>코스 ${l.length}곳</em></div>`}).join('');
+  const story=[['season','계절별 추천','봄·여름·가을·겨울에 맞는 거리','oreum-2'],['mood','감성 러닝','힐링부터 도전까지 기분대로','forest-2'],['half','반나절 여행','달리고 쉬는 하루 일정','village-2']].map(([k,n,d,p])=>`<div class="sc" role="button" tabindex="0" onclick="go('#/stories/${k}')"><img src="images/${p}.jpg" alt="" loading="lazy"><b>${n}</b><span>${d}</span></div>`).join('');
+  const lk=(h,i,n,d)=>`<div class="lk" role="button" tabindex="0" onclick="go('${h}')">${IC(i)}<div><b>${n}</b><span>${d}</span></div><i class="arr"></i></div>`;
   shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">RUN JEJU · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
-   <div class="lbtn"><button class="btn" onclick="go('#/jmap')">🗺️ 지도로 코스 탐색</button><button class="btn o" onclick="tabGo('#/')">✨ 오늘 조건으로 추천</button></div>
-   <div class="lt">여행 콘텐츠</div><div class="lb3"><button class="btn o" onclick="go('#/stories/season')">🌸<br>계절별 추천</button><button class="btn o" onclick="go('#/stories/mood')">🌿<br>감성 러닝</button><button class="btn o" onclick="go('#/stories/half')">☀️<br>반나절 여행</button></div><div class="row" style="margin-top:10px"><button class="btn o" onclick="go('#/stations')">📍 러닝 스테이션</button><button class="btn o" onclick="go('#/passport')">🛂 러닝 여권</button></div><div class="lt">테마별 코스</div>${tiles}<button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
-   <div class="note">사진과 코스 정보는 출시 전 샘플이에요. 실제 코스·위치와 다를 수 있어요.</div>`,{tab:'#/main'});
+   <div class="lbtn"><button class="btn" onclick="go('#/courses')">코스 탐색</button><button class="btn a" onclick="tabGo('#/')">오늘의 추천</button></div>
+   <div class="lks">${lk('#/jmap','map','지도로 코스 보기','제주 어디쯤인지 한눈에')}${lk('#/stations','pin','러닝 스테이션','달리다 쉬어 가는 거점'+(STATIONS.some(s=>s.ck)?' '+STATIONS.filter(s=>s.ck).length+'곳':''))}${lk('#/passport','passport','러닝 여권',st.courses+st.self?`인증 완주 ${st.courses}곳 · 직접 체크 ${st.self}곳`:'달린 코스와 배지를 모아요')}</div>
+   <h3 class="lt">테마별 코스</h3><div class="tg">${tiles}</div><button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
+   <h3 class="lt">여행 콘텐츠</h3><div class="scs">${story}</div>
+   <div class="note">사진은 예시 사진이고 코스 정보는 출시 전 샘플이에요. 실제 코스·위치와 다를 수 있어요.</div>`,{tab:'#/main'});
   const t=app.querySelector('.top');if(t)t.style.display='none'},
  /* 테마별 코스 목록 */
  theme(){const t=S.th||'해안길',l=COURSES.filter(c=>c.sc===t);if(!l.length){tabGo('#/main');return}
@@ -913,49 +1049,53 @@ const R={
   `<div class="mapwrap">${svg}</div><div class="jleg">${lv}</div>
    <div class="note">지도의 코스 위치는 출시 전 샘플이에요. 실제 위치·길과 달라요.</div>`,{back:1,tab:'#/main'})},
  /* ===== 전체 코스: 지역·테마·거리·난이도를 함께 걸러 보기 ===== */
- courses(){const f=S.cf,AREAS=['전체'].concat([...new Set(COURSES.map(c=>c.area))]),THEMES=['전체','해안길','숲길','오름','마을길'],KMS=['전체','3km 이하','3~5km','5~10km','10km 이상'],LVS=['전체','쉬움','보통','어려움'];
-  const l=COURSES.filter(c=>(f.area==='전체'||c.area===f.area)&&(f.sc==='전체'||c.sc===f.sc)&&kmOk(c,f.km)&&(f.lv==='전체'||c.lvn===f.lv)).sort((a,b)=>a.km-b.km||a.lv-b.lv),on=Object.keys(f).filter(k=>f[k]!=='전체').length;
-  const none=f.sc!=='전체'&&!COURSES.some(c=>c.sc===f.sc)?`${f.sc} 코스는 아직 준비 중이에요. 다른 테마를 골라 보세요.`:'선택한 조건에 맞는 코스가 없어요. 조건을 한두 개 풀어 보세요.';
-  shell('전체 코스','제주 러닝 코스 '+COURSES.length+'곳',
-  `<div class="lab">지역</div>${chips(AREAS,f.area,'setCfArea').replace('class="chips"','class="chips scr"')}
-   <div class="lab">테마</div>${chips(THEMES,f.sc,'setCfSc').replace('class="chips"','class="chips scr"')}
-   <div class="lab">거리</div>${chips(KMS,f.km,'setCfKm').replace('class="chips"','class="chips scr"')}
-   <div class="lab">난이도</div>${chips(LVS,f.lv,'setCfLv').replace('class="chips"','class="chips scr"')}
-   <div class="ask" style="font-size:18px;display:flex;justify-content:space-between;align-items:center">${l.length}곳${on?`<button class="chip" onclick="S.cf={area:'전체',sc:'전체',km:'전체',lv:'전체'};route()">조건 초기화</button>`:''}</div>
-   ${l.length?l.map(courseCard).join(""):say(none,"rest")}
-   <div class="note">대표 사진은 코스별 실제 사진이 아니라 테마 예시 사진이에요. ${INFO_NOTE}</div>`,{back:1,tab:'#/main'})},
+ courses(){const f=S.cf,ALL='전체',K=[['area','지역',[ALL].concat([...new Set(COURSES.map(c=>c.area))]),'setCfArea'],['sc','테마',[ALL,'해안길','숲길','오름','마을길'],'setCfSc'],['km','거리',[ALL,'3km 이하','3~5km','5~10km','10km 이상'],'setCfKm'],['lv','난이도',[ALL,'쉬움','보통','어려움'],'setCfLv'],['shape','형태',[ALL,'순환','왕복','편도'],'setCfShape']];
+  const ok=(c,k)=>!f[k]||f[k]===ALL||(k==='km'?kmOk(c,f.km):k==='lv'?c.lvn===f.lv:c[k]===f[k]),on=K.filter(([k])=>f[k]&&f[k]!==ALL);
+  const l=COURSES.filter(c=>K.every(([k])=>ok(c,k))).sort((a,b)=>a.km-b.km||a.lv-b.lv),op=K.find(([k])=>k===S.fo);
+  // 결과가 없으면 고른 조건을 가장 많이 만족하는 코스부터 3곳
+  const sim=l.length?[]:COURSES.map(c=>({c,h:on.filter(([k])=>ok(c,k)),x:on.filter(([k])=>!ok(c,k))})).filter(o=>o.h.length).sort((a,b)=>b.h.length-a.h.length||a.c.km-b.c.km).slice(0,3);
+  shell('코스 탐색','제주 러닝 코스 '+COURSES.length+'곳',
+  `<div class="fbar">${K.map(([k,n])=>`<button class="fb ${f[k]&&f[k]!==ALL?'on':''} ${S.fo===k?'op':''}" aria-expanded="${S.fo===k}" onclick="cfOpen('${k}')">${n}</button>`).join('')}</div>
+   ${op?`<div class="fpan">${chips(op[2],f[op[0]]||ALL,op[3])}</div>`:''}
+   ${on.length?`<div class="fsel">${on.map(([k,n,,fn])=>`<button class="fc" aria-label="${n} ${f[k]} 조건 빼기" onclick="${fn}('${ALL}')">${f[k]}<i>✕</i></button>`).join('')}<button class="link" onclick="cfReset()">조건 초기화</button></div>`:''}
+   <div class="fcnt"><b>코스 ${l.length}곳</b><button class="link" onclick="go('#/jmap')">지도로 보기</button></div>
+   ${l.length?l.map(c=>courseCard(c)).join(''):`<div class="empty"><b>조건에 모두 맞는 코스가 없어요</b><span>${sim.length?'조건이 비슷한 코스를 대신 골랐어요.':'조건을 한두 개 풀어 보세요.'}</span></div>${sim.map(o=>courseCard(o.c,'다른 조건 · '+o.x.map(([k,n])=>n+' '+(k==='km'?o.c.km+'km':k==='lv'?o.c.lvn:o.c[k])).join(', '))).join('')}`}
+   <div class="note">사진은 코스의 실제 모습이 아닌 테마 예시 사진이에요. 편의시설과 누적 고도는 현장 확인 전이에요. ${INFO_NOTE}</div>`,{back:1,tab:'#/main'})},
  /* ===== 러닝 스테이션 ===== */
- stations(){const F=S.stf||'전체',cur=S.sel&&C(S.sel),all=STATIONS,l=all.filter(s=>F==='전체'||PT[stStatus(s)][0]===F||(F==='시설 있음'&&AMEN.some(([k])=>(s.amen||{})[k]===true)));
+ stations(){const F=S.stf||'전체',cur=S.sel&&C(S.sel),all=STATIONS,l=all.filter(s=>F==='전체'||PT[stStatus(s)][0]===F||(F==='시설 있음'&&AMEN.some(([k])=>amVal(s,k)===true)));
   const rec=cur?stNear(cur):[];
-  const pins=l.map(s=>{const p=s.pos||[180,100],st=stStatus(s),col=st==='partner'?'#2f7a70':st==='planned'?'#c9854a':'#7b8782';return `<g class="jpin" role="button" tabindex="0" aria-label="${esc(s.name)}" onclick="go('#/station/${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('#/station/${s.id}')}"><rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="7" fill="${col}" stroke="#fff" stroke-width="2.5"/><text class="em" x="${p[0]}" y="${p[1]+4}">📍</text><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="transparent"/></g>`}).join('');
+  const pins=l.map(s=>{const p=s.pos||[180,100],st=stStatus(s),col=st==='partner'?'#2f7a70':st==='planned'?'#c9854a':st==='unk'?'#8a7d58':'#7b8782';return `<g class="jpin" role="button" tabindex="0" aria-label="${esc(s.name)}" onclick="go('#/station/${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('#/station/${s.id}')}"><rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="7" fill="${col}" stroke="#fff" stroke-width="2.5"/><text class="em" x="${p[0]}" y="${p[1]+4}">📍</text><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="transparent"/></g>`}).join('');
   const svg=`<svg class="jmap" viewBox="0 0 360 200" role="group" aria-label="제주 전도. 러닝 스테이션 위치">${JBASE}${pins}</svg>`;
   shell('러닝 스테이션','달리다 쉬어 가는 거점',
   `<div class="mapwrap" style="min-height:0;flex:none">${svg}</div>
-   <div class="jleg"><span><i style="background:#2f7a70"></i>제휴 업체 있음</span><span><i style="background:#c9854a"></i>제휴 예정</span><span><i style="background:#7b8782"></i>일반 시설</span></div>
+   <div class="jleg"><span><i style="background:#2f7a70"></i>제휴 업체 있음</span><span><i style="background:#c9854a"></i>제휴 예정</span><span><i style="background:#7b8782"></i>일반 시설</span><span><i style="background:#8a7d58"></i>확인 전</span></div>
    ${cur?`<div class="card cur"><b>🏃 선택한 코스 · ${esc(cur.name)}</b><span class="meta">${rec.length?'가까운 스테이션 '+rec.length+'곳: '+rec.map(s=>esc(s.name)).join(', '):'가까운 스테이션이 아직 등록되지 않았어요.'}</span></div>${rec.map(stCard).join('')}`:''}
-   <div class="lab">전체 스테이션</div>${chips(['전체','제휴 업체','제휴 예정','일반 주변 시설','시설 있음'],F,'setStf').replace('class="chips"','class="chips scr"')}
-   ${l.length?l.filter(s=>!rec.includes(s)).map(stCard).join(''):say('조건에 맞는 스테이션이 없어요. 다른 조건을 골라 보세요.','rest')}
-   <div class="note">스테이션 위치·시설·제휴는 출시 전 샘플이에요. 실제 확인된 제휴는 "제휴 업체"로, 아직 확인 전이면 "제휴 예정"이나 "일반 주변 시설"로 구분해요.</div>`,{back:1,tab:'#/main'})},
- station(id){const s=stOf(id);if(!s){tabGo('#/stations');return}const p=s.pos||[180,100];
-  const shops=['partner','planned','general'].map(k=>{const l=(s.shops||[]).filter(x=>ptOf(s,x)===k);return l.length?`<div class="lab" style="margin:6px 0 2px">${PT[k][0]}</div>${l.map(x=>`<div><b>${x.type==='food'?'🍽️':'☕'} ${esc(x.name)}</b>${k==='partner'&&x.perk?`<span class="meta">🎟️ ${esc(x.perk)}</span>`:k==='planned'?'<span class="meta">제휴를 협의 중이에요. 혜택은 아직 없어요.</span>':''}</div>`).join('')}`:''}).join('');
-  const hasP=(s.shops||[]).some(x=>ptOf(s,x)==='partner');
-  const near=(s.courses||[]).map(i=>COURSES.find(c=>c.id===i)).filter(Boolean);
+   <div class="lab">전체 스테이션</div>${chips(['전체','제휴 업체','제휴 예정','일반 주변 시설','시설 있음','제휴 확인 전'],F,'setStf').replace('class="chips"','class="chips scr"')}
+   ${l.length?l.filter(s=>!rec.includes(s)).map(stCard).join(''):'<div class="empty"><b>아직 확인된 스테이션이 없어요</b><span>현장 확인을 마친 곳부터 이 조건에 나와요.</span></div>'}
+   <div class="note">스테이션은 출시 전 샘플이에요. 현장에서 확인한 시설과 제휴만 "제공", "제휴 업체"로 보여 드려요.</div>`,{back:1,tab:'#/main'})},
+ station(id){const s=stOf(id);if(!s){tabGo('#/stations');return}const p=s.pos||[180,100],NA='<span class="na">확인 전</span>',ok=!!s.ck,has=ok&&typeof s.lat==='number'&&typeof s.lon==='number';
+  const shops=['partner','planned','general','unk'].map(k=>{const l=(s.shops||[]).filter(x=>ptOf(s,x)===k);return l.length?`<div class="lab">${PT[k][0]}</div>${l.map(x=>`<div><b>${x.type==='food'?'🍽️':'☕'} ${esc(x.name)}</b>${k==='partner'&&x.perk?`<span class="meta">🎟️ ${esc(x.perk)}</span>`:k==='planned'?'<span class="meta">제휴를 협의 중이에요. 혜택은 아직 없어요.</span>':''}</div>`).join('')}`:''}).join('');
+  const hasP=(s.shops||[]).some(x=>ptOf(s,x)==='partner'),near=(s.courses||[]).map(i=>COURSES.find(c=>c.id===i)).filter(Boolean);
+  const sights=near.flatMap(c=>spotsOf(c).filter(x=>x.type==='sight')).slice(0,4);
   shell(s.name,s.area+' · 러닝 스테이션',
-  `<div class="scene ph" role="img" aria-label="러닝 스테이션 예시 사진"><img src="${stPhoto(s)}" alt=""><span class="scap">${esc(s.area)} · 러닝 스테이션</span><span class="snote">예시 사진이에요 (실제 스테이션이 아니에요)</span></div>
-   <div class="gb"><div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${esc(s.name)}의 대략적인 위치">${JBASE}<rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="7" fill="#2f7a70" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+4}" font-size="11" text-anchor="middle">📍</text></svg></div><span class="meta">${FKB(s)} 약식 지도에서의 대략적인 자리예요. 실제 위치는 ${s.ck?'확인 '+esc(s.ck):'미등록 · 정보 확인 필요'}.</span></div>
-   <div class="gh">편의시설 ${FKB(s)}</div><div class="gb">${amenRow(s)}${s.amenNote?`<span class="meta">${esc(s.amenNote)}</span>`:''}<span class="meta">운영 시간 · ${s.hours?esc(s.hours):'<span class="na">미등록 · 정보 확인 필요</span>'}</span></div>
-   <div class="gh">주변 카페 · 식당 ${FKB(s)}</div><div class="gb">${shops||'<span class="na">미등록 · 정보 확인 필요</span>'}</div>
-   <div class="gh">러닝 인증 혜택 ${FKB(s)}</div><div class="gb">${hasP?'<span class="meta">제휴 업체에서 러닝 인증 혜택을 받을 수 있어요. 위 "제휴 업체" 항목을 확인하세요.</span>':'<span class="meta">아직 확인된 제휴 혜택이 없어요. "제휴 예정"과 "일반 주변 시설"에는 혜택이 없어요.</span>'}</div>
-   <div class="gh">가까운 코스</div>${near.length?near.map(courseCard).join(''):'<div class="gb"><span class="na">미등록 · 정보 확인 필요</span></div>'}
-   <div class="note">${s.fake?'이 스테이션과 업체는 출시 전 샘플이에요. 실제 제휴나 혜택이 아니에요.':'확인한 정보예요. 가기 전에 운영 여부를 다시 확인하세요.'}</div>`,{back:1,tab:'#/main'})},
+  `<div class="scene ph" role="img" aria-label="러닝 스테이션 예시 사진"><img src="${stPhoto(s)}" alt=""><span class="scap">${esc(s.area)}</span><span class="snote">예시 사진 (실제 스테이션이 아니에요)</span></div>
+   ${s.fake?'<div class="vinfo">출시 전 샘플 스테이션<small>주소·시설·제휴를 아직 확인하지 않았어요. 확인을 마치면 이 화면이 실제 정보로 바뀌어요.</small></div>':''}
+   <div class="gh">방문 정보</div><div class="gb"><dl class="inf"><div><dt>주소</dt><dd>${ok&&s.addr?esc(s.addr):NA}</dd></div><div><dt>운영 시간</dt><dd>${ok&&s.hours?esc(s.hours):NA}</dd></div><div><dt>연락처</dt><dd>${ok&&/^[0-9-]+$/.test(s.tel||'')?`<a href="tel:${s.tel}">${s.tel}</a>`:NA}</dd></div></dl>
+   ${has?`<a class="btn sm" target="_blank" rel="noopener" href="https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lon}">길 찾기</a>`:'<button class="btn sm" disabled>길 찾기 · 위치 확인 후 열려요</button>'}</div>
+   <div class="gh">시설</div><div class="gb">${amenRow(s)}${ok&&s.amenNote?`<span class="meta">${esc(s.amenNote)}</span>`:''}</div>
+   <div class="gh">지도 ${FKB(s)}</div><div class="gb"><div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${esc(s.name)}의 대략적인 위치">${JBASE}<rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" rx="6" fill="#2f7a70" stroke="#fff" stroke-width="2.500"/><text class="em" x="${p[0]}" y="${p[1]+4}" font-size="11">📍</text></svg></div><span class="meta">제주에서 어느 쪽인지 보여 주는 약식 지도예요. 실제 위치는 ${ok?'확인 '+esc(s.ck):'확인 전이에요'}.</span></div>
+   <div class="gh">이 스테이션에서 달릴 코스</div>${near.length?near.map(c=>courseCard(c)).join(''):`<div class="gb">${NA}</div>`}
+   <div class="gh">주변 카페 · 식당 ${FKB(s)}</div><div class="gb">${shops||NA}<span class="meta">${hasP?'제휴 업체에서 러닝 인증 혜택을 받을 수 있어요.':'확인된 제휴 혜택이 아직 없어요.'}</span></div>
+   ${sights.length?`<div class="gh">함께 들를 곳 ${sights.some(x=>x.fake)?'<span class="fk">샘플</span>':''}</div><div class="gb">${sights.map(x=>`<div><b>${esc(x.name)}</b><span class="meta">${esc(x.note||'')}</span></div>`).join('')}</div>`:''}
+   <button class="btn o" onclick="go('#/stories/half')">반나절 여행 일정 보기</button>`,{back:1,tab:'#/main'})},
  /* ===== 여행 콘텐츠: 계절별 · 감성 러닝 · 반나절 여행 ===== */
  stories(){const t=['season','mood','half'].includes(S.st)?S.st:'season',seg=[['season','계절별'],['mood','감성 러닝'],['half','반나절 여행']].map(([k,n])=>`<button class="${t===k?'on':''}" onclick="setSt('${k}')">${n}</button>`).join('');
   let body='';
   if(t==='season'){const k=SEASONS[S.ss]?S.ss:'봄',d=SEASONS[k],l=COURSES.filter(d.f).sort((a,b)=>a.km-b.km||a.lv-b.lv);
-   body=`${chips(Object.keys(SEASONS),k,'setSs')}<div class="card cur"><b>${d.ico} ${k} · ${d.line}</b><span class="meta">${d.why}</span></div>${l.length?l.map(courseCard).join(''):say('이 조건에 맞는 코스가 아직 없어요.','rest')}
+   body=`${chips(Object.keys(SEASONS),k,'setSs')}<div class="card cur"><b>${d.ico} ${k} · ${d.line}</b><span class="meta">${d.why}</span></div>${l.length?l.map(c=>courseCard(c)).join(''):say('이 조건에 맞는 코스가 아직 없어요.','rest')}
     <div class="note">계절 풍경·꽃·단풍 같은 볼거리는 확인된 정보가 없어서 다루지 않았어요. 코스의 거리·난이도·테마만으로 고른 추천이에요.</div>`}
   else if(t==='mood'){body=Object.keys(MOODS).map(k=>{const d=MOODS[k],l=COURSES.filter(d.f).sort((a,b)=>a.km-b.km||a.lv-b.lv);
-    return `<div class="lab">${d.ico} ${k}</div><div class="meta" style="margin:-4px 2px 2px">${d.line}</div>${l.length?`<div class="meta" style="margin:0 2px 4px;font-size:12px">${d.why}</div>${l.map(courseCard).join('')}`:`<div class="card"><b>준비 중이에요</b><span class="meta">${d.soon||''}</span></div>`}`}).join('')+`<div class="note">${INFO_NOTE}</div>`}
+    return `<div class="lab">${d.ico} ${k}</div><div class="meta" style="margin:-4px 2px 2px">${d.line}</div>${l.length?`<div class="meta" style="margin:0 2px 4px;font-size:12px">${d.why}</div>${l.map(c=>courseCard(c)).join('')}`:`<div class="card"><b>준비 중이에요</b><span class="meta">${d.soon||''}</span></div>`}`}).join('')+`<div class="note">${INFO_NOTE}</div>`}
   else{const AR=[...new Set(COURSES.map(c=>c.area))];body=AR.map(a=>{const c=COURSES.filter(x=>x.area===a).sort((x,y)=>x.lv-y.lv||Math.abs(x.km-5)-Math.abs(y.km-5))[0];
     return `<div class="lab">${a}</div><div class="card"><div class="ctags"><span>${c.sc}</span><span>${c.lvn}</span></div><b>${c.name}</b>${halfPlan(c)}<button class="btn o" onclick="selCourse('${c.id}')">코스 자세히 보기</button></div>`}).join('')+`<div class="note">지역마다 가장 쉽고 5km에 가까운 코스를 골라 짠 제안이에요. 카페·식당 이름은 출시 전 샘플이에요.</div>`}
   shell('여행 콘텐츠','러닝과 함께하는 제주 여행',`<div class="seg" style="grid-template-columns:repeat(3,1fr)">${seg}</div>${body}`,{back:1,tab:'#/main'})},
@@ -967,16 +1107,17 @@ const R={
    <div class="ask" style="font-size:21px">어디서 달릴까요?</div>
    ${chips(['전체','제주시','애월','함덕·조천','서귀포'],S.area,'setArea')}
    <div class="lab">거리</div>${chips(['3km','5km','8km','10km'],S.km+'km','setKm')}
-   <div class="lab">풍경</div>${chips(['해안길','오름','숲길','상관없어요'],S.sc,'setSc')}
+   <div class="lab">풍경</div>${chips(['해안길','오름','숲길','마을길','상관없어요'],S.sc,'setSc')}
    <div class="lab">난이도</div>${chips(['쉬움','보통','어려워도 좋아요'],S.lvf,'setLvf')}
+   <div class="lab">이동 수단</div>${chips(['렌터카','대중교통','걸어서','상관없어요'],S.tr,'setTr')}
    <div class="spacer"></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
    <button class="btn" onclick="go('#/results')">이 조건으로 코스 볼래요</button>
    <button class="btn o" onclick="go('#/courses')">전체 코스 ${COURSES.length}곳 보기</button>
-   <div class="note">코스·시간·날씨는 출시 전 샘플 데이터이고, 위치는 실제로 읽지 않습니다.</div>`,{tab:'#/'})},
+   <div class="note">코스·시간·날씨는 출시 전 샘플 데이터이고, 추천에는 위치를 쓰지 않아요. 이동 수단은 풍경으로만 가늠해요(버스 노선 정보 아님).</div>`,{tab:'#/'})},
  results(){const l=pick(),rank={};l.forEach((c,i)=>rank[c.id]=i+1);if(l.length&&!l.find(c=>c.id===S.sel))S.sel=l[0].id;
-  const list=l.length?l.map((c,i)=>`<div class="card ${c.id===S.sel?'sel':''}" onclick="selCourse('${c.id}')"><b><span class="rk">${i+1}</span>${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}</span></div>`).join(''):say('딱 맞는 길이 없어요. 거리나 난이도를 조금 바꿔 볼까요? 전체 코스에서 직접 골라 볼 수도 있어요.','rest');
-  shell('오늘의 길',(S.area==='전체'?'제주 전체':S.area)+' · '+S.km+'km 안팎',
+  const list=l.length?l.map((c,i)=>courseCard(c,`<b class="rk">${i+1}</b>${whyOf(c)}`)).join(''):say('딱 맞는 길이 없어요. 거리나 난이도를 조금 바꿔 볼까요? 전체 코스에서 직접 골라 볼 수도 있어요.','rest');
+  shell('오늘의 추천',(S.area==='전체'?'제주 전체':S.area)+' · '+S.km+'km 안팎',
   `<div class="ask" style="font-size:20px">오늘 달리기 좋은 길 ${l.length}곳이에요</div>${say('조건에 맞는 순서로 골랐어요. 마음에 드는 길을 눌러 보세요.')}
    <div class="seg"><button class="${S.view==='list'?'on':''}" onclick="setView('list')">목록으로 보기</button><button class="${S.view==='map'?'on':''}" onclick="setView('map')">풍경으로 보기</button></div>
    ${S.view==='map'&&l.length?(()=>{const c=C(S.sel);return `<div class="chips">${l.map((x,i)=>`<button class="chip ${x.id===S.sel?'on':''}" onclick="prevSel('${x.id}')">${i+1}. ${x.name.length>9?x.name.slice(0,9)+'…':x.name}</button>`).join('')}</div>${scene(c)}<div class="card sel" onclick="selCourse('${c.id}')"><b><span class="rk">${rank[c.id]||'-'}</span>${c.name}</b><span class="meta">${c.km}km · ${c.lvn} · 약 ${c.min}분 · ${c.sc}</span><span class="meta" style="color:var(--sea-d);font-weight:700">눌러서 자세히 보기 →</span></div>`})():list}
@@ -994,36 +1135,35 @@ const R={
   if(c.sc==='오름')cau.push('정상부는 바람이 세고 시야가 달라질 수 있어요. 무리하지 마세요.');
   if(c.lv>=2||c.km>=10)cau.push('거리가 길거나 힘든 코스예요. 중간에 걸어도 괜찮아요.');
   cau.push('어지럽거나 아프면 바로 멈추고, 위급하면 119에 연락하세요.');
-  const pin=JMAP_POS[c.id],rt=(c.vx&&JMAP_POS[c.id])?vroute(c):"",col=c.lv===0?'#2f7a70':c.lv===1?'#c9854a':'#a5483a';
-  const map=pin?`<div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${c.name}의 대략적인 위치">${JBASE}<g><circle class="ring" cx="${pin[0]}" cy="${pin[1]}" r="12" stroke="${col}" style="display:block;fill:none;stroke-width:2.5;animation:ringp 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center"/><circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="${col}" stroke="#fff" stroke-width="3"/>${rt}<text x="${pin[0]}" y="${pin[1]+4}" font-size="11" text-anchor="middle" style="pointer-events:none">${({'해안길':'🌊','오름':'⛰️','숲길':'🌲'})[c.sc]||'🏃'}</text></g></svg></div>`:'';
+  const pin=JMAP_POS[c.id],col=c.lv===0?'#2f7a70':c.lv===1?'#c9854a':'#a5483a',R0=rtOf(c),RS=R0?rtStat(R0):null,d=doneMap()[c.id],t=tourOf(c),haz=(R0&&R0.haz)||[],start=`<button class="btn" onclick="startRun('${c.id}')">이 코스로 달릴래요</button>`;
+  const map=pin?`<div class="gmap"><svg class="jmap" viewBox="0 0 360 200" role="img" aria-label="제주 전도에서 ${c.name}의 대략적인 위치">${JBASE}<circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="${col}" stroke="#fff" stroke-width="3"/><text class="em" x="${pin[0]}" y="${pin[1]+4}" font-size="11">${({'해안길':'🌊','오름':'⛰️','숲길':'🌲','마을길':'🏘️'})[c.sc]||'🏃'}</text></svg></div>`:'';
   shell(c.name,c.area+' · '+c.sc,
-  `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진이에요 (코스 실제 모습이 아니에요)</span></div>
-   ${say(c.desc)}
-   ${(()=>{const d=doneMap()[c.id];return `<div class="gb" style="flex-direction:row;align-items:center;gap:12px"><div class="bdg" style="width:56px">${badgeSvg(c,!!d)}</div><div><b>${d?'✓ 완주했어요 · '+d.n+'번':'아직 완주 전이에요'}</b><span class="meta">${d?'이 코스 배지를 받았어요.':'달린 뒤 "끝까지 달렸어요"를 눌러 완주를 남겨요.'} <a href="#/passport" onclick="event.preventDefault();go('#/passport')">러닝 여권 보기</a></span></div></div>`})()}
-   ${(()=>{const t=tourOf(c);return t?`<div class="gh">관광지 할인권 ${t.fake?'<span class="fk">샘플</span>':''}</div>${tourCard(t,!!doneMap()[c.id])}`:''})()}
-   <div class="gh">한눈에 보기</div>
-   <div class="gb"><dl>
-    <div><dt>총 거리</dt><dd>${c.km}km</dd></div><div><dt>예상 소요 시간</dt><dd>약 ${c.min}분</dd></div>
-    <div><dt>난이도</dt><dd>${c.lvn}</dd></div><div><dt>코스 유형</dt><dd>${c.sc}</dd></div>
-    <div><dt>지역</dt><dd>${c.area}</dd></div><div><dt>노면</dt><dd>${c.surface}</dd></div>
-    <div class="wide"><dt>오르막</dt><dd>${c.up}</dd></div></dl></div>
+  `<div class="scene ph" role="img" aria-label="${c.sc} 예시 사진"><img src="${cphoto(c)}" alt=""><span class="scap">${c.area} · ${c.sc}</span><span class="snote">예시 사진 (코스 실제 모습이 아니에요)</span></div>
+   <p class="lead">${c.desc}</p>
+   <div class="ctags"><span>${c.shape}형</span><span>${c.lvn}</span>${doneTag(c)}</div>
+   <div class="kst"><div><b>${RS?RS.km:c.km}<small>km</small></b><span>총거리</span></div><div><b>${c.min}<small>분</small></b><span>예상 시간</span></div><div>${RS&&RS.gain!=null?`<b>${RS.gain}<small>m</small></b>`:'<b class="no">확인 전</b>'}<span>누적 고도</span></div></div>
+   ${start}
+   <div class="gh">코스 지도</div><div class="gb">${routeBox(c)}</div>
+   <div class="gb">${map}<span class="meta">제주에서 어느 쪽인지 보여 주는 약식 지도예요. 핀 자리는 대략적인 샘플이에요.</span></div>
    <div class="gh">출발 · 도착 ${FK}</div>
-   <div class="gb"><dl><div><dt>🚩 출발지</dt><dd>${V("from")}</dd></div><div><dt>🏁 도착지</dt><dd>${V("to")}</dd></div></dl></div>
-   <div class="gh">코스 지도 ${FK}</div>
-   <div class="gb">${map}<span class="meta">${c.vx?"지도의 점선 경로와 🚩 출발점은 <b>모양만 보여 주는 샘플</b>이에요. 실제 길과 달라요.":"위 지도는 제주 전체에서 이 코스가 있는 <b>대략적인 자리</b>예요. 달리는 길(경로)은 "+NA}</span></div>
-   <div class="gh">코스의 특징과 추천 포인트</div>
-   <div class="gb"><span class="meta">${c.desc}</span>${rec.length?`<span class="meta">🎒 어울리는 장비 · ${rec.join(' · ')} <a href="#/gear" onclick="event.preventDefault();go('#/gear')">장비 탭에서 고르기</a></span>`:''}${(c.best||[]).length?`<span class="meta">🌅 추천 시간대 · ${c.best.join(", ")} <span class="fk">샘플</span></span>`:""}${c.pl.length?`<div class="ctags">${c.pl.map(p=>`<span>${p}</span>`).join('')}</div><span class="meta">코스 이름에 나오는 장소예요. 위치와 볼거리는 확인 전이에요.</span>`:''}</div>
+   <div class="gb"><dl class="inf"><div><dt>출발지</dt><dd>${V("from")}</dd></div><div><dt>도착지</dt><dd>${V("to")}</dd></div><div><dt>코스 형태</dt><dd>${c.shape}형</dd></div></dl></div>
+   <div class="gh">노면과 경사</div>
+   <div class="gb"><dl class="inf"><div><dt>노면</dt><dd>${c.surface}</dd></div><div><dt>오르막</dt><dd>${c.up}</dd></div><div><dt>최대 경사도</dt><dd>${RS&&RS.max!=null?RS.max+'% (100m 구간)':'<span class="na">확인 전</span>'}</dd></div></dl></div>
+   <div class="gh">위험 구간과 주의 사항</div>
+   <div class="gb"><dl class="inf"><div><dt>위험 구간</dt><dd>${haz.length?haz.map(h=>esc(h.at)+' · '+esc(h.note)).join('<br>'):'<span class="na">현장 확인 전</span>'}</dd></div></dl><ul class="cau">${cau.map(t=>`<li>${t}</li>`).join('')}</ul><span class="meta">노면·거리·난이도에서 이끌어 낸 일반 안내예요. 현장 상황은 다를 수 있어요.</span></div>
+   <div class="gh">완주 인증 방법</div>
+   <div class="gb"><div class="prow"><div class="bdg">${badgeSvg(c)}</div><div><b>${d?(d.v?'인증 완주 '+d.v+'번':'직접 체크 '+d.n+'번 · 인증 전'):'아직 달리기 전이에요'}</b><span class="meta"><a href="#/passport" onclick="event.preventDefault();go('#/passport')">러닝 여권 보기</a></span></div></div>
+    <ol class="stp"><li>달리기 화면에서 <b>GPS로 거리 재기</b>를 켜요.</li><li>코스 거리의 80%(${fnum(c.km*GPS_RATE)}km) 이상 움직여요.</li><li><b>끝까지 달렸어요</b>를 누르면 배지와 완주 인증서를 받아요.</li></ol>
+    <span class="meta">GPS를 켜지 않으면 ‘직접 체크’로 남고 완주로 세지 않아요. 스테이션 QR 인증은 준비 중이에요.</span></div>
+   ${t?`<div class="gh">관광지 할인권 ${t.fake?'<span class="fk">샘플</span>':''}</div>${tourCard(t,!!d)}`:''}
    <div class="gh">화장실 · 주차장 ${FK}</div>
-   <div class="gb"><dl><div><dt>🚻 화장실</dt><dd>${V("toilet")}</dd></div><div><dt>🅿️ 주차장</dt><dd>${V("park")}</dd></div></dl></div>
+   <div class="gb"><dl class="inf"><div><dt>화장실</dt><dd>${V("toilet")}</dd></div><div><dt>주차장</dt><dd>${V("park")}</dd></div></dl>${c.vx&&!c.ck?'<span class="meta">샘플 문구예요. 실제로 있는지는 현장 확인 전이에요.</span>':''}</div>
    ${stNearBlock(c)}
    ${spotBlock(c)}
-   <div class="gh">러닝 시 주의사항</div>
-   <div class="gb"><ul class="cau">${cau.map(t=>`<li>${t}</li>`).join('')}</ul><span class="meta">코스의 노면·거리·난이도에서 이끌어 낸 일반 안내예요. 현장 상황은 다를 수 있어요.</span></div>
+   ${rec.length||(c.best||[]).length?`<div class="gh">추천 포인트</div><div class="gb">${rec.length?`<span class="meta">어울리는 장비 · ${rec.join(' · ')} <a href="#/gear" onclick="event.preventDefault();go('#/gear')">장비 고르기</a></span>`:''}${(c.best||[]).length?`<span class="meta">추천 시간대 · ${c.best.join(", ")} <span class="fk">샘플</span></span>`:""}</div>`:''}
    <div class="gh">반나절 여행 제안</div><div class="gb">${halfPlan(c)}</div>
    ${infoTag(c)}
-   <div class="spacer"></div>
-   <button class="btn" onclick="S.rain=false;S.runStart=0;go('#/run')">이 코스로 달릴래요</button>
-   <div class="row"><button class="btn o" onclick="go('#/gear')">러닝화부터 챙길래요</button><button class="btn o" onclick="S.from='detail';go('#/map')">근처 쉴 곳 보기</button></div>`,{back:1,tab:'#/'})},
+   <div class="row"><button class="btn o" onclick="go('#/gear')">장비 챙기기</button><button class="btn o" onclick="S.from='detail';go('#/map')">근처 쉴 곳</button></div>`,{back:1,tab:'#/'})},
 
  gear(){const sent=S.gear,c=C(S.sel);
   const rec=id=>({rain:S.weather==='비',cap:S.weather==='맑음',knee:c.lv>=1,belt:c.km>=8,vest:c.km>=8})[id];
@@ -1073,15 +1213,15 @@ const R={
    <button class="btn a" onclick="kitApply()" ${on.length?'':'disabled'}>이 꾸러미로 담을래요</button>
    <div class="note">추천은 정해 둔 규칙으로 계산해요. 장비·가격·장소는 출시 전 샘플 정보예요. '확인 필요' 표시는 효과나 추천 기준이 실제와 다를 수 있어 확인이 필요한 장비예요.</div>`,{back:1,tab:'#/gear'})},
 /* ===== ② 달리는 중: 타이머 + 달리는 조랑이 + 응원 ===== */
- run(){const c=C(S.sel);if(!S.runStart){S.runStart=Date.now();S.aiCheers=null;S.aiKey='';S.aiStage=0}
+ run(){const c=C(S.runStart&&S.runId?S.runId:S.sel);if(!S.runStart){S.runStart=Date.now();S.runId=c.id;S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
-  `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간 (거리·속도 숫자는 보여 드리지 않아요)</div>
+  `<div class="center timer" id="tm">00:00</div><div class="center hint">달린 시간</div><div id="gpsbox"></div>
    <div class="track">${(S.rain||S.weather==='비')?'<img class="runner" src="images/main.png" alt="달리는 조랑이">':ponyPw('runner')}</div>
    ${say('천천히, 숨 고르면서 가요.','run','runsay')}<div class="src" id="cheerSrc"></div>
    <div class="big3"><button class="btn a" onclick="S.rain=true;S.from='run';go('#/map')">☂️ 쉴 곳 찾기</button>
    <button class="btn o" onclick="S.rain=true;go('#/results')">🔄 코스 바꾸기</button>
    <button class="btn stop" onclick="stopSheet()">🏁 그만하기</button></div>
-   <div class="center hint">그만해도 괜찮아요. 오늘의 기록으로 남겨요.</div>`,{notab:1});
+   <div class="center hint">그만해도 괜찮아요. 오늘의 기록으로 남겨요.</div>`,{notab:1});gpsDraw();
   const RC=['천천히, 숨 고르면서 가요.','잘하고 있어요. 어깨 힘을 빼고요.','바다 냄새 한 번 맡아 볼까요?','물 한 모금 어때요?','좋아요, 이 느낌 그대로요!'];
   const iv=(window.RUNJEJU_AI&&RUNJEJU_AI.cheerIntervalSec)||15,pool=()=>S.aiCheers&&S.aiCheers.length?S.aiCheers:RC;
   clearInterval(TI);const tick=()=>{const tm=$('#tm');if(!tm){clearInterval(TI);return}const s=Math.floor((Date.now()-S.runStart)/1000);tm.textContent=fmt(s);if(cheerStage(c)!==S.aiStage&&!S.aiBusy)askCheers(c,RC);const b=$('#runsay');if(b&&s>0&&s%iv===0){const p=pool();b.textContent=p[(s/iv)%p.length]}};
@@ -1110,7 +1250,7 @@ const R={
   const hint=tab==='coupon'?'관광지·가게에서 쓰는 할인권이에요. 지금은 출시 전 샘플이라 쓸 수 없어요.':'앱 안에서만 쓰는 보상이에요. 꾸미기 아이템은 내 조랑이에게 입힐 수 있어요.';
   shell('보상함','내가 받은 보상',
   `${acct()}${seg}${say(hint,'hi')}
-   ${tab==='coupon'&&TOURS.length?`<div class="lab">🏞️ 관광지 할인권 ${nT}/${TOURS.length} · 코스를 완주하면 받아요</div>${[...TOURS].sort((a,b)=>(doneMap()[b.course]?1:0)-(doneMap()[a.course]?1:0)).map(t=>tourCard(t,!!doneMap()[t.course])).join("")}<div class="lab">☕ 카페·식당 할인권</div>`:''}
+   ${tab==='coupon'&&TOURS.length?`<div class="lab">🏞️ 관광지 할인권 ${nT}/${TOURS.length} · 코스를 달리면 받아요</div>${[...TOURS].sort((a,b)=>(doneMap()[b.course]?1:0)-(doneMap()[a.course]?1:0)).map(t=>tourCard(t,!!doneMap()[t.course])).join("")}<div class="lab">☕ 카페·식당 할인권</div>`:''}
    ${wait.length?`<div class="lab">고르지 않은 보상 ${wait.length}개</div>${wait.map(pend).join('')}`:''}
    ${list.length?`<div class="lab">${tab==='coupon'?'받은 할인권':'받은 배지·아이템'}</div>${list.map(item).join('')}`:`<div class="note" style="text-align:center">${S.mode==='user'?(tab==='coupon'?'아직 받은 할인권이 없어요.':'아직 받은 배지·아이템이 없어요.'):'로그인하고 달리면 보상을 받을 수 있어요. 로그인 없이는 기록과 보상이 남지 않아요.'}</div>`}
    <div class="spacer"></div>${S.mode==='user'&&tab==='virtual'?`<button class="btn a" onclick="go('#/dress')">🎀 내 조랑이 꾸미기</button>`:''}<button class="btn" onclick="tabGo('#/main')">코스 보러 갈래요</button>
@@ -1120,15 +1260,17 @@ const R={
  passport(){const st=passStats(),total=COURSES.length,user=S.mode==='user';
   shell('제주 러닝 여권','내 러닝 기록',
   `<div class="pcover"><small>RUN JEJU PASSPORT</small><b>제주 러닝 여권</b><span>${user?'로그인한 러너':'로그인 없이 쓰는 중'}</span></div>
-   <div class="gst"><div class="gs"><b>${st.km}km</b><small>누적 거리</small></div><div class="gs"><b>${st.courses}/${total}</b><small>완주 코스</small></div><div class="gs"><b>${st.runs}번</b><small>달린 횟수</small></div></div>
-   ${user?'':'<div class="note">로그인 없이 쓰면 이 화면을 닫을 때 기록이 사라져요. 로그인하면 기록과 배지가 서버에 남아요.</div>'}
-   <div class="gh">코스 배지 ${st.courses}/${total}</div>
-   <div class="bgrid">${COURSES.map(c=>{const on=!!st.m[c.id];return `<div class="bi ${on?'on':''}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c,on)}</div><small>${esc(c.name)}</small></div>`}).join('')}</div>
-   <div class="gh">내가 완주한 코스</div>
-   ${st.courses?COURSES.map(passRow).join(''):say('아직 완주한 코스가 없어요. 코스를 달리고 "끝까지 달렸어요"를 눌러 보세요.','rest')}
+   <div class="gst g4"><div class="gs"><b>${st.km}km</b><small>누적 거리</small></div><div class="gs"><b>${st.courses}/${total}</b><small>인증 완주</small></div><div class="gs"><b>${st.self}곳</b><small>직접 체크</small></div><div class="gs"><b>${st.runs}번</b><small>달린 횟수</small></div></div>
+   ${user?'':'<div class="note">로그인 없이 쓰면 이 화면을 닫을 때 기록이 사라져요. 로그인하면 달린 기록이 서버에 남아요.</div>'}
+   <div class="gh">코스 배지</div>
+   <div class="blg"><span><i class="b2"></i>인증 완주</span><span><i class="b1"></i>직접 체크</span><span><i class="b0"></i>아직</span></div>
+   <div class="bgrid">${COURSES.map(c=>{const s=bst(c);return `<div class="bi ${s?'on':''}" role="button" tabindex="0" onclick="selCourse('${c.id}')"><div class="bdg">${badgeSvg(c)}</div><small>${esc(c.name)}</small></div>`}).join('')}</div>
+   <div class="gh">달린 코스</div>
+   ${st.courses+st.self?COURSES.map(passRow).join(''):'<div class="empty"><b>아직 달린 코스가 없어요</b><span>GPS로 거리를 재며 달리면 인증 완주 배지를 받아요.</span></div>'}
+   <button class="btn o" onclick="tabGo('#/rewards')">받은 할인권 보기</button>
    <button class="btn" onclick="shareImg('')">📸 여권 공유 이미지 만들기</button>
    <button class="btn o" onclick="tabGo('#/')">달릴 코스 고르기</button>
-   <div class="note">GPS로 달린 길을 재지 않아요. 완주는 달린 뒤 직접 "끝까지 달렸어요"를 눌러 남긴 기록이에요(예상 시간의 30% 이상 달린 기록만 완주로 쳐요). 누적 거리는 완주한 코스의 거리를 더한 값이고, 코스 거리는 출시 전 샘플이에요.</div>`,{back:1,tab:'#/done'})},
+   <div class="note">인증 완주는 GPS로 잰 이동 거리가 코스 거리의 80% 이상인 기록이에요. 인증 표시는 이 기기에만 저장돼서 다른 기기에서는 ‘직접 체크’로 보여요. 누적 거리는 직접 체크한 코스 거리까지 더한 값이고, 코스 거리는 출시 전 샘플이에요.</div>`,{back:1,tab:'#/done'})},
  done(){const last=S.log[0],got=new Set(S.log.map(r=>r.area));
   const stamps=`<div class="lab">제주 스탬프 ${got.size}/4 · 중간에 그만둔 날도 찍혀요</div><div class="stamps">${AREAS.map(a=>`<div class="stamp ${got.has(a)?'on':''}"><div class="s"><img src="images/main-head.png" alt=""></div>${a}<br><small>${got.has(a)?S.log.filter(r=>r.area===a).length+'번 달렸어요':'아직 비어 있어요'}</small></div>`).join('')}</div>`;
   if(!last){shell('오늘의 기록','내 완주',
@@ -1136,8 +1278,8 @@ const R={
   shell('오늘의 기록','내 완주',
   `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
-   ${isDone(last)?`<div class="lab">🏅 코스 배지</div><div class="card sel cc"><div class="bdg">${badgeSvg(C(last.id),1)}</div><div><b>${esc(last.name)} 배지를 받았어요</b><span class="meta">제주 러닝 여권에 모였어요</span></div></div>${tourOf(C(last.id))?`<div class="lab">🏞️ 관광지 할인권</div>${tourCard(tourOf(C(last.id)),true)}`:''}
-<div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 완주 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
+   ${isDone(last)?`<div class="lab">코스 배지</div><div class="card cc"><div class="bdg">${badgeSvg(C(last.id))}</div><div><b>${isV(last)?esc(last.name)+' 인증 완주':'직접 체크로 남겼어요'}</b><span class="meta">${isV(last)?'GPS로 잰 거리 '+vkm(last).toFixed(2)+'km · 여권에 배지가 찍혔어요':'인증 완주는 GPS로 거리를 재며 달리면 받아요'}</span></div></div>${isV(last)?`<button class="btn" onclick="certSheet('${last.id}')">완주 인증서 만들기</button>`:''}${tourOf(C(last.id))?`<div class="lab">🏞️ 관광지 할인권</div>${tourCard(tourOf(C(last.id)),true)}`:''}
+<div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 기록 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
    ${rwBox(last,last.rid||'last')}
    ${stamps}
    <div class="lab">한 줄 메모</div><textarea id="memo" maxlength="200" placeholder="오늘 어땠어요?" oninput="memoSave(this.value)">${esc(last.memo||'')}</textarea><div id="drafts" class="drafts"></div>
@@ -1150,7 +1292,7 @@ const R={
 };
 /* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 서버 records.reward에 저장) ===== */
 const RWD={badge:['🏅','기념 배지','조랑이 기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 샘플'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 샘플'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 샘플'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 샘플'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 샘플']};
-const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5','it_band','it_scarf']},{n:'완주 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5','it_cap','it_glass','it_scarf2']},{n:'우수 완주 보상',d:'예상 시간 안에 완주했어요!',o:['cafe20','meal10','badge','it_flower','it_crown','it_heart']}];
+const TIERS=[{n:'도전 보상',d:'끝까지 못 달려도 달린 만큼 드려요',o:['badge','cafe5','it_band','it_scarf']},{n:'달리기 보상',d:'끝까지 달렸어요!',o:['badge','cafe10','meal5','it_cap','it_glass','it_scarf2']},{n:'우수 달리기 보상',d:'예상 시간 안에 달렸어요!',o:['cafe20','meal10','badge','it_flower','it_crown','it_heart']}];
 // 보상 등급: 예상 시간의 30% 미만이면 완주로 치지 않음(도전), 60%~100%면 우수, 그 사이는 완주
 const RW_MIN=60; // 보상은 1분 이상 달린 기록부터(서버에서도 같은 기준으로 막음)
 const rwTier=r=>{if(!r.full)return 0;const c=C(r.id),e=c&&c.min?c.min*60:0;if(!e)return 1;if(r.sec<e*0.3)return 0;return r.sec>=e*0.6&&r.sec<=e?2:1};
@@ -1225,11 +1367,30 @@ function askRecap(rec){showRecap(rec);if(rec.aiBusy){busyLabel('recapSrc','조�
   .then(r=>{rec.aiBusy=false;if(r&&S.log[0]===rec){rec.aiRecap=r;saveLog()}if(CUR==='#/done'&&S.log[0]===rec){showRecap(rec);if(!r){const d=$('#drafts');if(d)d.innerHTML=''}}},()=>{rec.aiBusy=false})}window.memoSave=v=>{const r=S.log[0];if(!r)return;r.memo=v.slice(0,200);if(S.mode==='user')memoPush(r)};
 window.photoPick=inp=>{const f=inp.files&&inp.files[0];if(!f||!S.log[0])return;const r=new FileReader();r.onload=()=>{S.log[0].photo=r.result;route()};r.readAsDataURL(f)};
 window.demoLog=()=>{const c=C(S.sel);S.log.unshift({id:c.id,name:c.name,area:c.area,sec:754,full:true,demo:true,date:Date.now()});saveLog();route()};
-window.stopSheet=()=>{const d=document.createElement('div');d.id='sh';
- d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet">${say('여기까지 달렸네요. 어떻게 할까요?')}<button class="btn" onclick="finish(true)">끝까지 달렸어요</button><button class="btn a" onclick="finish(false)">여기까지만 할래요</button><button class="btn g" onclick="closeSh()">계속 달릴래요</button></div>`;app.appendChild(d)};
+/* ===== GPS 완주 인증: 사용자가 켰을 때만 위치를 읽어 이동 거리만 더함. 좌표는 저장·전송하지 않음. 코스 길을 따라갔는지는 판정하지 않음 ===== */
+let GP=null;
+window.gpsOff=()=>{if(GP){if(GP.id!=null)navigator.geolocation.clearWatch(GP.id);if(GP.wl)GP.wl.release().catch(()=>{});}GP=null};
+window.startRun=id=>{gpsOff();S.sel=id;S.rain=false;S.runStart=0;S.runId=id;go('#/run')};
+window.gpsOn=()=>{gpsOff();GP={km:0,last:null,st:'wait',id:null};
+ if(!navigator.geolocation||!window.isSecureContext){GP.st='no';gpsDraw();return}
+ const g=GP;g.id=navigator.geolocation.watchPosition(p=>{if(GP===g)gpsAdd(p.coords.latitude,p.coords.longitude,p.coords.accuracy,p.timestamp)},e=>{if(GP!==g)return;g.st=e.code===1?'deny':g.km?'weak':'fail';gpsDraw()},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+ if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(GP===g)g.wl=w;else w.release()}).catch(()=>{});gpsDraw()};
+function gpsAdd(la,lo,acc,ts){const g=GP;if(!g)return;if(acc>40){g.st='weak';gpsDraw();return}g.st='ok';const p=[la,lo];
+ if(!g.last){g.last=p;g.ts=ts;gpsDraw();return}
+ const d=hav(g.last,p)*1000,dt=(ts-g.ts)/1000;if(d<Math.max(8,acc*.6)||dt<=0){gpsDraw();return}
+ // 초속 7m(시속 25km)를 넘으면 차·자전거나 튄 신호로 보고 거리에 넣지 않음
+ if(d/dt<=7)g.km+=d/1000;else g.skip=1;g.last=p;g.ts=ts;gpsDraw()}
+function gpsDraw(){const b=document.getElementById('gpsbox');if(!b)return;const c=C(S.runId||S.sel),need=c.km*GPS_RATE;
+ if(!GP){b.innerHTML=`<div class="gps"><div><b>완주 인증을 받으려면</b><span>GPS로 거리만 재요. 위치는 저장하지 않아요.</span></div><button class="btn a sm" onclick="gpsOn()">GPS로 거리 재기</button></div>`;return}
+ const m={wait:'위치 신호를 찾는 중이에요',weak:'신호가 약해요. 하늘이 트인 곳에서 더 정확해요',ok:GP.skip?'너무 빠른 이동은 거리에서 뺐어요':'화면을 켜 두면 거리가 계속 쌓여요',deny:'위치 권한이 꺼져 있어요. 브라우저 설정에서 허용하면 다시 켤 수 있어요',fail:'위치를 읽지 못했어요',no:'이 기기나 주소에서는 GPS를 쓸 수 없어요'}[GP.st],bad=/deny|fail|no/.test(GP.st);
+ b.innerHTML=`<div class="gps on"><div><b>${bad?'GPS를 쓰지 못하고 있어요':GP.km>=need?'인증 거리를 채웠어요':GP.km.toFixed(2)+'km / 인증 '+fnum(need)+'km'}</b><span>${m}</span></div>${bad?'<button class="btn o sm" onclick="gpsOn()">다시 시도</button>':''}<div class="gbar"><i style="width:${Math.min(100,GP.km/need*100)}%"></i></div></div>`}
+window.stopSheet=()=>{
+const d=document.createElement('div');d.id='sh';
+ d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet">${say('여기까지 달렸네요. 어떻게 할까요?')}<div class="note">${GP&&GP.km>=C(S.runId||S.sel).km*GPS_RATE?'GPS 인증 거리를 채웠어요. 끝까지 달렸다면 인증 완주로 남아요.':'GPS 인증 거리를 채우지 않아서 ‘직접 체크’ 기록으로 남아요.'}</div><button class="btn" onclick="finish(true)">끝까지 달렸어요</button><button class="btn a" onclick="finish(false)">여기까지만 할래요</button><button class="btn g" onclick="closeSh()">계속 달릴래요</button></div>`;app.appendChild(d)};
 window.closeSh=()=>{const d=$('#sh');if(d)d.remove()};
-window.finish=full=>{const c=C(S.sel),sec=Math.floor((Date.now()-S.runStart)/1000);
- const rec={id:c.id,name:c.name,area:c.area,sec,full,date:Date.now(),memo:''};S.log.unshift(rec);if(S.mode==='user')saveRemote(rec);S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
+window.finish=full=>{const c=C(S.runId||S.sel),sec=Math.floor((Date.now()-S.runStart)/1000);
+ const rec={id:c.id,name:c.name,area:c.area,sec,full,date:Date.now(),memo:''};if(full&&GP&&GP.km>=c.km*GPS_RATE)rec.gps=Math.round(GP.km*100)/100;gpsOff();S.log.unshift(rec);if(S.mode==='user')saveRemote(rec);S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('div[role=button],a[role=button]')){e.preventDefault();t.click()}});
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;try{if(h!=='#/start'&&h!=='#/login'&&h!=='#/run')history.replaceState(null,'',h)}catch(e){}if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
  else if(h==='#/results')R.results();else if(h==='#/gear')R.gear();else if(h==='#/kit')R.kit();else if(h==='#/kitq')R.kitq();else if(h==='#/run')R.run();
