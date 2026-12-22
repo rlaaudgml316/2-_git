@@ -246,8 +246,8 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 <script>
 const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),hint=document.getElementById('hint'),t3=document.getElementById('t3');
 let i=0,k=0,cd=null,dl=55;
-// 배경음악(직접 만든 곡): 브라우저가 소리를 막기 때문에 처음 키나 화면을 누를 때 시작. M이나 ♪ 단추로 켜고 끔. 크기는 volume(0~1)
-const bgm=document.getElementById('bgm'),mu=document.getElementById('mu');let muOn=true;bgm.volume=.35;
+// 배경음악(사용자가 고른 곡: The_Mountain "Startup"): 브라우저가 소리를 막기 때문에 처음 키나 화면을 누를 때 시작. M이나 ♪ 단추로 켜고 끔. 크기는 volume(0~1)
+const bgm=document.getElementById('bgm'),mu=document.getElementById('mu');let muOn=true;bgm.volume=.3;
 const muSync=()=>{if(muOn)bgm.play().catch(()=>{});else bgm.pause()},muTog=()=>{muOn=bgm.paused;muSync()};
 ['play','pause'].forEach(e=>bgm.addEventListener(e,()=>{mu.classList.toggle('play',!bgm.paused);mu.textContent=bgm.paused?'♪ 음악 꺼짐':'♪ 음악 켜짐'}));
 mu.addEventListener('click',e=>{e.stopPropagation();mu.blur();muTog()});
