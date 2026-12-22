@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RUN JEJU 달리는 여행자</title>
+<title>도르멍놀멍 달리는 여행자</title>
 <style>
 :root{--sea:#0f8b7d;--sea-d:#0b6f65;--tan:#f28c28;--deep:#123a38;--foam:#f4f8f7;--line:#d3e3df;--sub:#55706c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -709,28 +709,28 @@ function drawBadge(g,c,x,y,r,on){const im=STI[c.sc];if(im&&im.complete&&im.natur
  const k=BCOL[c.sc]||['#bbb','#888'],gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,on?k[0]:'#dde3de');gr.addColorStop(1,on?k[1]:'#aab5af');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=r*.04;g.setLineDash([r*.06,r*.06]);g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke();g.setLineDash([]);g.fillStyle=on?'#fff':'#8d9891';g.save();g.translate(x-r,y-r);g.scale(r/50,r/50);g.fill(new Path2D(MOTIF[c.sc]||MOTIF['오름']));g.restore();g.textAlign='center';g.font='800 '+Math.round(r*.22)+'px "Noto Sans KR",sans-serif';g.fillText(c.km+'km',x,y+r*.7)}
 window.shareImg=cid=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='"Noto Sans KR","Malgun Gothic",sans-serif';
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#eef4f3');bg.addColorStop(1,'#cfe0d9');g.fillStyle=bg;g.fillRect(0,0,W,H);
- g.fillStyle='#ffffffb0';g.beginPath();g.roundRect(48,48,W-96,H-96,48);g.fill();g.textAlign='center';g.fillStyle='#1f5f57';g.font='800 34px '+F;g.fillText('RUN JEJU · 달리는 여행자',W/2,128);
+ g.fillStyle='#ffffffb0';g.beginPath();g.roundRect(48,48,W-96,H-96,48);g.fill();g.textAlign='center';g.fillStyle='#1f5f57';g.font='800 34px '+F;g.fillText('도르멍놀멍 · 달리는 여행자',W/2,128);
  let name='제주 러닝 여권';
  if(cid){const c=C(cid),d=doneMap()[cid];name=c.name;g.fillStyle='#22332f';g.font='800 64px '+F;g.fillText('완주했어요!',W/2,250);drawBadge(g,c,W/2,560,230,true);g.font='800 54px '+F;g.fillStyle='#22332f';wrapTxt(g,c.name,W/2,900,W-220,68);g.font='600 40px '+F;g.fillStyle='#5a6863';g.fillText(c.area+' · '+c.sc+' · '+c.km+'km',W/2,1040);if(d){g.fillText('최단 기록 '+durTxt(d.best)+' · 인증 완주 '+d.n+'번',W/2,1100)}}
  else{const st=passStats();g.fillStyle='#22332f';g.font='800 72px '+F;g.fillText('제주 러닝 여권',W/2,250);g.font='800 56px '+F;g.fillStyle='#a5483a';g.fillText(st.km+'km · 인증 완주 '+st.courses+'곳',W/2,350);
   const done=COURSES.filter(c=>st.m[c.id]),show=(done.length?done:COURSES).slice(0,12),on=!!done.length,n=show.length,cols=n<=2?2:n<=9?3:4,r=cols===2?150:cols===3?(n>6?98:120):82,rows=Math.ceil(n/cols),gx=(W-160)/cols,rh=r*2+56,y0=420+(760-rows*rh)/2+r;show.forEach((c,i)=>{const inRow=Math.min(cols,n-Math.floor(i/cols)*cols),x0=(W-inRow*gx)/2;drawBadge(g,c,x0+gx*(i%cols)+gx/2,y0+Math.floor(i/cols)*rh,r,on)});
   if(!done.length){g.fillStyle='#5a6863';g.font='600 38px '+F;g.fillText('아직 달린 코스가 없어요. 이제 달려 볼까요?',W/2,1130)}}
  g.fillStyle='#665a3c';g.font='600 28px '+F;g.fillText((cid&&S.log.some(r=>r.id===cid&&isDone(r)&&isReal(r))?'GPS로 이동 거리를 확인한 기록 · 코스 정보는 샘플':'가상 데이터로 만든 시연용 기록이에요'),W/2,1250);
- showImg(cv,name,'run-jeju.png')};
+ showImg(cv,name,'도르멍놀멍.png')};
 function showImg(cv,name,fn){closeSh();
  cv.toBlob(b=>{if(!b){alert('이미지를 만들지 못했어요.');return}const url=URL.createObjectURL(b),file=new File([b],fn,{type:'image/png'}),can=navigator.canShare&&navigator.canShare({files:[file]});
   const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><img src="${url}" alt="${esc(name)} 공유 이미지 미리보기" style="width:100%;max-height:48vh;object-fit:contain;border-radius:14px"><div class="row">${can?'<button class="btn" id="shbtn">공유하기</button>':''}<a class="btn o" style="display:block;text-decoration:none;text-align:center" href="${url}" download="${fn}">이미지 저장</a></div><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이미지에는 아이디와 위치가 들어가지 않아요.</div></div>`;app.appendChild(d);
-  const sb=document.getElementById('shbtn');if(sb)sb.onclick=()=>navigator.share({files:[file],title:'RUN JEJU'}).catch(()=>{})},'image/png')}
+  const sb=document.getElementById('shbtn');if(sb)sb.onclick=()=>navigator.share({files:[file],title:'도르멍놀멍'}).catch(()=>{})},'image/png')}
 /* 디지털 완주 인증서: 완주한 기록에 발급. 가상 주행 기록은 인증서 아래에 시연용이라고 적음. 브라우저에서 그리고 서버로 보내지 않음 */
 window.certSheet=cid=>{const r=S.log.filter(x=>x.id===cid&&isV(x))[0];if(!r)return;closeSh();const d=document.createElement('div');d.id='sh';d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet"><b class="sht">완주 인증서</b><label class="lab" for="cname">인증서에 넣을 이름 (선택)</label><input class="inp" id="cname" maxlength="20" placeholder="비워 두면 이름 없이 만들어요"><button class="btn" onclick="certImg('${cid}',document.getElementById('cname').value.trim())">인증서 만들기</button><button class="btn g" onclick="closeSh()">닫기</button><div class="note">이름은 이미지를 만들 때만 쓰고 저장하지 않아요.</div></div>`;app.appendChild(d)};
 window.certImg=(cid,nm)=>{const r=S.log.filter(x=>x.id===cid&&isV(x))[0];if(!r)return;const c=C(cid),W=1080,H=1440,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='"Noto Sans KR","Malgun Gothic",sans-serif',tx=(t,y,f,k)=>{g.font=f+' '+F;g.fillStyle=k;g.fillText(t,W/2,y)};
  g.fillStyle='#faf8f1';g.fillRect(0,0,W,H);g.strokeStyle='#1f5f57';g.lineWidth=4;g.strokeRect(48,48,W-96,H-96);g.lineWidth=1.5;g.strokeRect(64,64,W-128,H-128);g.textAlign='center';
- tx('RUN JEJU',160,'700 34px','#1f5f57');tx('완주 인증서',260,'800 76px','#22332f');drawBadge(g,c,W/2,480,140,true);g.textAlign='center';
+ tx('도르멍놀멍',160,'700 34px','#1f5f57');tx('완주 인증서',260,'800 76px','#22332f');drawBadge(g,c,W/2,480,140,true);g.textAlign='center';
  if(nm)tx(nm,720,'700 52px','#22332f');g.font='800 50px '+F;g.fillStyle='#22332f';wrapTxt(g,c.name,W/2,810,W-240,64);
  tx(c.area+' · '+c.sc,930,'500 34px','#5a6863');
  [['코스 거리',c.km+'km'],[isReal(r)?'GPS로 잰 거리':'달린 거리',vkm(r).toFixed(2)+'km'],['달린 시간',durTxt(r.sec)],['날짜',new Date(r.date).toLocaleDateString('ko-KR')]].forEach(([a,b],i)=>{const x=W/2+(i%2?210:-210),y=1030+Math.floor(i/2)*120;g.font='500 28px '+F;g.fillStyle='#5a6863';g.fillText(a,x,y);g.font='700 40px '+F;g.fillStyle='#22332f';g.fillText(b,x,y+50)});
  tx(isReal(r)?'이동 거리를 확인한 기록이며, 코스 길을 그대로 따라갔는지는 확인하지 않았어요.':'가상 주행으로 만든 시연용 인증서예요.',1300,'500 24px','#5a6863');tx('출시 전 샘플 코스',1340,'500 24px','#5a6863');
- showImg(cv,c.name+' 완주 인증서','run-jeju-certificate.png')};
+ showImg(cv,c.name+' 완주 인증서','도르멍놀멍-완주인증서.png')};
 
 const fnum=n=>Math.round(n*10)/10;
 const facRow=c=>{const v=k=>c.ck?!!c[k]:k==='water'?stNear(c).some(s=>amVal(s,'water')):true;return `<span class="fac">${[['🅿️','주차장','park'],['🚻','화장실','toilet'],['💧','급수','water']].map(([i,n,k])=>`<i class="${v(k)?'y':'n'}" title="${n}">${i}${n}</i>`).join('')}<em>${c.ck?'확인 '+esc(c.ck):'샘플'}</em></span>`};
@@ -972,7 +972,7 @@ const JMAP_POS={c12:[288,82],c13:[170,152],c14:[56,100],c1:[126,60],c2:[152,56],
 const JBASE=`<rect width="360" height="200" fill="#d4ebf3"/><g fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"><path d="M12 22 q8-5 16 0 t16 0"/><path d="M300 186 q8-5 16 0 t16 0"/><path d="M18 176 q8-5 16 0 t16 0"/><path d="M312 20 q8-5 16 0 t16 0"/></g><path d="${JMAP_PATH}" fill="#d9ead2" stroke="#7fae8a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="168,124 180,98 192,124" fill="#8fb394"/><polygon points="174,112 180,98 186,112" fill="#f4f8f7"/><text x="180" y="136" font-size="9" text-anchor="middle" fill="#3f6a55">한라산</text><g font-size="9.5" fill="#46685f" opacity=".75" text-anchor="middle"><text x="148" y="40">제주시</text><text x="66" y="62">애월</text><text x="292" y="44">함덕·조천</text><text x="150" y="186">서귀포</text></g><text x="344" y="16" font-size="10" fill="#46685f" text-anchor="end">↑ 북</text>`;
 window.mainPick=id=>selCourse(id);
 const R={
- start(){shell('RUN JEJU','달리는 여행자',
+ start(){shell('도르멍놀멍','달리는 여행자',
   `${say('어떻게 쓸래요?','hi')}
    <div class="big3"><button class="btn" onclick="useGuest()"><span class="two">로그인 없이 쓰기<small>기록은 남기지 않아요</small></span></button>
    <button class="btn a" ${SBOK?'':'disabled'} onclick="S.authTab='login';S.authMsg='';go('#/login')"><span class="two">로그인하고 쓰기<small>달린 기록을 저장하고 다시 볼 수 있어요</small></span></button></div>
@@ -1001,7 +1001,7 @@ const R={
   const tiles=th.map(t=>{const l=COURSES.filter(c=>c.sc===t);return `<div class="tt t-${({'해안길':'sea','숲길':'wood','오름':'hill','마을길':'town'})[t]}" role="button" tabindex="0" onclick="go('#/theme/${t}')"><img class="ti" src="images/${PH[t][0]}.jpg" alt="${PH[t][1]}"><div class="ttx"><b>${t}</b><span>${TG[t]}</span></div><em>코스 ${l.length}곳</em></div>`}).join('');
   const story=[['season','계절별 추천','봄·여름·가을·겨울에 맞는 거리','oreum-2'],['mood','감성 러닝','힐링부터 도전까지 기분대로','forest-2'],['half','반나절 여행','달리고 쉬는 하루 일정','village-2']].map(([k,n,d,p])=>`<div class="sc" role="button" tabindex="0" onclick="go('#/stories/${k}')"><img src="images/${p}.jpg" alt="" loading="lazy"><b>${n}</b><span>${d}</span></div>`).join('');
   const lk=(h,i,n,d)=>`<div class="lk" role="button" tabindex="0" onclick="go('${h}')">${IC(i)}<div><b>${n}</b><span>${d}</span></div><i class="arr"></i></div>`;
-  shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">RUN JEJU · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
+  shell('','',`<div class="lh"><img class="ti" src="images/village.jpg" alt="돌담길 너머로 보이는 한라산"><div class="lhx"><span class="lhe">도르멍놀멍 · 달리는 여행자</span><h2>제주를 달리는<br>새로운 방법</h2><p>빈손으로 와도, 달릴 수 있어요</p></div></div>
    ${S.runStart?`<button class="btn a" onclick="go('#/run')">🏃 달리던 중이에요 · 이어서 보기</button>`:''}
    <div class="lbtn"><button class="btn" onclick="go('#/courses')">코스 탐색</button><button class="btn a" onclick="tabGo('#/')">오늘의 추천</button></div>
    <div class="lks">${lk('#/jmap','map','지도로 코스 보기','제주 어디쯤인지 한눈에')}${lk('#/stations','pin','러닝 스테이션','달리다 쉬어 가는 거점'+' '+STATIONS.length+'곳')}${lk('#/passport','passport','러닝 여권',st.courses+st.self?`인증 완주 ${st.courses}곳 · ${st.km}km`:'달린 코스와 배지를 모아요')}</div>
@@ -1074,7 +1074,7 @@ const R={
     return `<div class="lab">${a}</div><div class="card"><div class="ctags"><span>${c.sc}</span><span>${c.lvn}</span></div><b>${c.name}</b>${halfPlan(c)}<button class="btn o" onclick="selCourse('${c.id}')">코스 자세히 보기</button></div>`}).join('')+`<div class="note">지역마다 가장 쉽고 5km에 가까운 코스를 골라 짠 제안이에요. 카페·식당 이름은 출시 전 샘플이에요.</div>`}
   shell('여행 콘텐츠','러닝과 함께하는 제주 여행',`<div class="seg" style="grid-template-columns:repeat(3,1fr)">${seg}</div>${body}`,{back:1,tab:'#/main'})},
  home(){const w=WX[S.weather],rain=S.weather==='비';
-  shell('RUN JEJU','빈손으로 와도, 달릴 수 있어요',
+  shell('도르멍놀멍','빈손으로 와도, 달릴 수 있어요',
   `<div class="wx ${rain?'rain':''}" onclick="cycleWx()"><span class="i">${w[0]}</span><div><b>${w[1]}</b><small>체험용: 눌러서 날씨를 바꿔 볼 수 있어요 (실제 날씨 아님)</small></div></div>
    ${say(greet()+' 오늘은 '+(rain?'숲길로 달려 볼까요?':'바다 쪽으로 달려 볼까요?'),rain?'rain':'')}
    <div class="ask" style="font-size:21px">어디서 달릴까요?</div>
@@ -1232,7 +1232,7 @@ const R={
  /* ===== 제주 러닝 여권 ===== */
  passport(){const st=passStats(),total=COURSES.length,user=S.mode==='user';
   shell('제주 러닝 여권','내 러닝 기록',
-  `<div class="pcover"><small>RUN JEJU PASSPORT</small><b>제주 러닝 여권</b><span>${user?'로그인한 러너':'로그인 없이 쓰는 중'}</span></div>
+  `<div class="pcover"><small>도르멍놀멍</small><b>제주 러닝 여권</b><span>${user?'로그인한 러너':'로그인 없이 쓰는 중'}</span></div>
    <div class="gst g4"><div class="gs"><b>${st.km}km</b><small>누적 거리</small></div><div class="gs"><b>${st.courses}/${total}</b><small>인증 완주</small></div><div class="gs"><b>${stDone()}/${STATIONS.length}</b><small>스테이션</small></div><div class="gs"><b>${st.runs}번</b><small>달린 횟수</small></div></div>
    ${user?'':'<div class="note">로그인 없이 쓰면 이 화면을 닫을 때 기록이 사라져요. 로그인하면 달린 기록이 서버에 남아요.</div>'}
    <div class="gh">코스 배지</div>

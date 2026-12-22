@@ -1,4 +1,4 @@
-// RUN JEJU AI 연결 설정 견본 — 이 파일을 app/config.js 로 복사해서 씁니다. (config.js 는 .gitignore 로 GitHub에 올라가지 않음)
+// 도르멍놀멍 AI 연결 설정 견본 — 이 파일을 app/config.js 로 복사해서 씁니다. (config.js 는 .gitignore 로 GitHub에 올라가지 않음)
 // 자세한 구조는 docs/AI구조.md 를 보세요.
 //
 // ⚠ AI 회사의 API 키를 이 파일에 넣지 마세요.

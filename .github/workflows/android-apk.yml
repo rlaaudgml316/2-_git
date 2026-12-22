@@ -73,5 +73,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" dist/run-jeju.apk \
-            --title "RUN JEJU 안드로이드 앱 $TAG" \
+            --title "도르멍놀멍 안드로이드 앱 $TAG" \
             --notes "배포 주소(https://run-jeju.vercel.app/)를 앱 화면으로 보여 주는 안드로이드 앱입니다. run-jeju.apk를 내려받아 설치하세요. 서명 키를 등록하지 않은 시험용(debug) 빌드입니다."

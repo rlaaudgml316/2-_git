@@ -1,4 +1,4 @@
-// RUN JEJU AI 자리 — 요청을 만들고, 보내고, 답을 검사합니다.
+// 도르멍놀멍 AI 자리 — 요청을 만들고, 보내고, 답을 검사합니다.
 // 설정: app/config.js  ·  고정 지시: prompts/system-prompt.md (중간 서버가 붙임)  ·  구조: docs/AI구조.md
 // 어떤 경우든 실패하면 null 을 돌려주고, 화면(index.html)은 지금 쓰던 기본 문구를 그대로 보여 줍니다.
 (function () {

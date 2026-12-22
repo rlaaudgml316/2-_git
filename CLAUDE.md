@@ -1,4 +1,4 @@
-# RUN JEJU 프로젝트 안내 (Claude용)
+# 도르멍놀멍 프로젝트 안내 (Claude용)
 
 먼저 `docs/개발기록.md`를 읽고 이어서 작업하세요. 앱은 `app/index.html` 한 파일이고, 작업 브랜치는 `run-jeju-survey`입니다.
 
