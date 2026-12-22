@@ -864,16 +864,14 @@ const tg=(a,v)=>{const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)};
 window.kitHave=id=>keep(()=>{if(id==='none')S.kit.have=[];else tg(S.kit.have,id);route()});
 window.kitDays=v=>keep(()=>{S.kit.days=parseInt(v);route()});
 window.kitTime=v=>keep(()=>{S.kit.time=v;route()});
-window.kitWx=v=>keep(()=>{S.weather=v;route()});
+// 날씨는 묻지 않음. 추천은 앱의 날씨 값(S.weather)을 자동으로 씀. 지금은 샘플 날씨이고, 날씨 정보를 연결하면 S.weather만 채우면 됨
 window.kitTog=(id,lvl)=>keep(()=>{tg(lvl==='opt'?S.kit.add:S.kit.off,id);route()});
 window.kitApply=()=>{const ids=kitPlan().filter(kitOn).map(o=>o.id);S.items=ids;S.gear=null;S.kitN=ids.length;go('#/gear')};
-// 입력 화면: 한 화면에 질문 하나 (① 챙겨 온 것 ② 날 수 ③ 날씨 ④ 시간대)
+// 입력 화면: 한 화면에 질문 하나 (① 챙겨 온 것 ② 날 수 ③ 시간대)
 const KQ=[
  {q:'가방에 뭘 챙겨 오셨어요?',sub:'여러 개 골라도 돼요. 없으면 "아무것도 없어요"',multi:true},
  {q:'제주에서 며칠 달릴 거예요?',sub:'대여료는 날 수만큼 계산돼요',get:()=>String(S.kit.days),set:v=>S.kit.days=+v,
   opts:[['1','🏃','하루','오늘만 가볍게'],['2','📅','이틀','내일도 한 번 더'],['3','🗓️','사흘 이상','여행 내내 달려요']]},
- {q:'오늘 날씨는 어때요?',sub:'출시 전이라 직접 골라 주세요 (실제 날씨 아님)',get:()=>S.weather,set:v=>S.weather=v,
-  opts:[['맑음','☀️','맑아요','햇빛 준비를 챙길게요'],['흐림','⛅','흐려요','비 대비를 살짝 더할게요'],['비','🌧️','비가 와요','방수 장비를 넣을게요']]},
  {q:'언제 달릴 생각이에요?',sub:'어두운 시간이면 잘 보이는 장비를 넣어요',get:()=>S.kit.time,set:v=>S.kit.time=v,
   opts:[[DARK,'🌅','이른 아침·저녁','해 뜨기 전, 해 질 무렵'],['낮','🌞','낮','밝을 때 달려요']]}
 ];
@@ -1142,7 +1140,7 @@ const R={
   const rec=id=>({rain:S.weather==='비',cap:S.weather==='맑음',knee:c.lv>=1,belt:c.km>=8,vest:c.km>=8})[id];
   shell('장비 준비','빈손으로 오셔도 돼요',
   `${say('러닝화는 저희가 준비할게요. 필요한 걸 골라 보세요.','hi')}
-   <div class="card kitcta" onclick="kqStart()"><b>🎒 뭘 빌려야 할지 모르겠다면</b><span class="meta">질문 4개에 답하면, 빌릴 것만 꾸러미로 묶어 드려요 →</span></div>
+   <div class="card kitcta" onclick="kqStart()"><b>🎒 뭘 빌려야 할지 모르겠다면</b><span class="meta">질문 ${KQ.length}개에 답하면, 빌릴 것만 꾸러미로 묶어 드려요 →</span></div>
    ${S.kitN&&!sent?`<div class="card sel"><b>🎒 꾸러미에서 ${S.kitN}개를 담았어요</b><span class="meta">아래에서 더 고치거나 사이즈를 확인한 뒤 받는 방법을 골라 주세요.</span></div>`:''}
    <div class="lab">필요한 장비 고르기 (여러 개 가능)</div>
    <div class="gears">${GEAR.map(g=>`<div class="gear ${S.items.includes(g[0])?'on':''}" data-g="${g[0]}" onclick="toggleGear('${g[0]}')">${rec(g[0])?'<i class="rec">오늘 추천</i>':''}<span class="gi">${g[1]}</span><b>${g[2]}</b><small>${g[5]}</small><em>${g[6]==='sale'?'구매 ':''}${g[4].toLocaleString()}원</em></div>`).join('')}</div>
@@ -1165,7 +1163,7 @@ const R={
    <div class="kq">${say(q.q,'hi')}<div class="ksub">${q.sub}</div>${body}</div>
    <div class="spacer"></div>
    <div class="knav">${i>0?`<button class="btn g" onclick="kqGo(-1)">← 이전</button>`:''}${last?`<button class="btn a" onclick="kqDone()">🎒 결과 받기</button>`:`<button class="btn" onclick="kqGo(1)">다음 →</button>`}</div>
-   <div class="note">달릴 코스(${C(S.sel).name})와 오늘 조건으로 계산해요. 장비·가격은 출시 전 샘플 정보예요.</div>`,{back:1,tab:'#/gear'})},
+   <div class="note">달릴 코스(${C(S.sel).name})와 오늘 날씨에 맞춰 자동으로 계산해요. 날씨·장비·가격은 출시 전 샘플 정보예요.</div>`,{back:1,tab:'#/gear'})},
 
  kit(){const c=C(S.sel),k=S.kit,plan=kitPlan(),G=id=>GEAR.find(g=>g[0]===id);
   const on=plan.filter(kitOn),day=on.filter(o=>GD(o.id).type==='rent').reduce((a,o)=>a+GD(o.id).price,0),buy=on.filter(o=>GD(o.id).type==='sale').reduce((a,o)=>a+GD(o.id).price,0);
@@ -1175,7 +1173,7 @@ const R={
   const grp=(lvl,title)=>{const l=plan.filter(o=>o.lvl===lvl);return l.length?`<div class="kitgrp">${title}</div>`+l.map(row).join(''):''};
   shell('빈손 장비 꾸러미','챙겨 온 것만 골라 주세요',
   `${say(kitSay(plan),'hi','kitsay')}
-   <div class="card"><b>내 답</b><span class="meta">챙겨 온 것: ${k.have.length?HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(", "):"없음 (빈손)"}</span><span class="meta">${k.days===3?"사흘 이상":k.days===2?"이틀":"하루"} · 날씨 ${S.weather} · ${k.time}에 달려요</span><button class="link" onclick="kqStart()">질문 다시 하기</button></div>
+   <div class="card"><b>내 답</b><span class="meta">챙겨 온 것: ${k.have.length?HAVE.filter(h=>k.have.includes(h[0])).map(h=>h[1]).join(", "):"없음 (빈손)"}</span><span class="meta">${k.days===3?"사흘 이상":k.days===2?"이틀":"하루"} · ${k.time}에 달려요</span><span class="meta">${WX[S.weather][0]} 오늘 날씨 ${S.weather} · 추천에 자동으로 반영했어요 <span class="fk">샘플</span></span><button class="link" onclick="kqStart()">질문 다시 하기</button></div>
    <div class="card"><b>달릴 코스: ${c.name}</b><span class="meta">${c.area} · ${c.km}km · ${c.up} · ${c.surface}</span><button class="link" onclick="tabGo('#/')">다른 코스로 바꾸기</button></div>
    <div class="lab" style="margin-top:14px">🎒 추천 꾸러미 <small>(눌러서 빼거나 넣기)</small></div>
    ${plan.length?grp('must','꼭 필요해요')+grp('today','오늘 조건 때문에 넣었어요')+grp('opt','있으면 좋아요 (골라서 넣기)'):''}
