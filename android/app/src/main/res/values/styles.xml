@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="brand_teal">#0F8F83</color>
-    <color name="icon_bg">#FFF1DC</color>
+    <color name="icon_bg">#F6F2E7</color>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@color/brand_teal</item>
         <item name="android:navigationBarColor">#FFFFFF</item>
