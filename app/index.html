@@ -341,6 +341,18 @@ main{padding:16px 16px 28px;gap:12px}
 @media (max-height:620px){.runc .timer,.runc .timer.long{font-size:44px}.runl,.runf{display:none}.runv{gap:6px}#gpschip{margin-top:0}#gpsbox{margin-top:4px}.met{margin-top:6px;gap:2px 6px}.runq{margin-top:2px}.runa .btn.a,.runa>.btn{min-height:44px;padding:8px}}
 [role=button]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
 @media (max-width:350px){.cs{grid-template-columns:repeat(2,1fr)}.fb{font-size:13px}.lhx h2{font-size:26px}}
+/* 움직임 */
+main.pgin{animation:pgin .24s ease-out backwards}@keyframes pgin{from{opacity:0;transform:translateY(10px)}}
+.pgin .lh .ti{animation:lhz 14s ease-out both}@keyframes lhz{to{transform:scale(1.08)}}
+.pgin .lhx>*{animation:lhu .5s ease-out .15s backwards}.pgin .lhx>:nth-child(2){animation-delay:.3s}.pgin .lhx>:nth-child(3){animation-delay:.5s}@keyframes lhu{from{opacity:0;transform:translateY(14px)}}
+.gchip.ok i,.gchip.wait i{animation:gdot 1.8s ease-in-out infinite}@keyframes gdot{50%{opacity:.25}}
+.gdist b{transform-origin:left center}.gdist b.hit{animation:khit .7s ease-out}@keyframes khit{35%{transform:scale(1.35);color:var(--sea)}}
+.fresh .bigno{animation:stampin .45s cubic-bezier(.2,.9,.3,1.2) .1s backwards}.fresh .cc>.bdg{animation:stampin .5s cubic-bezier(.2,.9,.3,1.2) .7s backwards}@keyframes stampin{from{opacity:0;transform:scale(2.2) rotate(-14deg)}}
+#cin{position:absolute;inset:0;z-index:40;border:0;background:var(--foam);color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:inherit;cursor:pointer;outline:0}#cin b{font-size:148px;line-height:1;font-weight:700;color:var(--sea-d);animation:cinp .9s ease-out}#cin span{font-size:var(--t3);color:var(--sub)}@keyframes cinp{from{opacity:0;transform:scale(1.5)}30%{opacity:1;transform:none}}
+/* 달린 길 지도 */
+.rmap{padding:0;overflow:hidden;gap:0}.rmap svg{display:block;width:100%;height:auto}.rmx{display:flex;padding:14px 18px}.rmx>div{flex:1}.rmx>div+div{border-left:1px solid var(--line);padding-left:18px}.rmx b{display:block;font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.rmx small{font-size:14px;font-weight:600;margin-left:2px;color:var(--sub)}.rmx span{font-size:var(--t4);color:var(--sub)}
+.rmt{font-size:12px;fill:#3f6570;font-weight:600}.rmn{font-size:11px;fill:#1f5f57;font-weight:700}.rmg{font-size:11px;fill:#fff;font-weight:700}
+.fresh .rml{stroke-dasharray:1;animation:rml 1.6s ease-in-out .3s backwards}@keyframes rml{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.fresh .rmk{animation:rmi .3s ease-out backwards}.fresh .rme{animation:rmi .3s ease-out 1.8s backwards}@keyframes rmi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .msg{margin:0;font-size:var(--t3);line-height:1.55;color:var(--sub)}.kq .msg{font-size:var(--t1);font-weight:700;color:var(--deep);line-height:1.35}.sheet .msg{font-size:var(--t2);font-weight:700;color:var(--deep)}.stamp .s{display:grid;place-items:center;font-size:26px;color:var(--sea)}
 </style>
@@ -767,8 +779,16 @@ function pick(){const rain=S.rain||S.weather==='비';
  return l.sort((a,b)=>Math.abs(a.km-S.km)+far(a)-Math.abs(b.km-S.km)-far(b)||a.lv-b.lv).slice(0,5)}
 const whyOf=c=>{const w=[Math.abs(c.km-S.km)<=1?`원하는 ${S.km}km에 가까워요`:`원하는 거리와 ${fnum(Math.abs(c.km-S.km))}km 차이예요`];if(S.sc!=='상관없어요')w.push(`${c.sc} 풍경이에요`);if(S.rain||S.weather==='비')w.push(c.sc==='숲길'?'비 오는 날 고른 숲길이에요':'비 오는 날 짧게 달려요');if((S.tr==='대중교통'||S.tr==='걸어서')&&(c.sc==='오름'||c.sc==='숲길'))w.push('산 쪽이라 차가 없으면 오가는 길을 먼저 확인하세요');return w.join(' · ')};
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab;
- app.innerHTML=`<div class="top">${opt.back?`<button class="back" onclick="goBack()" aria-label="뒤로">←</button>`:''}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1></div><main>${body}</main>`+
+/* ===== 움직임: 화면이 바뀔 때만 짧게(필터 등 같은 화면 다시 그리기는 제외), '동작 줄이기'면 모두 끔 ===== */
+let SHOWN='';const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 시작 전 3·2·1: 누르면 건너뜀. 끝난 순간부터 시간을 잼. 도중에 다른 화면으로 가면 처음 누른 때부터 잼
+function countIn(){if(calm())return;const d=document.createElement('button');d.id='cin';d.type='button';let n=3,t;const draw=()=>{d.innerHTML=`<b aria-live="assertive">${n}</b><span>누르면 바로 시작해요</span>`},end=()=>{clearInterval(t);if(!d.isConnected)return;d.remove();if(!S.runStart)return;S.runStart=Date.now();if(B){B.n=B.act=B.ls=B.hs=B.hn=0}const m=$('#tm');if(m)m.textContent='00:00';metDraw()};
+ d.onclick=end;draw();app.appendChild(d);d.focus({preventScroll:true});t=setInterval(()=>{if(!d.isConnected){clearInterval(t);return}if(--n)draw();else end()},1000)}
+// 완주 화면 숫자가 0부터 올라감. 마지막에는 원래 글자를 그대로 넣음
+function countUp(el){const x=el.firstChild,end=x.nodeValue,p=end.match(/^(\d+)'(\d+)"$/),v=p?+p[1]*60+ +p[2]:+end,dec=(end.split('.')[1]||'').length,t0=performance.now();if(!(v>0))return;
+ const f=t=>{const r=Math.min(1,Math.max(0,(t-t0)/900)),y=v*(1-Math.pow(1-r,3));x.nodeValue=r===1?end:p?paceS(y):y.toFixed(dec);if(r<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function shell(title,sub,body,opt){opt=opt||{};const tab=opt.tab,nw=SHOWN!==CUR;SHOWN=CUR;
+ app.innerHTML=`<div class="top">${opt.back?`<button class="back" onclick="goBack()" aria-label="뒤로">←</button>`:''}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1></div><main${nw?' class="pgin"':''}>${body}</main>`+
  (opt.notab?'':`<nav class="tabs">${[['#/main','🏝️','제주'],['#/','🏃','코스'],['#/gear','👟','장비'],['#/map','🗺️','편의'],['#/done','🏅','완주'],['#/rewards','🎁','보상']].map(([h,i,n])=>`<a role="button" tabindex="0" onclick="tabGo('${h}')" class="${tab===h?'on':''}"><span>${i}</span>${n}</a>`).join('')}</nav>`);
  app.querySelector('main').scrollTop=0}
 const chips=(arr,cur,fn)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" onclick="${fn}('${v}')">${v}</button>`).join('')}</div>`;
@@ -1130,7 +1150,7 @@ const R={
    <button class="btn a" onclick="kitApply()" ${on.length?'':'disabled'}>이 꾸러미로 담을래요</button>
    <div class="note">추천은 정해 둔 규칙으로 계산해요. 장비·가격·장소는 출시 전 샘플 정보예요. '확인 필요' 표시는 효과나 추천 기준이 실제와 다를 수 있어 확인이 필요한 장비예요.</div>`,{back:1,tab:'#/gear'})},
 /* ===== ② 달리는 중: 타이머 + 거리 + 응원 ===== */
- run(){const c=C(S.runStart&&S.runId?S.runId:S.sel);if(!S.runStart){S.runStart=Date.now();S.runId=c.id;S.aiCheers=null;S.aiKey='';S.aiStage=0}
+ run(){const c=C(S.runStart&&S.runId?S.runId:S.sel),fresh=!S.runStart;if(fresh){S.runStart=Date.now();S.runId=c.id;S.aiCheers=null;S.aiKey='';S.aiStage=0}
   shell('달리는 중',c.name,
   `<div class="runv"><div id="gpschip"></div>
    <div class="runc"><div class="timer" id="tm" role="timer">00:00</div><div class="runl">달린 시간</div><div id="gpsbox"></div><div id="met" class="met"></div>
@@ -1143,7 +1163,7 @@ const R={
   const iv=(window.RUNJEJU_AI&&RUNJEJU_AI.cheerIntervalSec)||15,pool=()=>S.aiCheers&&S.aiCheers.length?S.aiCheers:RC;
   clearInterval(TI);const tick=()=>{const tm=$('#tm');if(!tm){clearInterval(TI);return}const s=Math.floor((Date.now()-S.runStart)/1000);tm.textContent=fmt(s);tm.classList.toggle('long',s>=6000);metDraw();if(cheerStage(c)!==S.aiStage&&!S.aiBusy)askCheers(c,RC);const b=$('#runsay');if(b&&s>0&&s%iv===0){const p=pool();b.textContent=p[(s/iv)%p.length]}};
   askCheers(c,RC);
-  TI=setInterval(tick,1000);tick()},
+  TI=setInterval(tick,1000);tick();if(fresh)countIn()},
 
  map(){const rain=S.rain&&S.from==='run',ft=S.ft||(rain?'cafe':'all');
   const list=PLACES.map((p,i)=>({p,i})).filter(o=>ft==='all'||o.p[0]===ft).sort((a,b)=>a.p[2]-b.p[2]);
@@ -1195,6 +1215,7 @@ const R={
   shell('오늘의 기록','내 완주',
   `${acct()}<div class="bigno">${last.full?'🏅':'🌿'}</div>${say(last.aiRecap?esc(last.aiRecap.summary):(last.full?DONE_FULL:DONE_PART),'done','recapsay')}<div class="src" id="recapSrc"></div>
    <div class="card sel"><b>${last.name}</b><span class="meta">${last.full?'끝까지 달렸어요':'오늘의 기록 · 여기까지'} · ${last.sec>=60?Math.floor(last.sec/60)+'분 ':''}${last.sec%60}초${last.demo?' (예시)':''}</span></div>
+   ${runMap(last)}
    ${metCard(last)}
    ${isDone(last)?`<div class="lab">코스 배지</div><div class="card cc"><div class="bdg">${badgeSvg(C(last.id))}</div><div><b>${isV(last)?esc(last.name)+' 인증 완주':'직접 체크로 남겼어요'}</b><span class="meta">${isV(last)?'GPS로 잰 거리 '+vkm(last).toFixed(2)+'km · 여권에 배지가 찍혔어요':'인증 완주는 GPS로 거리를 재며 달리면 받아요'}</span></div></div>${isV(last)?`<button class="btn" onclick="certSheet('${last.id}')">완주 인증서 만들기</button>`:''}${tourOf(C(last.id))?`<div class="lab">🏞️ 관광지 할인권</div>${tourCard(tourOf(C(last.id)),true)}`:''}
 <div class="row"><button class="btn o" onclick="shareImg('${last.id}')">📸 기록 이미지 만들기</button><button class="btn o" onclick="go('#/passport')">🛂 여권 보기</button></div>`:''}
@@ -1206,7 +1227,7 @@ const R={
    <button class="btn" onclick="tabGo('#/')">내일 코스 볼래요</button>
    <button class="btn o" onclick="go('#/passport')">🛂 제주 러닝 여권 보기</button>
    ${S.mode==='user'?`<button class="btn o" onclick="go('#/records')">내 기록 목록 보기</button>`:''}
-   <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});askRecap(last)}
+   <div class="note" id="savest">${saveNote(last)}</div>`,{tab:'#/done'});if(last.fresh){delete last.fresh;if(!calm()){$('main').classList.add('fresh');document.querySelectorAll('.metc b,.rmap b').forEach(countUp)}}askRecap(last)}
 };
 /* ===== 완주 보상 고르기 (시제품: 가상 쿠폰, 선택은 서버 records.reward에 저장) ===== */
 const RWD={badge:['🏅','기념 배지','기념 배지를 내 기록에 남겨요'],cafe5:['☕','카페 5% 할인권','파도소리 카페 · 샘플'],cafe10:['☕','카페 10% 할인권','파도소리 카페 · 샘플'],cafe20:['☕','카페 20% 할인권','귤꽃다방 · 샘플'],meal5:['🍽️','식당 5% 할인권','바당 밥상 · 샘플'],meal10:['🍽️','식당 10% 할인권','바당 밥상 · 샘플']};
@@ -1291,32 +1312,66 @@ window.kgSave=()=>{const i=$('#kg'),v=Math.round(+i.value*10)/10;if(i.validity.b
 // 기록 화면: 잰 항목만
 const metCard=r=>{const m=r.m;if(!m)return '';const a=[m.km>=.01&&['거리',m.km.toFixed(2),'km'],m.pace!=null&&['평균 페이스',paceS(m.pace),'/km'],m.kcal!=null&&['칼로리(추정)',m.kcal,'kcal'],m.up!=null&&['고도 상승',m.up,'m'],m.hr!=null&&['평균 심박수',m.hr,'bpm'],m.cad!=null&&['케이던스',m.cad,'spm']].filter(Boolean);
  return a.length?`<div class="lab">달리기 수치</div><div class="card metc">${a.map(x=>`<div class="mc"><b>${x[1]}<small>${x[2]}</small></b><span>${x[0]}</span></div>`).join('')}</div><div class="hint">수치는 저장하지 않아요. 이 화면에서만 볼 수 있어요.</div>`:''};
+/* ===== 달린 길 지도(완주 화면) =====
+   GPS로 달렸으면: 방금 잰 길 모양(GP.tr)을 그대로 그림. 좌표는 메모리에만 있고 저장·전송하지 않음.
+   아니면: 코스 형태(편도·왕복·순환)와 풍경에 맞춰 만든 가상 길. 실제 위치가 아니므로 항상 '샘플'로 표시 */
+const RMW=340,RMH=220;
+const segL=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const coastY=(x,s)=>58+9*Math.sin(x/42+s)+4*Math.sin(x/17+s*2);
+function samplePath(c){const s=+c.id.slice(1)*1.7,sea=c.sc==='해안길',line=t=>{const x=34+272*t;return [x,sea?coastY(x,s)+42+8*Math.sin(x/30+s):118+34*Math.sin(t*5+s)+12*Math.sin(t*11+s)]},p=[];
+ for(let i=0;i<=160;i++){const t=i/160;if(c.shape==='순환'){const a=2*Math.PI*t+2.4,r=1+.13*Math.sin(2*a+s)+.09*Math.sin(3*a+s*2);p.push([170+104*r*Math.cos(a),(sea?134:114)+62*r*Math.sin(a)])}
+  else if(c.shape==='왕복'){const b=t<=.5,q=line(b?t*2:2-t*2);p.push([q[0],q[1]+(b?0:9)])}else p.push(line(t))}return p}
+// 배경: 바다·나무·오름 등고선·밭담. 길과 겹치는 그림은 뺌
+function sampleBg(c,p){const s=+c.id.slice(1)*1.7,far=(x,y,d)=>p.every(q=>Math.hypot(q[0]-x,q[1]-y)>d),rnd=i=>{const v=Math.sin(i*12.9898+s*78.233)*43758.5453;return v-Math.floor(v)};let h='';
+ if(c.sc==='해안길'){let d='M0 0H340';for(let x=340;x>=0;x-=10)d+=`L${x} ${coastY(x,s).toFixed(1)}`;h+=`<path d="${d}Z" fill="#cfe4e8" stroke="#a9cbd1" stroke-width="2"/><text x="14" y="22" class="rmt">바다</text>`}
+ if(c.sc==='오름')for(let i=5;i>0;i--)h+=`<ellipse cx="170" cy="114" rx="${i*19}" ry="${i*11}" fill="${['#c3d3b8','#cbd9c0','#d2dec8','#d9e3d0','#dfe8d7'][i-1]}" stroke="#b3c6a8"/>`;
+ for(let i=0;i<(c.sc==='숲길'?70:c.sc==='마을길'?26:16);i++){const x=12+rnd(i)*316,y=(c.sc==='해안길'?112:14)+rnd(i+99)*(c.sc==='해안길'?98:192);if(!far(x,y,17))continue;
+  if(c.sc==='마을길')h+=i%2?`<rect x="${(x-7).toFixed(1)}" y="${(y-5).toFixed(1)}" width="14" height="10" rx="2" fill="#dcc3a5"/>`:`<rect x="${(x-13).toFixed(1)}" y="${(y-8).toFixed(1)}" width="26" height="16" rx="2" fill="#d6e2c6" stroke="#a9b09f" stroke-dasharray="3 2"/>`;
+  else if(c.sc!=='오름'||Math.abs(x-170)>110||Math.abs(y-114)>66)h+=`<path d="M${x.toFixed(1)} ${(y-7).toFixed(1)}l5 11h-10z" fill="#a9c4a0"/>`}
+ return h}
+// GPS 점들을 가로세로 비율을 지켜 상자 안에 맞춤(위쪽이 북쪽)
+function gpsPath(tr){const k=Math.cos(tr[0][0]*Math.PI/180),q=tr.map(p=>[p[1]*k,-p[0],p[2]]),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,z=Math.min((RMW-76)/(w||1e-9),(RMH-76)/(h||1e-9));
+ return q.map(p=>[(p[0]-x0)*z+(RMW-w*z)/2,(p[1]-y0)*z+(RMH-h*z)/2,p[2]])}
+function runMap(r){const c=COURSES.find(x=>x.id===r.id);if(!c)return '';const real=!!(r.tr&&r.tr.length>1),pts=real?gpsPath(r.tr):samplePath(c),v=vkm(r),
+  dist=real?r.m.km:v||(isDone(r)?c.km:c.km*Math.min(.95,Math.max(.03,r.sec/60/c.min))),L=[0];
+ for(let i=1;i<pts.length;i++)L.push(L[i-1]+(pts[i][2]?0:segL(pts[i-1],pts[i])));const all=L[L.length-1]||1,frac=real?1:Math.min(1,dist/c.km);
+ const at=f=>{const t=f*all;let i=L.findIndex(l=>l>=t);if(i<1)return pts[i<0?pts.length-1:0];const g=L[i]-L[i-1]||1,u=(t-L[i-1])/g;return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u]};
+ const d=(a,z)=>a.map((p,i)=>(i&&!p[2]?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')+(z?`L${z[0].toFixed(1)} ${z[1].toFixed(1)}`:''),end=at(frac),st=pts[0],ran=pts.filter((p,i)=>L[i]<=frac*all),step=dist>12?5:dist>6?2:1;let ks='';
+ for(let k=step;k<dist-.15;k+=step){const p=at(k/dist*frac);if(segL(p,st)<20||segL(p,end)<20)continue;ks+=`<g class="rmk" style="animation-delay:${(.3+1.6*k/dist).toFixed(2)}s"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9.5" fill="#fffefa" stroke="#1f5f57" stroke-width="2"/><text x="${p[0].toFixed(1)}" y="${(p[1]+3.8).toFixed(1)}" text-anchor="middle" class="rmn">${k}</text></g>`}
+ const same=segL(st,end)<24,tag=(p,t,col)=>{const w=t.length*11+14,x=Math.min(RMW-w-4,Math.max(4,p[0]-w/2)),y=p[1]>RMH-42?p[1]-32:p[1]+12;return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7" fill="${col}" stroke="#fffefa" stroke-width="3"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w}" height="20" rx="10" fill="${col}"/><text x="${(x+w/2).toFixed(1)}" y="${(y+14.2).toFixed(1)}" text-anchor="middle" class="rmg">${t}</text>`};
+ const goal=isDone(r)?'도착':'여기까지',pc=Math.min(100,Math.round(dist/c.km*100)),ds=dist.toFixed(2);
+ return `<div class="lab">내가 달린 길${real?'':' <span class="fk">샘플</span>'}</div><div class="card rmap"><svg viewBox="0 0 ${RMW} ${RMH}" role="img" aria-label="${esc(c.name)} ${ds}km를 달린 길${real?'':' (가상으로 그린 샘플 지도)'}"><rect width="${RMW}" height="${RMH}" fill="#e9efe1"/>${real?`<path d="M0 55H340M0 110H340M0 165H340M68 0V220M136 0V220M204 0V220M272 0V220" stroke="#d9e2d0"/><text x="326" y="22" text-anchor="middle" class="rmt">↑북</text>`:sampleBg(c,pts)}
+ ${real?'':`<path d="${d(pts)}" fill="none" stroke="#8fa39a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`}<path d="${d(real?pts:ran,real?null:end)}" fill="none" stroke="#fffefa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="rml" pathLength="1" d="${d(real?pts:ran,real?null:end)}" fill="none" stroke="#c4623a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${ks}${same?tag(st,'출발·'+goal,'#1f5f57'):tag(st,'출발','#1f5f57')+`<g class="rme">${tag(end,goal,'#a34a26')}</g>`}</svg>
+ <div class="rmx"><div><b>${ds}<small>km</small></b><span>${real?'GPS로 잰 거리':v?'GPS로 잰 거리 · 길은 샘플':isDone(r)?'코스 거리':'시간으로 어림한 거리'}</span></div><div><b>${pc}<small>%</small></b><span>코스 ${fnum(c.km)}km 중</span></div></div></div>
+ <div class="hint">${real?'방금 GPS로 잰 길 모양이에요. 위치는 저장하지 않아서 이 화면에서만 볼 수 있어요.':'가상으로 그린 길이라 실제 지도와 달라요. GPS로 거리를 재며 달리면 내가 지나온 길 모양이 나와요.'}</div>`}
 let GP=null;
 window.gpsOff=()=>{if(GP){if(GP.id!=null)navigator.geolocation.clearWatch(GP.id);if(GP.wl)GP.wl.release().catch(()=>{});}GP=null};
 window.startRun=id=>{gpsOff();bodyOff();S.sel=id;S.rain=false;S.runStart=0;S.runId=id;go('#/run')};
-window.gpsOn=()=>{gpsOff();GP={km:0,sec:0,up:0,alt:null,last:null,st:'wait',id:null};
+window.gpsOn=()=>{gpsOff();GP={tr:[],km:0,sec:0,up:0,alt:null,last:null,st:'wait',id:null};
  if(!navigator.geolocation||!window.isSecureContext){GP.st='no';gpsDraw();return}
  const g=GP;g.id=navigator.geolocation.watchPosition(p=>{if(GP===g)gpsAdd(p.coords.latitude,p.coords.longitude,p.coords.accuracy,p.timestamp,p.coords.altitude,p.coords.altitudeAccuracy)},e=>{if(GP!==g)return;g.st=e.code===1?'deny':g.km?'weak':'fail';gpsDraw()},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(GP===g)g.wl=w;else w.release()}).catch(()=>{});gpsDraw()};
 function gpsAdd(la,lo,acc,ts,al,aac){const g=GP;if(!g)return;if(acc>40){g.st='weak';gpsDraw();return}g.st='ok';const p=[la,lo];
  // 고도: 오차 15m 이내만 쓰고 부드럽게 만든 뒤, 3m 넘게 오른 만큼만 더함(신호 흔들림 제외)
  if(al!=null&&aac!=null&&aac<=15){if(g.alt==null)g.alt=g.base=al;else{g.alt+=(al-g.alt)*.25;if(g.alt-g.base>=3){g.up+=g.alt-g.base;g.base=g.alt}else if(g.alt<g.base)g.base=g.alt}}
- if(!g.last){g.last=p;g.ts=ts;gpsDraw();return}
+ if(!g.last){g.tr.push(p);g.last=p;g.ts=ts;gpsDraw();return}
  const d=hav(g.last,p)*1000,dt=(ts-g.ts)/1000;if(d<Math.max(8,acc*.6)||dt<=0){gpsDraw();return}
  // 초속 7m(시속 25km)를 넘으면 차·자전거나 튄 신호로 보고 거리에 넣지 않음
- if(d/dt<=7){g.km+=d/1000;g.sec+=dt}else g.skip=1;g.last=p;g.ts=ts;gpsDraw()}
+ if(d/dt<=7){g.km+=d/1000;g.sec+=dt;g.tr.push(p)}else{g.skip=1;g.tr.push([la,lo,1])}g.last=p;g.ts=ts;gpsDraw()}
 function gpsDraw(){const b=document.getElementById('gpsbox'),h=document.getElementById('gpschip');if(!b||!h)return;const c=C(S.runId||S.sel),need=c.km*GPS_RATE,st=GP?GP.st:'off',bad=/deny|fail|no/.test(st),full=GP&&GP.km>=need;
  // 상단 칩: 상태를 짧게. 해결 방법이 필요한 오류만 아래에 한 줄로 설명
  const chip={off:'GPS 꺼짐',wait:'신호 찾는 중',weak:'신호 약함',ok:GP&&GP.skip?'측정 중 · 빠른 이동 제외':'GPS 측정 중',deny:'위치 권한 꺼짐',fail:'위치 확인 실패',no:'GPS 사용 불가'}[st];
- h.innerHTML=`<span class="gchip ${st}" role="status"><i></i>${chip}</span>`;
+ const ch=`<span class="gchip ${st}" role="status"><i></i>${chip}</span>`;if(h._h!==ch){h._h=ch;h.innerHTML=ch}
+ // 1km를 넘는 순간 거리 숫자를 한 번 키움
+ const hit=GP&&Math.floor(GP.km)>(GP.mk||0);if(hit)GP.mk=Math.floor(GP.km);
  const help={off:'거리·페이스·완주 인증에 필요해요. 위치는 저장 안 해요.',deny:'브라우저 설정에서 위치를 허용해 주세요.',fail:'하늘이 트인 곳에서 다시 시도해 주세요.',no:'이 기기나 주소에서는 쓸 수 없어요.'}[st];
- b.innerHTML=`<div class="gdist"><b>${full?'인증 거리를 채웠어요':(GP?GP.km:0).toFixed(2)+'km'}</b><span>인증 ${fnum(need)}km</span></div><div class="gbar"><i style="width:${GP?Math.min(100,GP.km/need*100):0}%"></i></div>${help?`<div class="ghelp"><span>${help}</span><button class="link" onclick="gpsOn()">${st==='off'?'GPS로 거리 재기':'다시 시도'}</button></div>`:''}`}
+ b.innerHTML=`<div class="gdist"><b${hit?' class="hit"':''}>${full?'인증 거리를 채웠어요':(GP?GP.km:0).toFixed(2)+'km'}</b><span>인증 ${fnum(need)}km</span></div><div class="gbar"><i style="width:${GP?Math.min(100,GP.km/need*100):0}%"></i></div>${help?`<div class="ghelp"><span>${help}</span><button class="link" onclick="gpsOn()">${st==='off'?'GPS로 거리 재기':'다시 시도'}</button></div>`:''}`}
 window.stopSheet=()=>{
 const d=document.createElement('div');d.id='sh';
  d.innerHTML=`<div class="dim" onclick="closeSh()"></div><div class="sheet">${say('여기까지 달렸네요. 어떻게 할까요?')}<div class="note">${GP&&GP.km>=C(S.runId||S.sel).km*GPS_RATE?'GPS 인증 거리를 채웠어요. 끝까지 달렸다면 인증 완주로 남아요.':'GPS 인증 거리를 채우지 않아서 ‘직접 체크’ 기록으로 남아요.'}</div><button class="btn" onclick="finish(true)">끝까지 달렸어요</button><button class="btn a" onclick="finish(false)">여기까지만 할래요</button><button class="btn g" onclick="closeSh()">계속 달릴래요</button></div>`;app.appendChild(d)};
 window.closeSh=()=>{const d=$('#sh');if(d)d.remove()};
 window.finish=full=>{const c=C(S.runId||S.sel),sec=Math.floor((Date.now()-S.runStart)/1000);
- const rec={id:c.id,name:c.name,area:c.area,sec,full,date:Date.now(),memo:''};if(full&&GP&&GP.km>=c.km*GPS_RATE)rec.gps=Math.round(GP.km*100)/100;rec.m=met();gpsOff();bodyOff();S.log.unshift(rec);if(S.mode==='user')saveRemote(rec);S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
+ const rec={id:c.id,name:c.name,area:c.area,sec,full,date:Date.now(),memo:''};if(full&&GP&&GP.km>=c.km*GPS_RATE)rec.gps=Math.round(GP.km*100)/100;rec.m=met();if(GP&&GP.tr&&GP.km>=.01)rec.tr=GP.tr;rec.fresh=1;gpsOff();bodyOff();S.log.unshift(rec);if(S.mode==='user')saveRemote(rec);S.runStart=0;S.rain=false;clearInterval(TI);STACK=[];CUR='#/done';route()};
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('div[role=button],a[role=button]')){e.preventDefault();t.click()}});
 function route(){if(!S.mode&&CUR!=='#/start'&&CUR!=='#/login')CUR='#/start';const h=CUR;try{if(h!=='#/start'&&h!=='#/login'&&h!=='#/run')history.replaceState(null,'',h)}catch(e){}if(h!=='#/run')clearInterval(TI);
  if(h.startsWith('#/course/'))R.course(h.slice(9));
