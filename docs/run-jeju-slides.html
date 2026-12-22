@@ -60,6 +60,8 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 .showtime #t3.run{display:block}
 #bar{position:absolute;left:0;bottom:0;height:10px;background:#d2935a;transition:width .3s;z-index:5}
 #no{position:absolute;right:56px;bottom:34px;font-size:34px;font-weight:800;color:#1f5f57;opacity:.85;z-index:5}
+#mu{position:absolute;right:220px;bottom:26px;z-index:6;font-family:inherit;font-size:30px;font-weight:800;line-height:1;color:#1f5f57;background:#fdfefc;border:0;border-radius:999px;padding:16px 26px;cursor:pointer;opacity:.6}
+#mu.play{opacity:.85}
 #hint{position:absolute;left:56px;bottom:34px;font-size:30px;font-weight:700;color:#1f5f57;opacity:.6;z-index:5}
 #time{position:absolute;right:56px;top:34px;font-size:36px;font-weight:800;background:#22332f;color:#fff;padding:8px 26px;border-radius:999px;display:none;z-index:6}
 .showtime #time{display:block}
@@ -67,6 +69,11 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 .slide.demo{flex-direction:row;align-items:center;gap:90px;padding:60px 140px}
 .demo .ph{position:relative;height:900px;aspect-ratio:585/1266;flex:none;border-radius:48px;border:10px solid #22332f;box-shadow:0 24px 60px #22332f66;overflow:hidden;background:#fff}
 .demo .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.demo .ph video{display:block;width:100%;height:100%;object-fit:cover}
+.vs{display:flex;flex-direction:column;gap:16px}
+.vs div{display:flex;align-items:center;gap:26px;font-size:50px;font-weight:800;padding:14px 32px;border-radius:26px;background:#fdfefc;opacity:.4;transition:.4s;max-width:760px}
+.vs span{font-size:52px}.vs .in{opacity:.75}.vs .cur{opacity:1;outline:6px solid #d2935a;transform:translateX(18px)}
+.vn{font-size:34px;line-height:1.45;font-weight:700;color:#43534e;word-break:keep-all}
 .demo .tx{display:flex;flex-direction:column;gap:34px;flex:1;min-width:0}
 .demo h2{font-size:84px}
 .demo p.ex{font-size:50px;line-height:1.5;font-weight:700;color:#43534e}
@@ -106,18 +113,21 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
   </div>
 </section>
 
-<!-- 3장 · 시연: 다섯 칸이 차례로 켜지고 지난 화살표는 붉게 -->
-<section class="slide" data-max="5" data-demo data-sec="시연 · 55초">
-  <div class="tag">3 · 시연</div>
-  <h2>직접 달려 볼게요</h2>
-  <div class="flow">
-    <div class="step" data-s="1"><span class="ico">🏝️</span><b>첫 화면</b></div><div class="arrow" data-s="2">›</div>
-    <div class="step" data-s="2"><span class="ico">🔎</span><b>필터로<br>코스 찾기</b></div><div class="arrow" data-s="3">›</div>
-    <div class="step" data-s="3"><span class="ico">📖</span><b>코스 상세</b></div><div class="arrow" data-s="4">›</div>
-    <div class="step" data-s="4"><span class="ico">📍</span><b>스테이션</b></div><div class="arrow" data-s="5">›</div>
-    <div class="step" data-s="5"><span class="ico">🎟️</span><b>완주·할인권</b></div>
+<!-- 3장 · 시연 영상(약 18초, 소리 없음): 장이 열리면 처음부터 재생되고, 영상 시간(data-t 초)에 맞춰 오른쪽 단계가 켜짐 -->
+<section class="slide demo" data-max="0" data-demo data-sec="시연 · 55초">
+  <div class="ph"><video id="mv" src="시연캡처/시연영상.mp4" muted playsinline preload="auto" aria-label="코스 찾기부터 할인권까지 앱 시연 영상"></video></div>
+  <div class="tx">
+    <div class="tag">3 · 시연</div>
+    <h2>직접 달려 볼게요</h2>
+    <div class="vs">
+      <div data-t="0"><span>🔎</span>코스 찾기</div>
+      <div data-t="2.7"><span>📖</span>코스 상세</div>
+      <div data-t="5.65"><span>🏃</span>달리기</div>
+      <div data-t="11.6"><span>🏅</span>완주 인증</div>
+      <div data-t="15.6"><span>🎟️</span>할인권 사용</div>
+    </div>
+    <p class="vn">※ 출시 준비 중인 앱의 실제 화면이에요 · 달리기는 가상 주행을 빠르게 재생했고, 장소·할인권·기록은 샘플이에요</p>
   </div>
-  <p class="big" style="font-size:44px;max-width:none">※ 출시를 준비 중인 앱의 실제 화면입니다 · 장소·할인권·완주 기록은 샘플이에요</p>
 </section>
 
 <!-- 시연 장면 6장: 사진 = docs/시연캡처/ 폴더의 파일. 오른쪽 화살표로 → 누를 곳 표시가 하나씩 나타나요 -->
@@ -226,7 +236,9 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 </section>
 
 <div id="t3"></div>
-<div id="hint">→ 한 번에 하나씩 · ← 되돌리기 · T 시간 표시 · F 전체 화면</div>
+<div id="hint">→ 한 번에 하나씩 · ← 되돌리기 · T 시간 표시 · F 전체 화면 · M 음악</div>
+<audio id="bgm" src="시연캡처/배경음악.mp3" loop preload="auto"></audio>
+<button id="mu" type="button" aria-label="배경음악 켜고 끄기">♪ 음악</button>
 <div id="no"></div>
 <div id="time"></div>
 <div id="bar"></div>
@@ -234,6 +246,17 @@ p.big{font-size:60px;line-height:1.5;font-weight:700;color:#43534e;max-width:150
 <script>
 const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')],no=document.getElementById('no'),bar=document.getElementById('bar'),tm=document.getElementById('time'),hint=document.getElementById('hint'),t3=document.getElementById('t3');
 let i=0,k=0,cd=null,dl=55;
+// 배경음악(직접 만든 곡): 브라우저가 소리를 막기 때문에 처음 키나 화면을 누를 때 시작. M이나 ♪ 단추로 켜고 끔. 크기는 volume(0~1)
+const bgm=document.getElementById('bgm'),mu=document.getElementById('mu');let muOn=true;bgm.volume=.35;
+const muSync=()=>{if(muOn)bgm.play().catch(()=>{});else bgm.pause()},muTog=()=>{muOn=bgm.paused;muSync()};
+['play','pause'].forEach(e=>bgm.addEventListener(e,()=>{mu.classList.toggle('play',!bgm.paused);mu.textContent=bgm.paused?'♪ 음악 꺼짐':'♪ 음악 켜짐'}));
+mu.addEventListener('click',e=>{e.stopPropagation();mu.blur();muTog()});
+addEventListener('click',()=>{if(muOn&&bgm.paused)muSync()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(e.code==='KeyM')muTog();else if(muOn&&bgm.paused)muSync()});
+// 시연 영상: 지금 나오는 장면의 단계를 켬
+const mv=document.getElementById('mv'),vs=[...document.querySelectorAll('[data-t]')];
+function mvStep(){const n=vs.filter(e=>+e.dataset.t<=mv.currentTime+.05).length;vs.forEach((e,j)=>{e.classList.toggle('in',j<n);e.classList.toggle('cur',j===n-1)})}
+mv.addEventListener('timeupdate',mvStep);
 const maxOf=n=>+sl[n].dataset.max||0;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
 function apply(){
@@ -246,12 +269,12 @@ function apply(){
     e.classList.toggle('cur',e.classList.contains('step')&&s===k);
   });
   el.classList.toggle('dark',el.classList.contains('cover')&&k>=3);
-  // 시연 타이머(T로 표시): 1단계에서 55초부터 줄어듦
+
   // 시연 타이머(T로 표시): 시연 구간 전체(3장~시연 ⑥)에서 55초가 이어서 줄어듦, 시연 밖에서는 멈춤
   const demo=el.hasAttribute('data-demo');
   if(i<2){clearInterval(cd);cd=null;dl=55}
   if(!demo&&cd){clearInterval(cd);cd=null}
-  if(demo&&!cd&&dl>0&&(i>2||k>=1)){cd=setInterval(()=>{dl=Math.max(0,dl-1);t3.textContent=dl;if(!dl){clearInterval(cd);cd=null}},1000)}
+  if(demo&&!cd&&dl>0){cd=setInterval(()=>{dl=Math.max(0,dl-1);t3.textContent=dl;if(!dl){clearInterval(cd);cd=null}},1000)}
   t3.textContent=dl;t3.classList.toggle('run',demo&&(dl<55||!!cd));
 }
 function show(n,step){
@@ -262,6 +285,7 @@ function show(n,step){
   bar.style.width=((i+1)/sl.length*100)+'%';tm.textContent=sl[i].dataset.sec;
   history.replaceState(null,'','#'+(i+1));
   apply();
+  if(sl[i].contains(mv)){mv.currentTime=0;mvStep();mv.play().catch(()=>{})}else mv.pause();
 }
 function next(){if(k<maxOf(i)){k++;apply()}else if(i<sl.length-1)show(i+1,0)}
 function prev(){if(k>0){k--;apply()}else if(i>0)show(i-1,maxOf(i-1))}
